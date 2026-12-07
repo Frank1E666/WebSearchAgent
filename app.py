@@ -8,6 +8,7 @@ from typing import Any, Dict
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from run_context import RunContext
 
 try:
     from dotenv import load_dotenv
@@ -30,16 +31,18 @@ class InvokeRequest(BaseModel):
 
 
 app = FastAPI(title="WebSearchAgent LangStudio", version="1.0.0")
-REQUEST_TIMEOUT_SECONDS = 570
+REQUEST_TIMEOUT_SECONDS = float(os.getenv("RUN_TIMEOUT_SECONDS", "570"))
 PING_INTERVAL_SECONDS = 5.0
 
 
 def _build_agent():
     try:
-        from prompt import SYSTEM_PROMPT_MULTI, USER_PROMPT
+        from prompt import NATIVE_SYSTEM_PROMPT as SYSTEM_PROMPT_MULTI
+        from prompt import NATIVE_USER_PROMPT as USER_PROMPT
         from react_agent import MultiTurnReactAgent
         import tool_search  # noqa: F401
         import tool_visit  # noqa: F401
+        import tool_recall  # noqa: F401
     except ModuleNotFoundError as exc:
         raise RuntimeError(
             f"Missing dependency: {exc.name}. Please ensure requirements.txt is installed."
@@ -59,13 +62,14 @@ def _build_agent():
     system_message = SYSTEM_PROMPT_MULTI + "\nCurrent date: " + datetime.now().strftime("%Y-%m-%d")
     agent = MultiTurnReactAgent(
         llm=llm_cfg,
-        function_list=["search", "visit"],
+        function_list=["search", "visit", "recall"],
+        tool_protocol="native",
         system_message=system_message,
     )
     return agent, USER_PROMPT, model
 
 
-def _run_once(req: InvokeRequest) -> Dict[str, Any]:
+def _run_once(req: InvokeRequest, run_context=None) -> Dict[str, Any]:
     question = req.question.strip()
     if not question:
         raise ValueError("question cannot be empty")
@@ -78,7 +82,7 @@ def _run_once(req: InvokeRequest) -> Dict[str, Any]:
     }
 
     try:
-        result = agent._run(task, model, user_prompt)
+        result = agent._run(task, model, user_prompt, run_context=run_context)
     except Exception as exc:
         raise RuntimeError(f"agent execution failed: {exc}") from exc
 
@@ -91,9 +95,14 @@ def _run_once(req: InvokeRequest) -> Dict[str, Any]:
 
 
 def _to_answer_text(result: Dict[str, Any]) -> str:
+    if result.get("raw", {}).get("answer_origin") == "executor":
+        return "unknown"
     answer = result.get("answer", "") or ""
     prediction = result.get("prediction", "") or ""
     text = answer.strip() if answer.strip() else prediction.strip()
+    if result.get("raw", {}).get("final_answer_validation", {}).get("passed"):
+        value = json.loads(text)
+        return "unknown" if value["abstain"] else value["answer"]
     if not text or text == "No answer found.":
         return "unknown"
 
@@ -116,28 +125,38 @@ def _iter_text_chunks(text: str, chunk_size: int = 24):
 
 @app.post("/")
 async def query(req: InvokeRequest, request: Request):
+    context = RunContext(timeout_seconds=REQUEST_TIMEOUT_SECONDS)
     accept = request.headers.get("accept", "")
     if "text/event-stream" not in accept:
         try:
             result = await asyncio.wait_for(
-                asyncio.to_thread(_run_once, req),
+                asyncio.to_thread(_run_once, req, context),
                 timeout=REQUEST_TIMEOUT_SECONDS,
             )
             return {
                 "answer": _to_answer_text(result),
+                "run_id": context.run_id,
+                "status": context.summary()["status"],
             }
         except ValueError as exc:
+            context.finish("failed")
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except asyncio.CancelledError:
+            context.cancel("client_disconnected")
+            raise
         except TimeoutError as exc:
+            context.cancel("deadline_exceeded")
             raise HTTPException(status_code=504, detail="request timeout") from exc
         except RuntimeError as exc:
+            context.finish("failed")
             raise HTTPException(status_code=500, detail=str(exc)) from exc
 
     async def stream_response():
+        task = None
         try:
             task = asyncio.create_task(
                 asyncio.wait_for(
-                    asyncio.to_thread(_run_once, req),
+                    asyncio.to_thread(_run_once, req, context),
                     timeout=REQUEST_TIMEOUT_SECONDS,
                 )
             )
@@ -152,10 +171,18 @@ async def query(req: InvokeRequest, request: Request):
                 yield f"data: {json.dumps({'answer': piece}, ensure_ascii=False)}\n\n"
                 await asyncio.sleep(0)
         except TimeoutError:
+            context.cancel("deadline_exceeded")
             yield "event: Message\n"
             yield f"data: {json.dumps({'answer': 'unknown'}, ensure_ascii=False)}\n\n"
-        except Exception:
+        except (ValueError, RuntimeError):
+            context.cancel("execution_failed")
             yield "event: Message\n"
             yield f"data: {json.dumps({'answer': 'unknown'}, ensure_ascii=False)}\n\n"
 
-    return StreamingResponse(stream_response(), media_type="text/event-stream")
+        finally:
+            if task is not None and not task.done():
+                context.cancel("client_disconnected")
+                task.cancel()
+
+    return StreamingResponse(stream_response(), media_type="text/event-stream",
+                             headers={"X-Run-ID": context.run_id})

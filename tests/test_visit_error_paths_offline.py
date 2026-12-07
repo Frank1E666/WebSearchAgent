@@ -8,7 +8,8 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, MagicMock, patch
+from tempfile import TemporaryDirectory
 
 
 TESTS_DIR = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ class VisitErrorPathsOfflineTests(unittest.TestCase):
     URL = "https://example.invalid/offline-visit-test"
     GOAL = "Extract the fact from the fixed offline page."
     PAGE = "The offline reference page says that the sample has seven parts."
-    EVIDENCE = "OFFLINE_EVIDENCE: the sample has seven parts."
+    EVIDENCE = "the sample has seven parts."
     SUMMARY = "OFFLINE_SUMMARY: seven parts."
     INVALID_JSON = "This reply is not valid JSON."
 
@@ -46,21 +47,25 @@ class VisitErrorPathsOfflineTests(unittest.TestCase):
         contexts.enter_context(patch.dict(os.environ, OFFLINE_ENV))
         contexts.enter_context(redirect_stdout(io.StringIO()))
 
+        artifact_dir = contexts.enter_context(TemporaryDirectory())
+        contexts.enter_context(patch.dict(os.environ, {"VISIT_ARTIFACT_DIR": artifact_dir, "VISIT_RETRIES_PER_CHUNK": "3"}))
         self.create_completion = Mock(name="offline_completions_create")
         fake_client = SimpleNamespace(
             chat=SimpleNamespace(
                 completions=SimpleNamespace(create=self.create_completion)
             )
         )
+        client_manager = MagicMock()
+        client_manager.__enter__.return_value = fake_client
         contexts.enter_context(
-            patch.object(tool_visit, "OpenAI", return_value=fake_client)
+            patch.object(tool_visit, "OpenAI", return_value=client_manager)
         )
         self.visit = tool_visit.Visit()
         contexts.enter_context(
             patch.object(self.visit, "jina_readpage", return_value=self.PAGE)
         )
         self.valid_json = json.dumps(
-            {"evidence": self.EVIDENCE, "summary": self.SUMMARY}
+            {"evidence": [{"quote": self.EVIDENCE}], "summary": self.SUMMARY}
         )
 
     @staticmethod
@@ -81,6 +86,8 @@ class VisitErrorPathsOfflineTests(unittest.TestCase):
 
         self.assertIsInstance(result, str)
         self.assertTrue(result.strip(), "An exhausted request needs a failure message.")
+        self.assertEqual(json.loads(result)["status"], "extraction_failed")
+        self.assertEqual(self.create_completion.call_count, 4)
 
     def test_valid_reply_from_last_json_retry_is_processed(self):
         self.create_completion.side_effect = [

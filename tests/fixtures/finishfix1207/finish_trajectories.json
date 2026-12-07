@@ -1,0 +1,787 @@
+{
+  "kind": "retained_native_failures_with_synthetic_terminal_injection",
+  "cases": {
+    "chunk": {
+      "record_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/record.json",
+      "record_sha256": "9586960def3321adae5374c75485880c91c59037238f03366249c3d2ff5c4898",
+      "observed_original_calls": 24,
+      "observed_original_stop": "call_budget_exhausted",
+      "first_page_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/pages/f11e33897969412786e9462787b77082/result.json",
+      "first_page_sha256": "5af9ac6a0551458c9a7e004f5a222c5c742b97a19ff8137f34ae30ea4e97c156",
+      "first_two_mains": [
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/c65cc72f63c448fa8315446155437033.json",
+          "sha256": "ca4bde42bdeb765e3b1dec203395dfd24a84f7f490649db72affc555ee118cfa",
+          "response": {
+            "id": "chatcmpl-52e7d8fd-eb47-9008-aa98-b7898dd036aa",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": [
+                    {
+                      "id": "call_e399be79f8cd47a1af77bd7d",
+                      "function": {
+                        "arguments": "{\"url\": \"https://docs.python.org/3.13/library/asyncio-task.html\", \"goal\": \"asyncio.wait_for behavior on timeout: does it cancel aw, TimeoutError, and why actual wait may exceed timeout (granularity / cancellation awaiting)\"}",
+                        "name": "visit"
+                      },
+                      "type": "function",
+                      "index": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "created": 1796621452,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 80,
+              "prompt_tokens": 668,
+              "total_tokens": 748,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 80
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 668
+              }
+            }
+          },
+          "request_id": "52e7d8fd-eb47-9008-aa98-b7898dd036aa",
+          "messages_sha256": "5340d9377d039aff29f113afd5798ab0745dbf5f035a9c15729261afd8c4138c"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/4490a43ced664cf489d8811dd5b900bb.json",
+          "sha256": "00c646807c2699cae3697b764a1dc3c3e487adc9f75f1f58fa0e0a1183707408",
+          "response": {
+            "id": "chatcmpl-25ae99bc-9a52-9383-990f-83b7f6363a59",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": [
+                    {
+                      "id": "call_46f94a9f284e432a84eb54c7",
+                      "function": {
+                        "arguments": "{\"url\": \"https://docs.python.org/3.13/library/asyncio-task.html\", \"goal\": \"asyncio.wait_for signature, timeout=None, TimeoutError raised, cancellation of aw, and any note about timer/scheduler granularity or that wait_for waits for cancellation to complete\"}",
+                        "name": "visit"
+                      },
+                      "type": "function",
+                      "index": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "created": 1796621467,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 84,
+              "prompt_tokens": 2274,
+              "total_tokens": 2358,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2274
+              }
+            }
+          },
+          "request_id": "25ae99bc-9a52-9383-990f-83b7f6363a59",
+          "messages_sha256": "95db7cbdca278adcfd8d4493ce2a5eeaafffce3783721d8cb50397b067b9a844"
+        }
+      ],
+      "first_visit_readers": [
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/b267a41f677b4a32a669770e51d05b04.json",
+          "sha256": "8a3cf58257fc752e639e09703cf87678478ef7831e65ba208a86ebf218d79e27",
+          "response": {
+            "id": "chatcmpl-bc925f72-1015-9d53-97f7-fb97a2bc02c7",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\n  \"evidence\": [\n    {\n      \"quote\": \"If a timeout occurs, it cancels\\naw\\nand raises\\nTimeoutError\\n.\"\n    },\n    {\n      \"quote\": \"The function will wait until the future is actually cancelled,\\nso the total wait time may exceed the\\ntimeout\\n. If an exception\\nhappens during cancellation, it is propagated.\"\n    },\n    {\n      \"quote\": \"Changed in version 3.7:\\nWhen\\naw\\nis cancelled due to a timeout,\\nwait_for\\nwaits\\nfor\\naw\\nto be cancelled.  Previously, it raised\\nTimeoutError\\nimmediately.\"\n    }\n  ],\n  \"summary\": \"The provided text confirms that asyncio.wait_for cancels the awaitable 'aw' and raises TimeoutError upon timeout. It explicitly states that the total wait time may exceed the specified timeout because the function waits for the future to be actually cancelled. Additionally, it notes that exceptions occurring during this cancellation process are propagated. The change log highlights that since version 3.7, wait_for waits for the cancellation to complete before raising the error, whereas previous versions raised it immediately.\"\n}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621454,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 255,
+              "prompt_tokens": 2314,
+              "total_tokens": 2569,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2314
+              }
+            }
+          },
+          "request_id": "bc925f72-1015-9d53-97f7-fb97a2bc02c7",
+          "messages_sha256": "540969ea44ad95530ede31e12b365ebc626b63137011673c06f18cd8a5206b40"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/458e252a5d88467abe20060a1adcf471.json",
+          "sha256": "ecede8b5a3a5e5a6c9af2afd6b6607f5e9a42d12f294e7eb0f75fd96bdfb701b",
+          "response": {
+            "id": "chatcmpl-3a89758a-e7df-9d91-b144-d05072338cb2",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text discusses `asyncio.as_completed`, `asyncio.to_thread`, `asyncio.run_coroutine_threadsafe`, and `asyncio.Task` cancellation behavior. It does not contain information regarding `asyncio.wait_for`, its timeout behavior, or why actual wait times might exceed the specified timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621457,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 71,
+              "prompt_tokens": 2254,
+              "total_tokens": 2325,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 71
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2254
+              }
+            }
+          },
+          "request_id": "3a89758a-e7df-9d91-b144-d05072338cb2",
+          "messages_sha256": "4d0232610b07c5b3c9e207bd32cf3d9861d99164a6d830894fc9233d916d6b68"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/1535e1259aa9415c883fb566a4304398.json",
+          "sha256": "35a4b09f76cd0a89c296ea137503fe7001bde3f59ff5154d64ae923f3be9e04c",
+          "response": {
+            "id": "chatcmpl-da568777-799f-93d1-8958-3ce9d7491837",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text covers general asyncio concepts such as coroutines, tasks, futures, and `asyncio.create_task`, but it does not contain information regarding `asyncio.wait_for`, its behavior on timeout, cancellation mechanics, or timing granularity.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621459,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 58,
+              "prompt_tokens": 2351,
+              "total_tokens": 2409,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 58
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2351
+              }
+            }
+          },
+          "request_id": "da568777-799f-93d1-8958-3ce9d7491837",
+          "messages_sha256": "4fb2689c7712bc91cce9caca700e6c5484ec7fca92fe0b9a33c99b5e4a1f51f3"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/dbbc819d19934b0eb312dc2f83c1cacd.json",
+          "sha256": "908d0f57ecf8aa1420896af3e161ba10b2189e6c77a96110c63078116cbf07dc",
+          "response": {
+            "id": "chatcmpl-546c925d-66bf-90ce-819b-fc9515b5a121",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text covers asyncio.gather, eager task factories, and asyncio.shield. It mentions 'Timeouts' and 'asyncio.timeout' at the very end but does not contain information about 'asyncio.wait_for', its behavior on timeout, cancellation of awaitables, or reasons for wait exceeding the timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621461,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 73,
+              "prompt_tokens": 2257,
+              "total_tokens": 2330,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2257
+              }
+            }
+          },
+          "request_id": "546c925d-66bf-90ce-819b-fc9515b5a121",
+          "messages_sha256": "04858db22d166e0cfb43de7fcf40e3553b695b248beec552b7a4918996d39170"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk/runtime/6a8d5af2448b405db7a1a7204c17e30a/model_responses/a7ee4ddc98544bc28e5fecbda294e756.json",
+          "sha256": "1009646495e07b2722d6b9b1e50a7d9b711bf6d2915d3b30a26636c4bc5f9f2d",
+          "response": {
+            "id": "chatcmpl-e8ec96f8-857b-9cdc-92bf-15f6b23a4938",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text discusses asyncio.Task methods (done, result, exception, cancel, etc.) and their behavior regarding cancellation and context. It does not contain information about asyncio.wait_for, its timeout behavior, or why actual wait times might exceed the specified timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621464,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 61,
+              "prompt_tokens": 2115,
+              "total_tokens": 2176,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 61
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2115
+              }
+            }
+          },
+          "request_id": "e8ec96f8-857b-9cdc-92bf-15f6b23a4938",
+          "messages_sha256": "b978bec98678a5cee476fec602529ab310dfd4d75788680a49b67463ad587a86"
+        }
+      ]
+    },
+    "chunk_recall": {
+      "record_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/record.json",
+      "record_sha256": "57cc02cf537098dfd3d48151f9fc78b1ab602b4a798232a1bc2b21dc47a65694",
+      "observed_original_calls": 7,
+      "observed_original_stop": "invalid_action",
+      "first_page_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/pages/c6ac7bac19f84bf186e68cd1ecfda79b/result.json",
+      "first_page_sha256": "10cc5c97940e061711282559734d514f30083de34059f115cc67e859ab7f582d",
+      "first_two_mains": [
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/d05970f9b04c49d08df503c01b954d15.json",
+          "sha256": "26a0549a15a2b4ca31e61b0f7dacf306e635fbc16f8817457dc36b852d1bae4b",
+          "response": {
+            "id": "chatcmpl-5ccd1891-7e5e-9439-8cf5-5842b00bc1f5",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": [
+                    {
+                      "id": "call_6cf5eb4505b743a6900055ac",
+                      "function": {
+                        "arguments": "{\"url\": \"https://docs.python.org/3.13/library/asyncio-task.html\", \"goal\": \"asyncio.wait_for behavior on timeout: does it cancel aw, TimeoutError, why actual wait may exceed timeout\"}",
+                        "name": "visit"
+                      },
+                      "type": "function",
+                      "index": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "created": 1796621517,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 72,
+              "prompt_tokens": 985,
+              "total_tokens": 1057,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 985
+              }
+            }
+          },
+          "request_id": "5ccd1891-7e5e-9439-8cf5-5842b00bc1f5",
+          "messages_sha256": "c32961125b51c098178454ee9ea521a5a61814f7e852cf3fe8bec70671fce51d"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/5cefec605368445199b236bc12eb4424.json",
+          "sha256": "9014022531c596a6e74ac02c4f571b8af811dbdcf5bdaca2a164a382af7b5889",
+          "response": {
+            "id": "chatcmpl-a31eff27-86ce-901d-a4a7-a63c4184b9a6",
+            "choices": [
+              {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": [
+                    {
+                      "id": "call_e25095e70c46443e8a2acfe0",
+                      "function": {
+                        "arguments": "{\"evidence_id\": \"ev_1fb449b3b406c9b9b84ce927\", \"context_chars\": 400}",
+                        "name": "recall"
+                      },
+                      "type": "function",
+                      "index": 0
+                    }
+                  ]
+                }
+              }
+            ],
+            "created": 1796621533,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 63,
+              "prompt_tokens": 2555,
+              "total_tokens": 2618,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 63
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2555
+              }
+            }
+          },
+          "request_id": "a31eff27-86ce-901d-a4a7-a63c4184b9a6",
+          "messages_sha256": "645ca87eb508f8b17504d4945b8b60fc34c5489fc438e9730cb3eaf9e9142a91"
+        }
+      ],
+      "first_visit_readers": [
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/49e789bf99c9429abb0aef202b4151ab.json",
+          "sha256": "d0d6f6faeba20c55d2bdccb64be7c57e2386d03b083f0360351cec93dc93b901",
+          "response": {
+            "id": "chatcmpl-fb454a6c-168a-95e1-a0b6-dd7b01a4b0ec",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\n  \"evidence\": [\n    {\n      \"quote\": \"If a timeout occurs, it cancels\\naw\\nand raises\\nTimeoutError\\n.\"\n    },\n    {\n      \"quote\": \"The function will wait until the future is actually cancelled,\\nso the total wait time may exceed the\\ntimeout\\n. If an exception\\nhappens during cancellation, it is propagated.\"\n    },\n    {\n      \"quote\": \"Changed in version 3.7:\\nWhen\\naw\\nis cancelled due to a timeout,\\nwait_for\\nwaits\\nfor\\naw\\nto be cancelled.  Previously, it raised\\nTimeoutError\\nimmediately.\"\n    }\n  ],\n  \"summary\": \"The provided text confirms that asyncio.wait_for cancels the awaitable 'aw' and raises TimeoutError upon timeout. It explicitly states that the actual wait time may exceed the specified timeout because the function waits for the future to be fully cancelled. Additionally, it notes that since Python 3.7, wait_for waits for this cancellation to complete before raising the error, whereas earlier versions raised it immediately.\"\n}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621520,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 241,
+              "prompt_tokens": 2311,
+              "total_tokens": 2552,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2311
+              }
+            }
+          },
+          "request_id": "fb454a6c-168a-95e1-a0b6-dd7b01a4b0ec",
+          "messages_sha256": "0a728361e25e35e19f3b96d65583de399fafe8c9007c7ab510712968b825b9c0"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/848da10c587944adae7df5f674c7e343.json",
+          "sha256": "c701db9f893db318c6b537b9874bb0f33df2214a7aa1950f977fb55efd589f70",
+          "response": {
+            "id": "chatcmpl-e4d61a03-8e82-906b-bbb9-c2488ba9aef7",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text discusses asyncio.Task methods (done, result, exception, cancel, uncancel) and the asyncio.timeout() context manager. It does not contain information regarding asyncio.wait_for behavior on timeout, whether it cancels the awaited coroutine, or why actual wait time may exceed the timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621523,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 68,
+              "prompt_tokens": 2128,
+              "total_tokens": 2196,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2128
+              }
+            }
+          },
+          "request_id": "e4d61a03-8e82-906b-bbb9-c2488ba9aef7",
+          "messages_sha256": "1a8977bb26e2e0d5c269d39179edfddc1d8b0b020974185b8aa906206fe13242"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/463ea137e6964c279e9f76f3d85f18bb.json",
+          "sha256": "db67730b4ebb4e14af17572b0721ae4d90eb4d8f8402e6a474f0aca146c1051f",
+          "response": {
+            "id": "chatcmpl-cce9168a-18ae-92d2-8174-d8f9b116e1ba",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text covers asyncio.gather, eager task factories, and asyncio.shield. It introduces the 'Timeouts' section and describes asyncio.timeout(), but it does not contain information regarding asyncio.wait_for, its behavior on timeout, or why actual wait times may exceed the specified timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621526,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 67,
+              "prompt_tokens": 2266,
+              "total_tokens": 2333,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 67
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2266
+              }
+            }
+          },
+          "request_id": "cce9168a-18ae-92d2-8174-d8f9b116e1ba",
+          "messages_sha256": "dfd4fde9e63b19680e6cf81092c529798d35b95c61a5be54e32d811d58f7bdcf"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/91a664eabbb646dea15db4c3a1b2cc5e.json",
+          "sha256": "a60895fbfffb5aa3d31b9fb151bda2250597d768c9a9cccf13a80622c6e79977",
+          "response": {
+            "id": "chatcmpl-b85066af-0476-9995-ac30-4d5e1fb35d78",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text discusses `asyncio.as_completed`, `asyncio.to_thread`, `asyncio.run_coroutine_threadsafe`, and `asyncio.Task`. It does not contain information regarding `asyncio.wait_for` behavior, its cancellation of awaitables on timeout, or why the actual wait time might exceed the specified timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621528,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 75,
+              "prompt_tokens": 2248,
+              "total_tokens": 2323,
+              "completion_tokens_details": null,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2248
+              }
+            }
+          },
+          "request_id": "b85066af-0476-9995-ac30-4d5e1fb35d78",
+          "messages_sha256": "58c3990de9b3d44411cf3db6d4c6b335739026723fc6a5230e4673a27fdca7dc"
+        },
+        {
+          "path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/daa775896d074e0083a6989f64958771.json",
+          "sha256": "35a8c16a3585068cb07373b24a1e129d1f1d682a624d8826748355fae6f8254d",
+          "response": {
+            "id": "chatcmpl-6669f14a-2a63-9edd-8765-d570626cc3c9",
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                  "content": "{\"evidence\": [], \"summary\": \"The provided text covers general asyncio concepts such as coroutines, tasks, futures, and the `asyncio.create_task` function. It does not contain information regarding `asyncio.wait_for`, its behavior on timeout, cancellation mechanisms, or why actual wait times might exceed the specified timeout.\"}",
+                  "refusal": null,
+                  "role": "assistant",
+                  "annotations": null,
+                  "audio": null,
+                  "function_call": null,
+                  "tool_calls": null
+                }
+              }
+            ],
+            "created": 1796621530,
+            "model": "qwen3.8-flash",
+            "object": "chat.completion",
+            "metadata": null,
+            "moderation": null,
+            "service_tier": null,
+            "system_fingerprint": null,
+            "usage": {
+              "completion_tokens": 67,
+              "prompt_tokens": 2357,
+              "total_tokens": 2424,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": null,
+                "rejected_prediction_tokens": null,
+                "text_tokens": 67
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": 2357
+              }
+            }
+          },
+          "request_id": "6669f14a-2a63-9edd-8765-d570626cc3c9",
+          "messages_sha256": "2ff02eef5caa612e3535f1f7a65ffeed30d92df1aff45bcd7ecbe19565bc47f2"
+        }
+      ]
+    }
+  },
+  "case": {
+    "case_id": "webdev_001",
+    "question": "asyncio.wait_for(aw, timeout) 超时后会怎样处理 aw？为什么实际等待时间可能大于 timeout？",
+    "source_ids": [
+      "asyncio_task"
+    ]
+  },
+  "synthetic_terminal_source": {
+    "record_path": "artifacts/actrun1207/s1/runs/webdev_001__chunk/record.json",
+    "record_sha256": "fc8d6b291a863c382c6bf7c032475e6606b6063aab299ac4d81c92245e0e146b",
+    "prediction": {
+      "answer": "超时后，asyncio.wait_for 会取消 aw 并抛出 TimeoutError。实际等待时间可能大于 timeout 是因为该函数会等待直到 aw 被真正取消（即等待取消操作完成），而不是在超时时立即返回。",
+      "abstain": false,
+      "citations": [
+        {
+          "source_id": "asyncio_task",
+          "quote": "If a timeout occurs, it cancels\naw\nand raises\nTimeoutError\n."
+        },
+        {
+          "source_id": "asyncio_task",
+          "quote": "The function will wait until the future is actually cancelled,\nso the total wait time may exceed the\ntimeout\n."
+        }
+      ]
+    },
+    "provenance": "Borrowed previously valid answer text, converted to a synthetic native final response; NOT a fresh model output."
+  },
+  "limits": {
+    "task_calls": 24,
+    "task_tokens_estimate": 120000,
+    "timeout_seconds": 180,
+    "input_units": 8192,
+    "reader_output_tokens": 1024,
+    "reader_output_bytes": 16384,
+    "reader_calls": 8,
+    "reader_total_units": 48000,
+    "reader_retries": 1,
+    "main_output_tokens": 1024,
+    "model_retries": 1,
+    "context_units": 120000
+  },
+  "limitations": [
+    "Main prompts now differ; retained Main responses are deliberate injections, not exact-condition inference.",
+    "Only retained Reader replies require exact current input messages SHA equality.",
+    "Terminal responses and the boolean Recall request are synthetic, never attributed to the original model.",
+    "Usage numbers in responses are fixtures, not new consumption or paid calls."
+  ]
+}

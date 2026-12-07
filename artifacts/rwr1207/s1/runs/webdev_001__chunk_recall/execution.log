@@ -1,0 +1,13 @@
+Round 1: <tool_call>
+{"name": "visit", "arguments": {"url": "https://docs.python.org/3.13/library/asyncio-task.html", "goal": "Find documentation for asyncio.wait_for, specifically what happens to the awaitable 'aw' when a timeout occurs and why the actual wait time might exceed the specified timeout."}}</tool_call>
+round: 1, token count: 0
+Round 2: <verify>
+The retrieved evidence from the Python 3.13 documentation for `asyncio.wait_for` explicitly states two key points:
+1. **Handling of `aw` on timeout**: "If a timeout occurs, it cancels aw and raises TimeoutError."
+2. **Reason for wait time exceeding timeout**: "The function will wait until the future is actually cancelled, so the total wait time may exceed the timeout." It also notes that if an exception happens during cancellation, it is propagated.
+This directly answers both parts of the user's question.
+</verify>
+
+<answer>
+{"answer": "当 asyncio.wait_for(aw, timeout) 超时时，它会取消 awaitable 'aw' 并抛出 TimeoutError。实际等待时间可能大于 timeout 是因为函数会等待直到 'aw' 真正被取消（即等待取消操作完成），而不是在超时发生时立即返回。如果在取消过程中发生异常，该异常也会被传播。", "abstain": false, "citations": [{"source_id": "asyncio_task", "quote": "If a timeout occurs, it cancels\naw\nand raises\nTimeoutError\n."}, {"source_id": "asyncio_task", "quote": "The function will wait until the future is actually cancelled,\nso the total wait time may exceed the\ntimeout\n. If an exception\nhappens during cancellation, it is propagated."}]}
+</answer>

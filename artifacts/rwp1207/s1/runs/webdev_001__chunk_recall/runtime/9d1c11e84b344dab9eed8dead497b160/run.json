@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "run_id": "9d1c11e84b344dab9eed8dead497b160",
+  "created_at": "2026-12-07T02:40:06.806822+00:00",
+  "status": "finished",
+  "stop_reason": null,
+  "elapsed_seconds": 17.68888399997377,
+  "limits": {
+    "max_calls": 24,
+    "max_tokens_estimate": 120000,
+    "timeout_seconds": 180
+  },
+  "call_count": 7,
+  "accounted_tokens": 14161,
+  "in_flight_reservation": 0,
+  "remaining_estimate": 105839,
+  "in_flight_count": 0,
+  "usage_unknown_count": 0,
+  "last_denial": null,
+  "calls": [
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:1",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 1.0778966999787372,
+      "input_estimate": 1294,
+      "output_reservation": 1024,
+      "reserved_estimate": 2318,
+      "accounted_tokens": 391,
+      "provider_usage": {
+        "prompt_tokens": 315,
+        "completion_tokens": 76,
+        "total_tokens": 391
+      },
+      "error_type": null,
+      "ended_seconds": 3.3263993999862578
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:2",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 3.3368820999749005,
+      "input_estimate": 8222,
+      "output_reservation": 1024,
+      "reserved_estimate": 9246,
+      "accounted_tokens": 2567,
+      "provider_usage": {
+        "prompt_tokens": 2331,
+        "completion_tokens": 236,
+        "total_tokens": 2567
+      },
+      "error_type": null,
+      "ended_seconds": 6.464278100000229
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:3",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 6.484541299985722,
+      "input_estimate": 8214,
+      "output_reservation": 1024,
+      "reserved_estimate": 9238,
+      "accounted_tokens": 2410,
+      "provider_usage": {
+        "prompt_tokens": 2354,
+        "completion_tokens": 56,
+        "total_tokens": 2410
+      },
+      "error_type": null,
+      "ended_seconds": 8.34493549997569
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:4",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 8.350686099991435,
+      "input_estimate": 8223,
+      "output_reservation": 1024,
+      "reserved_estimate": 9247,
+      "accounted_tokens": 2321,
+      "provider_usage": {
+        "prompt_tokens": 2257,
+        "completion_tokens": 64,
+        "total_tokens": 2321
+      },
+      "error_type": null,
+      "ended_seconds": 10.502622199972393
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:5",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 10.50827429999481,
+      "input_estimate": 8221,
+      "output_reservation": 1024,
+      "reserved_estimate": 9245,
+      "accounted_tokens": 2179,
+      "provider_usage": {
+        "prompt_tokens": 2138,
+        "completion_tokens": 41,
+        "total_tokens": 2179
+      },
+      "error_type": null,
+      "ended_seconds": 12.202848999993876
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:6",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 12.20969519999926,
+      "input_estimate": 8219,
+      "output_reservation": 1024,
+      "reserved_estimate": 9243,
+      "accounted_tokens": 2324,
+      "provider_usage": {
+        "prompt_tokens": 2251,
+        "completion_tokens": 73,
+        "total_tokens": 2324
+      },
+      "error_type": null,
+      "ended_seconds": 14.644130199973006
+    },
+    {
+      "request_id": "9d1c11e84b344dab9eed8dead497b160:7",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 14.652475699986098,
+      "input_estimate": 5609,
+      "output_reservation": 1024,
+      "reserved_estimate": 6633,
+      "accounted_tokens": 1969,
+      "provider_usage": {
+        "prompt_tokens": 1734,
+        "completion_tokens": 235,
+        "total_tokens": 1969
+      },
+      "error_type": null,
+      "ended_seconds": 17.685723699978553
+    }
+  ],
+  "accounting": "estimated_input_plus_output_cap_reserved;provider_tokens_when_available;unknown_usage_keeps_reservation",
+  "billing_limit": "not_a_currency_cap;search_and_fetch_fees_not_estimated",
+  "result_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\rwp1207\\s1\\runs\\webdev_001__chunk_recall\\runtime\\9d1c11e84b344dab9eed8dead497b160\\run.json"
+}

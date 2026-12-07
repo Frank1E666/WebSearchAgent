@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-12-07 Asia/Shanghai",
+  "recorded_at": "2026-12-07T09:15:25.827209+00:00",
+  "kind": "offline_evidence_id_citation_materialization",
+  "status": "implemented_and_offline_validated",
+  "project": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent",
+  "real_model_calls": 0,
+  "new_api_cost_cny": 0,
+  "original_competition_project_modified": false,
+  "new_default_native_citation_protocol": "evidence_ids_v1",
+  "explicit_archive_citation_protocol": "quotes_v1",
+  "changes": [
+    "model selects returned task-local evidence IDs only",
+    "executor copies exact full registered spans from hash-checked snapshots",
+    "raw model selection and materialized output preserved separately",
+    "stage audit recomputes conversion from model-visible tool returns, evidence index and snapshots",
+    "stage protocol frozen; no automatic quote fallback"
+  ],
+  "tests": {
+    "kind": "offline_software_tests",
+    "network_blocked": true,
+    "model_calls": 0,
+    "tests_run": 360,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "guard_error": null
+  },
+  "baseline_tests": 319,
+  "added_tests": 41,
+  "replay": {
+    "scenarios": 7,
+    "checks": {
+      "captured_quote_rejected": true,
+      "captured_quote_rejected_by_id_schema": true,
+      "synthetic_id_materialization": true,
+      "synthetic_unknown_id": true,
+      "synthetic_cross_run_id": true,
+      "synthetic_unreturned_id": true,
+      "synthetic_snapshot_changed": true
+    },
+    "scripted_calls_each": 7,
+    "real_model_calls": 0,
+    "original_sources_unchanged": true,
+    "successful_ID_selection_is_synthetic": true,
+    "old_failure_remains_failure": true
+  },
+  "smoke": {
+    "mode": "smoke",
+    "completed_trials": 9,
+    "checks": {
+      "all_planned_trials_completed": true,
+      "all_outputs_protocol_parseable": true,
+      "all_execution_protocols_valid": true,
+      "all_model_answers_provenance_validated": true,
+      "each_call_has_one_ledger_entry": true,
+      "task_call_limits_respected": true,
+      "recall_only_available_in_recall_arm": true
+    },
+    "batch_stop_reason": null,
+    "quality_evaluation_performed": false,
+    "cost_estimate_cny": null,
+    "model_quality_results": "pending_live_run",
+    "history_compacted_trials": 0,
+    "recall_used_trials": 3,
+    "real_model_calls": 0,
+    "executor_stopped_trials": 0
+  },
+  "archived_first_stage_still_rejected": true,
+  "independent_assistant_review": {
+    "human_blind_review": false,
+    "blocking_findings": [],
+    "scope": [
+      "native prompt and ID-only schema consistency",
+      "raw versus generated result preservation",
+      "task/source/returned evidence eligibility",
+      "stage audit source/span/protocol binding"
+    ]
+  },
+  "limits": [
+    "No new live model success or accuracy measurement.",
+    "Synthetic ID success retains old answer prose, including semantic scope issues.",
+    "Full-span citations grow from 778 to 967 characters in synthetic replay; greater coverage is not evidence of better reasoning.",
+    "Reader extraction and early-stop behavior unchanged.",
+    "Source provenance validation is not semantic entailment validation."
+  ],
+  "guide": "docs/证据ID引用与原文回填说明.md",
+  "proposal": "proposal.json",
+  "future_live_authorization": "required_new_round",
+  "preservation_report": "preservation.json"
+}

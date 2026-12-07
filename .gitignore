@@ -19,3 +19,12 @@ Thumbs.db
 # Local run outputs
 output/
 submit/
+
+# Runtime outputs and local configuration
+.venv/
+workspace/
+artifacts/visits/
+artifacts/runs/
+artifacts/validation/
+artifacts/my-*/
+.export_metadata.json

@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "kind": "retained_live_replies_for_offline_regression",
+  "real_model_calls": 0,
+  "sources": {
+    "prefix": {
+      "record_path": "artifacts/rwr1207/s1/runs/webdev_001__prefix/record.json",
+      "record_sha256": "1c5a62be2b91d0a317bd86a84f47f116bb02729c4436f556bfbe1ad295c6ca67",
+      "execution_log_path": "artifacts/rwr1207/s1/runs/webdev_001__prefix/execution.log",
+      "execution_log_sha256": "3088d4899a26073ac2b9a8c4d13024c4bc4fd20cd20f591c859187a813b5b94a",
+      "main_replies": [
+        {
+          "raw": "<tool_call>\n{\"name\": \"visit\", \"arguments\": {\"url\": \"https://docs.python.org/3.13/library/asyncio-task.html\", \"goal\": \"Find information about asyncio.wait_for behavior on timeout, specifically how it handles the awaitable 'aw' and why the actual wait time might exceed the timeout.\"}}",
+          "raw_sha256": "2c4114e062df747102edff3d10e4cd981707c1883a8afec9c2070ec72b48442f",
+          "provider_usage": {
+            "prompt_tokens": 290,
+            "completion_tokens": 71,
+            "total_tokens": 361
+          }
+        },
+        {
+          "raw": "<verify>\nThe documentation for `asyncio.wait_for` states that if the timeout expires, the awaitable (`aw`) is cancelled. It also explains that the actual wait time can be longer than the specified timeout because the cancellation of the awaitable might take some time to complete (e.g., if the awaitable ignores or delays cancellation).\n</verify>\n\n<answer>\n{\"answer\": \"超时后，`asyncio.wait_for` 会取消 `aw`。实际等待时间可能大于 `timeout` 是因为取消操作本身可能需要时间来完成（例如，如果 `aw` 忽略或延迟了取消请求）。\", \"abstain\": false, \"citations\": [{\"source_id\": \"asyncio_task\", \"quote\": \"If the timeout expires, the awaitable is cancelled.\"}, {\"source_id\": \"asyncio_task\", \"quote\": \"Note that the actual wait time may be longer than the timeout, as the cancellation of the awaitable may take some time to complete.\"}]}\n</answer>",
+          "raw_sha256": "1fa6601ace1afc4251ee2cad0ca73a6720d364c934bc54c208eb6e29f12f9cd2",
+          "provider_usage": {
+            "prompt_tokens": 370,
+            "completion_tokens": 213,
+            "total_tokens": 583
+          }
+        }
+      ],
+      "observed_original_call_count": 2,
+      "observed_original_tool_events": [],
+      "observed_original_prediction": {
+        "answer": "超时后，`asyncio.wait_for` 会取消 `aw`。实际等待时间可能大于 `timeout` 是因为取消操作本身可能需要时间来完成（例如，如果 `aw` 忽略或延迟了取消请求）。",
+        "abstain": false,
+        "citations": [
+          {
+            "source_id": "asyncio_task",
+            "quote": "If the timeout expires, the awaitable is cancelled."
+          },
+          {
+            "source_id": "asyncio_task",
+            "quote": "Note that the actual wait time may be longer than the timeout, as the cancellation of the awaitable may take some time to complete."
+          }
+        ]
+      }
+    },
+    "chunk": {
+      "record_path": "artifacts/rwr1207/s1/runs/webdev_001__chunk/record.json",
+      "record_sha256": "b58316d189a8078400057e378a41b33bec2479cc1789ba5af0f6589a3522c8ee",
+      "execution_log_path": "artifacts/rwr1207/s1/runs/webdev_001__chunk/execution.log",
+      "execution_log_sha256": "b1eade4971049a6bb494b43de4ecf7151345699e9a21b9b5e8a24e71f5c98e47",
+      "main_replies": [
+        {
+          "raw": "<tool_call>\n{\"name\": \"visit\", \"arguments\": {\"url\": \"https://docs.python.org/3.13/library/asyncio-task.html\", \"goal\": \"Find information about asyncio.wait_for behavior on timeout, specifically how it handles the awaitable 'aw' and why the actual wait time might exceed the timeout.\"}}</tool_call>",
+          "raw_sha256": "6d8fb6ba9707877c015137484f11a048e88154a177f896269d83573cdb53f7bd",
+          "provider_usage": {
+            "prompt_tokens": 290,
+            "completion_tokens": 74,
+            "total_tokens": 364
+          }
+        },
+        {
+          "raw": "<verify>\nThe retrieved evidence from the Python documentation explicitly states that upon timeout, `asyncio.wait_for` cancels the awaitable `aw`. It further explains that the function waits until the future is actually cancelled before raising `TimeoutError`, which means the total wait time may exceed the specified timeout. This behavior was introduced in version 3.7.\n</verify>\n\n<answer>\n{\"answer\": \"超时后，asyncio.wait_for 会取消 aw。实际等待时间可能大于 timeout 是因为该函数会等待 aw 真正被取消（即等待取消操作完成）后才抛出 TimeoutError，而不是立即抛出。\", \"abstain\": false, \"citations\": [{\"source_id\": \"asyncio_task\", \"quote\": \"If a timeout occurs, it cancels\\naw\\nand raises\\nTimeoutError\\n.\"}, {\"source_id\": \"asyncio_task\", \"quote\": \"The function will wait until the future is actually cancelled,\\nso the total wait time may exceed the\\ntimeout\\n.\"}]}\n</answer>",
+          "raw_sha256": "adbc1d0a254c8b479dbc463f849388d0511848639a9bba7d2e36ac43a7bc2618",
+          "provider_usage": {
+            "prompt_tokens": 1815,
+            "completion_tokens": 220,
+            "total_tokens": 2035
+          }
+        }
+      ],
+      "observed_original_call_count": 7,
+      "observed_original_tool_events": [
+        {
+          "name": "visit",
+          "arguments": {
+            "url": "https://docs.python.org/3.13/library/asyncio-task.html",
+            "goal": "Find information about asyncio.wait_for behavior on timeout, specifically how it handles the awaitable 'aw' and why the actual wait time might exceed the timeout."
+          },
+          "available": true
+        }
+      ],
+      "observed_original_prediction": {
+        "answer": "超时后，asyncio.wait_for 会取消 aw。实际等待时间可能大于 timeout 是因为该函数会等待 aw 真正被取消（即等待取消操作完成）后才抛出 TimeoutError，而不是立即抛出。",
+        "abstain": false,
+        "citations": [
+          {
+            "source_id": "asyncio_task",
+            "quote": "If a timeout occurs, it cancels\naw\nand raises\nTimeoutError\n."
+          },
+          {
+            "source_id": "asyncio_task",
+            "quote": "The function will wait until the future is actually cancelled,\nso the total wait time may exceed the\ntimeout\n."
+          }
+        ]
+      },
+      "reader_page_path": "artifacts/rwr1207/s1/runs/webdev_001__chunk/runtime/8f5658da28dd4952bedf0d47f669382a/pages/1a83d250f7694887a8b3ea78d3b4f29d/result.json",
+      "reader_page_sha256": "17ca0915c9face1bb3760214e163d700ccd77ddfa60a55ded3842f67590eb505",
+      "reader_replies": [
+        {
+          "raw": "{\n  \"evidence\": [\n    {\n      \"quote\": \"If a timeout occurs, it cancels\\naw\\nand raises\\nTimeoutError\\n.\"\n    },\n    {\n      \"quote\": \"The function will wait until the future is actually cancelled,\\nso the total wait time may exceed the\\ntimeout\\n. If an exception\\nhappens during cancellation, it is propagated.\"\n    },\n    {\n      \"quote\": \"Changed in version 3.7:\\nWhen\\naw\\nis cancelled due to a timeout,\\nwait_for\\nwaits\\nfor\\naw\\nto be cancelled.  Previously, it raised\\nTimeoutError\\nimmediately.\"\n    }\n  ],\n  \"summary\": \"The provided text explains that when `asyncio.wait_for` times out, it cancels the awaitable `aw`. The actual wait time can exceed the specified timeout because the function waits for `aw` to be fully cancelled before raising `TimeoutError`. This behavior was introduced in version 3.7; prior versions raised `TimeoutError` immediately without waiting for the cancellation to complete.\"\n}",
+          "raw_sha256": "5c87efa02f613c9c490648418d77fdf7ad7ae78ba626a1e03843bd51220a59a2",
+          "provider_usage": {
+            "prompt_tokens": 2325,
+            "completion_tokens": 239,
+            "total_tokens": 2564
+          },
+          "messages_sha256": "688f35a65ffda0a2c85d86fbe819c99a1950731781c61618309f1e13dc8ee7f3"
+        },
+        {
+          "raw": "{\"evidence\": [], \"summary\": \"The provided text covers general asyncio concepts such as coroutines, tasks, futures, and `asyncio.create_task`, but it does not contain information about `asyncio.wait_for` or its timeout behavior.\"}",
+          "raw_sha256": "5b2b60de6d0453b09905301a9b51c9b08fa92742a436dc20ba1b19b59cfe52fd",
+          "provider_usage": {
+            "prompt_tokens": 2352,
+            "completion_tokens": 51,
+            "total_tokens": 2403
+          },
+          "messages_sha256": "1cb33a14b96103811e7bc1827cf68449679aedfc06c71b6ba67735f7339c7f37"
+        },
+        {
+          "raw": "{\"evidence\": [], \"summary\": \"The provided text covers asyncio.gather, eager task factories, and asyncio.shield. It mentions 'Timeouts' and 'asyncio.timeout' at the very end but does not contain information about 'asyncio.wait_for', its behavior on timeout, or how it handles the awaitable 'aw'.\"}",
+          "raw_sha256": "a38b0283476f34644cbe685e70ec97636a931044c6028b51805bb26eb3497cfe",
+          "provider_usage": {
+            "prompt_tokens": 2251,
+            "completion_tokens": 71,
+            "total_tokens": 2322
+          },
+          "messages_sha256": "b423cef2a1490f365bf9e54d2c1113a5da30ae203b2677a120337060215875ba"
+        },
+        {
+          "raw": "{\"evidence\": [], \"summary\": \"The provided text discusses `asyncio.as_completed`, `asyncio.to_thread`, `asyncio.run_coroutine_threadsafe`, and `asyncio.Task`. It does not contain information about `asyncio.wait_for` or its behavior regarding timeouts and actual wait times.\"}",
+          "raw_sha256": "bc681fe77d43eddeb506adf1dab7256cb3b29e2c32640e800349ee98271fc231",
+          "provider_usage": {
+            "prompt_tokens": 2255,
+            "completion_tokens": 63,
+            "total_tokens": 2318
+          },
+          "messages_sha256": "55090920500f89185bc63b4bed19ae1ea9179cc62e71355047fa2b17a60f8fe7"
+        },
+        {
+          "raw": "{\"evidence\": [], \"summary\": \"The provided text discusses asyncio.TaskGroup, task cancellation, and asyncio.sleep, but does not contain information about asyncio.wait_for behavior on timeout or how it handles the awaitable 'aw'.\"}",
+          "raw_sha256": "9d020cbbbb4432a19f40944e9f49d45869a5caff0da8bcd936b5f52e74c47c95",
+          "provider_usage": {
+            "prompt_tokens": 2136,
+            "completion_tokens": 48,
+            "total_tokens": 2184
+          },
+          "messages_sha256": "68a6107fe78762c1831118190e018255398de5dab7dad535063afe65588576a4"
+        }
+      ]
+    }
+  },
+  "case": {
+    "case_id": "webdev_001",
+    "question": "asyncio.wait_for(aw, timeout) 超时后会怎样处理 aw？为什么实际等待时间可能大于 timeout？",
+    "source_ids": [
+      "asyncio_task"
+    ]
+  }
+}

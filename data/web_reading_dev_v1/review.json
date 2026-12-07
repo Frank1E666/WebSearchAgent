@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "dataset_id": "web_reading_dev_v1",
+  "review_date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "review_kind": "independent_assistant_source_review",
+  "reviewer": "assistant_task_realweb_review",
+  "human_reviewed": false,
+  "review_scope": "冻结网页、20个问题及参考答案、25个字符证据跨度、评分边界和求解器公开输入白名单；不是模型输出的人工语义判卷。",
+  "files_sha256": {
+    "sources.json": "ca939203a72c132212ad257c0df044a095dddffb86d3064b105cea0902cf37d8",
+    "cases.jsonl": "1a4ce64a8f3f5bf38f3292c822a535b28b0a9ab7b6954eec83907dbff2104f29"
+  },
+  "dataset_fingerprint": "34b5543f2bb12c1cfa77b9529315cf9c1619a7b2188cf899d53294bc4ea49452",
+  "mechanical_validation": {
+    "all_hashes_and_spans_valid": true,
+    "cases": 20,
+    "sources": 8,
+    "evidence_spans": 25,
+    "cross_group_cases": 9,
+    "scoring_integrity_tests_passed": 16
+  },
+  "annotation_findings_resolved": [
+    {
+      "case_id": "webdev_015",
+      "finding": "load 段的 hook 优先级不能单独充当 loads API 的完整支持链。",
+      "resolution": "补加 load_loads_equivalence 必需证据组及跨段标签。"
+    },
+    {
+      "case_id": "webdev_013",
+      "finding": "所有待处理 future 执行完的中文表述容易被误解为已取消的排队任务仍需执行。",
+      "resolution": "澄清进程等待未完成任务处理完，cancel_futures 不取消已启动任务。"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "webdev_001",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "两项必要支持分别为取消并抛异常、等待取消完成；不能把 timeout 当作严格墙钟上限。"
+    },
+    {
+      "case_id": "webdev_002",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "原文区别 Task.cancel 请求与实际取消，并说明抑制 CancelledError 后调用 uncancel；不主张应常规抑制取消。"
+    },
+    {
+      "case_id": "webdev_003",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "无答案范围仅限冻结页面未给额外取消耗时的统一精确毫秒值，不断言实际运行无法测量。"
+    },
+    {
+      "case_id": "webdev_004",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "字段 metadata 段明确使用 MappingProxyType 包装；短答别名只做完整表达匹配。"
+    },
+    {
+      "case_id": "webdev_005",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "frozen 章节明确模拟不可变性，初始化改用 object.__setattr__ 带来代价；两组均需保留。"
+    },
+    {
+      "case_id": "webdev_006",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "tiny performance penalty 不支持固定百分比；仅接受证据不足，不把该形容词转成数值。"
+    },
+    {
+      "case_id": "webdev_007",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "is_relative_to 明确为字符串操作，不读文件系统，也不特殊处理 ..。"
+    },
+    {
+      "case_id": "webdev_008",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "resolve(strict=False) 说明尽可能解析后追加剩余路径，不检查剩余部分存在性。"
+    },
+    {
+      "case_id": "webdev_009",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "给定文档不提供任意机器处理十万路径的统一最坏毫秒界限。"
+    },
+    {
+      "case_id": "webdev_010",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "已检查上下文：3.13 filter 更新确实位于 Connection.iterdump 末尾，下一节才是 backup。"
+    },
+    {
+      "case_id": "webdev_011",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "已检查标题：并发访问支持句属于 Connection.backup；不外推任意 Python 线程用法都安全。"
+    },
+    {
+      "case_id": "webdev_012",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "qmark 序列长度要求和 named 字典要求分别保留；named 额外项被忽略也有来源。"
+    },
+    {
+      "case_id": "webdev_013",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "经复核澄清 reference_answer：进程等待与 pending 取消不是同一概念，已启动任务不会被 cancel_futures 强杀。"
+    },
+    {
+      "case_id": "webdev_014",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "代码示例给出 max_workers=1，并在唯一工作线程内等待新提交 future，支持死锁机制解释。"
+    },
+    {
+      "case_id": "webdev_015",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "经复核补齐 loads 与 load 的等价关系证据组；原优先级句位于 load 参数段，不能省掉适用关系。"
+    },
+    {
+      "case_id": "webdev_016",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "API 页面未给处理 1 MB 输入的统一最低吞吐；拒答限定当前来源。"
+    },
+    {
+      "case_id": "webdev_017",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "绝对 URL 覆盖主机/协议机制和攻击者可控参数警告分别支持结论，不把 urljoin 当安全校验器。"
+    },
+    {
+      "case_id": "webdev_018",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "urlencode 明确允许 quote_via=quote，空格转 %20；不混淆默认 quote_plus。"
+    },
+    {
+      "case_id": "webdev_019",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "下标 __missing__ 的工厂行为与 get 不调用工厂由两段分别支持。"
+    },
+    {
+      "case_id": "webdev_020",
+      "status": "accepted_for_development_after_assistant_review",
+      "human_reviewed": false,
+      "notes": "顺序查找、首映射写入和按引用持有映射均有原文支持；不把 ChainMap 当数据副本。"
+    }
+  ],
+  "scoring_review": {
+    "public_inputs": "Only case_id, question, source_ids may enter the solver; gold labels, evidence spans and categories are withheld.",
+    "answer_metric": "Whole normalized string exact match for short answers; explanation correctness remains ungraded until semantic review.",
+    "citation_metric": "Exact quote membership in an authorized source is provenance, not entailment.",
+    "coverage_metric": "Required gold span groups contained in final citations; this is an annotated final-citation coverage proxy, not semantic reader recall.",
+    "gaming_boundary": "Whole-page quotes may cover all groups. Citation length is reported and semantic_support_status remains pending_human_review.",
+    "failure_denominator": "Invalid outputs remain failures rather than disappearing from the exact-match eligible denominator.",
+    "blind_review": "Live outputs can be reviewed under shuffled opaque IDs, with strategy mapping kept separate; no human review has yet been performed."
+  },
+  "comparison_review": {
+    "task_scope": "Supplied frozen-page QA through the actual Agent execution and reader paths; Planner and live Search disabled equally in all arms.",
+    "baseline": "Adapted prefix 0.7 reading policy under the common task/input limits, not an identical rerun of the complete historical Agent.",
+    "arms": "prefix, chunk, chunk_recall use the same sources, questions, budgets and output schema; only intended reading/Recall policy differs.",
+    "recall_observability": "Natural tasks may not compact history. Report actual compaction and Recall counts; separate controlled stress tests from natural evaluation.",
+    "smoke_boundary": "Offline providers exercise protocol and persistence only; their outputs do not count as model quality results.",
+    "interruption_review": "PrefixReader now preserves full-source unread suffix metadata when RunStopped interrupts a read; original stop reason is kept."
+  },
+  "limitations": [
+    "English Python technical documentation with Chinese questions; one domain/platform and 2-3 correlated questions per page.",
+    "All four unanswerable cases concern missing precise performance or timing values; negative example diversity is limited.",
+    "Development cases are visible during implementation. They are not an unseen held-out test set.",
+    "Only five short answers support automatic exact match; eleven mechanism explanations require semantic review.",
+    "Gold span alternatives are not exhaustive; strict quotes and extracted-text newlines can create false negatives for equivalent evidence.",
+    "Cross-paragraph labels do not guarantee evidence crosses the configured reader chunk boundary.",
+    "Character lengths are not model token counts; these pages are not claimed to all exceed 20,000 tokens.",
+    "No human annotation validation, independent human agreement, paid model run or generalization result has been completed."
+  ],
+  "recommendation": "Ready for controlled development and offline integration checks. Before claiming quality gains, run the authorized model experiment and review answers/evidence independently; use new held-out pages for generalization."
+}

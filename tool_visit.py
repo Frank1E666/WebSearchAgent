@@ -1,23 +1,43 @@
+"""Visit tool: one fetch, bounded reading, durable source-linked evidence."""
 import json
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import List, Union
-import requests
-from qwen_agent.tools.base import BaseTool, register_tool
-from prompt import EXTRACTOR_PROMPT 
-import os 
-from openai import OpenAI
-import random
+import os
+from pathlib import Path
 import sys
 import urllib.request
 from urllib.parse import urlsplit
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
+from model_requests import complete
+from run_context import current_run
 
+import requests
+from openai import OpenAI, APIError
+from qwen_agent.tools.base import BaseTool, register_tool
+from page_reader import PageReader, ReadConfig, ExtractionError
 
-WEBCONTENT_MAXLENGTH = int(os.getenv("WEBCONTENT_MAXLENGTH", 150000))
-IGNORE_JINA = os.getenv("IGNORE_JINA", "false").lower() == "true"
-# Visit Tool (Using Jina Reader)
 JINA_READER_URL_PREFIX = "https://r.jina.ai/"
-
 JINA_API_KEY = os.getenv("JINA_API_KEY")
+
+
+def reading_config():
+    for old, new in (("VISIT_MAX_INPUT_TOKENS", "VISIT_MAX_INPUT_UNITS"),
+                     ("VISIT_MAX_TOTAL_TOKENS", "VISIT_MAX_TOTAL_INPUT_UNITS")):
+        if old in os.environ:
+            raise ValueError(f"{old} was an input-size estimate, not provider tokens; use {new}")
+    return ReadConfig(
+        max_input_units=int(os.getenv("VISIT_MAX_INPUT_UNITS", "8192")),
+        max_output_tokens=int(os.getenv("VISIT_MAX_OUTPUT_TOKENS", "1024")),
+        max_output_bytes=int(os.getenv("VISIT_MAX_OUTPUT_BYTES", "16384")),
+        max_calls=int(os.getenv("VISIT_MAX_CALLS", "8")),
+        max_total_input_units=int(os.getenv("VISIT_MAX_TOTAL_INPUT_UNITS", "48000")),
+        retries_per_chunk=int(os.getenv("VISIT_RETRIES_PER_CHUNK", "2")),
+        overlap_chars=int(os.getenv("VISIT_OVERLAP_CHARS", "128")),
+    )
+
+
+def count_reading_units(text):
+    # Offline, conservative text-size estimate. Not Qwen's tokenizer or bill.
+    return len(text.encode("utf-8"))
 
 
 def _jina_request_proxies(reader_url: str):
@@ -41,90 +61,55 @@ def _jina_request_proxies(reader_url: str):
 
 @register_tool('visit', allow_overwrite=True)
 class Visit(BaseTool):
-    # The `description` tells the agent the functionality of this tool.
     name = 'visit'
-    description = 'Visit webpage(s) and return the summary of the content.'
-    # The `parameters` tell the agent what input parameters the tool has.
+    description = ('Read webpages for a goal, returning exact source quotes and coverage. '
+                   'Partial means some content has not been successfully checked.')
     parameters = {
-    "type": "object",
-    "properties": {
-        "url": {
-            "type": ["string", "array"],
-            "items": {
-                "type": "string"
-                },
-            "minItems": 1,
-            "description": "The URL(s) of the webpage(s) to visit. Can be a single URL or an array of URLs."
-      },
-      "goal": {
-            "type": "string",
-            "description": "The goal of the visit for webpage(s)."
-      }
-    },
-    "required": ["url", "goal"]
-  }
-    # The `call` method is the main function of the tool.
-    def call(self, params: Union[str, dict], **kwargs) -> str:
-        try:
-            url = params["url"]
-            goal = params["goal"]
-        except:
-            return "[Visit] Invalid request format: Input must be a JSON object containing 'url' and 'goal' fields"
+        "type": "object",
+        "properties": {
+            "url": {"type": ["string", "array"], "items": {"type": "string"},
+                    "minItems": 1, "description": "HTTP(S) webpage URL or URLs."},
+            "goal": {"type": "string", "description": "Facts to find in these pages."},
+        },
+        "required": ["url", "goal"],
+    }
 
-        if isinstance(url, str):
-            response = self.readpage(url, goal)
-        else:
-            response = []
-            assert isinstance(url, List)
-            with ThreadPoolExecutor(max_workers=3) as executor:
-                futures = {executor.submit(self.readpage, u, goal): u for u in url}
-                for future in as_completed(futures):
-                    try:
-                        response.append(future.result())
-                    except Exception as e:
-                        response.append(f"Error fetching {futures[future]}: {str(e)}")
-            response = "\n=======\n".join(response)
-        
-        print(f'Summary Length {len(response)}; Summary Content {response}')
-        return response.strip()
-    
-    def call_server(self, msgs, max_tries=10):
-        # 使用阿里百炼（DashScope）兼容 OpenAI 接口
-        api_key = os.getenv("DASHSCOPE_API_KEY", "EMPTY")
-        api_base = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-        summary_model = os.getenv("DASHSCOPE_SUMMARY_MODEL", "qwen3-max")
-        # Qwen3.5 defaults to thinking; webpage extraction should return JSON directly.
-        extra_body = {"enable_thinking": False} if summary_model.startswith("qwen3.5-") else {}
-
-        client = OpenAI(
-            api_key=api_key,
-            base_url=api_base,
-        )
-        for attempt in range(max_tries):
+    def call(self, params, **kwargs):
+        if isinstance(params, str):
             try:
-                chat_response = client.chat.completions.create(
-                    model=summary_model,
-                    messages=msgs,
-                    stop=["\n<tool_response>", "<tool_response>"],
-                    temperature=0.7,
-                    timeout=120,
-                    extra_body=extra_body,
-                )
-                content = chat_response.choices[0].message.content
-                if content:
-                    try:
-                        json.loads(content)
-                    except:
-                        # extract json from string 
-                        left = content.find('{')
-                        right = content.rfind('}') 
-                        if left != -1 and right != -1 and left <= right: 
-                            content = content[left:right+1]
-                    return content
-            except:
-                if attempt == (max_tries - 1):
-                    return ""
-                continue
+                params = json.loads(params)
+            except json.JSONDecodeError:
+                return json.dumps({"status": "invalid_request", "error": "Expected JSON."})
+        if not isinstance(params, dict) or not isinstance(params.get("goal"), str):
+            return json.dumps({"status": "invalid_request", "error": "A goal string is required."})
+        urls = params.get("url")
+        urls = [urls] if isinstance(urls, str) else urls
+        if not isinstance(urls, list) or not urls or not all(isinstance(u, str) for u in urls):
+            return json.dumps({"status": "invalid_request", "error": "A URL or nonempty URL list is required."})
+        if any(urlsplit(u).scheme not in {"http", "https"} or not urlsplit(u).netloc for u in urls):
+            return json.dumps({"status": "invalid_request", "error": "Expected HTTP(S) URLs."})
+        if len(urls) == 1:
+            return self.readpage(urls[0], params["goal"])
+        # Explicitly propagate the same task context into each worker thread.
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            futures = [executor.submit(copy_context().run, self.readpage, u, params["goal"]) for u in urls]
+            results = [json.loads(f.result()) for f in futures]
+        return json.dumps({"pages": results, "budget_scope": "task_and_page" if current_run() else "per_page"}, ensure_ascii=False)
+
+    def call_server(self, msgs):
+        """One SDK request. PageReader owns all retries and reserves every call."""
+        model = os.getenv("DASHSCOPE_SUMMARY_MODEL", "qwen3-max")
+        extra = {"enable_thinking": False} if model.startswith("qwen3.5-") else {}
+        return complete(msgs, model, purpose="visit", client_factory=OpenAI,
+                        max_output_tokens=reading_config().max_output_tokens,
+                        temperature=0, extra=extra, return_completion=True)
+
+    def _generate(self, messages):
+        try:
+            return self.call_server(messages)
+        except APIError as exc:
+            # Preserve the failure category without recording headers, keys or bodies.
+            raise ExtractionError(type(exc).__name__) from exc
 
     def jina_readpage(self, url: str) -> str:
         """
@@ -146,13 +131,18 @@ class Visit(BaseTool):
         proxies = _jina_request_proxies(reader_url)
         
         for attempt in range(max_retries):
+            context = current_run()
+            if context:
+                context.check()
             try:
-                response = requests.get(
+                def fetch():
+                    return requests.get(
                     reader_url,
                     headers=headers,
-                    timeout=timeout,
+                    timeout=context.remaining_seconds(timeout) if context else timeout,
                     proxies=proxies,
-                )
+                    )
+                response = context.external_call("fetch", fetch) if context else fetch()
                 if response.status_code == 200:
                     webpage_content = response.text
                     return webpage_content
@@ -160,7 +150,7 @@ class Visit(BaseTool):
                     print(f"[visit][jina] attempt {attempt + 1}/{max_retries}: "
                           f"HTTP {response.status_code}")
                     raise ValueError("jina readpage error")
-            except Exception as e:
+            except (requests.RequestException, ValueError) as e:
                 # Do not log raw exceptions/headers: they can contain credentials.
                 print(f"[visit][jina] attempt {attempt + 1}/{max_retries} failed: "
                       f"{type(e).__name__}")
@@ -171,85 +161,16 @@ class Visit(BaseTool):
 
 
     def readpage(self, url: str, goal: str) -> str:
-        """
-        Attempt to read webpage content by alternating between jina and aidata services.
-        
-        Args:
-            url: The URL to read
-            goal: The goal/purpose of reading the page
-            
-        Returns:
-            str: The webpage content or error message
-        """
-        max_attempts = 10
-        for attempt in range(max_attempts):
-            # Alternate between jina and aidata
-            content = self.jina_readpage(url)
-            sevice = "jina"
-
-            # Check if we got valid content
-            print(sevice)
-            # print(content)
-            if content and not content.startswith("[visit] Failed to read page.") and content != "[visit] Empty content." and not content.startswith("[document_parser]"):
-                content = content[:WEBCONTENT_MAXLENGTH]
-                messages = [{"role":"user","content": EXTRACTOR_PROMPT.format(webpage_content=content, goal=goal)}]
-                parse_retry_times = 0
-                raw = self.call_server(messages)
-
-                # 如果网页超长，返回结果是 {\n 这种形式
-                summary_retries = 3
-                while len(raw) < 10 and summary_retries >= 0:
-                    truncate_length = int(0.7 * len(content)) if summary_retries > 0 else 25000
-                    status_msg = (
-                        f"[visit] Summary url[{url}] " 
-                        f"attempt {3 - summary_retries + 1}/3, "
-                        f"content length: {len(content)}, "
-                        f"truncating to {truncate_length} chars"
-                    ) if summary_retries > 0 else (
-                        f"[visit] Summary url[{url}] failed after 3 attempts, "
-                        f"final truncation to 25000 chars"
-                    )
-                    print(status_msg)
-                    content = content[:truncate_length]
-                    extraction_prompt = EXTRACTOR_PROMPT.format(
-                        webpage_content=content,
-                        goal=goal
-                    )
-                    messages = [{"role": "user", "content": extraction_prompt}]
-                    raw = self.call_server(messages)
-                    summary_retries -= 1
-                # 说明 raw 的长度大于10或者已经retry 超出了 
-                parse_retry_times = 0
-                while parse_retry_times < 3:
-                    try:
-                        # 尝试 parse json
-                        raw = json.loads(raw)
-                        break
-                    except:
-                        raw = self.call_server(messages)
-                        parse_retry_times += 1
-                # parse 失败
-                if parse_retry_times >= 3:
-                    useful_information = "The useful information in {url} for user goal {goal} as follows: \n\n".format(url=url, goal=goal)
-                    useful_information += "Evidence in page: \n" + "The provided webpage content could not be accessed. Please check the URL or file format." + "\n\n"
-                    useful_information += "Summary: \n" + "The webpage content could not be processed, and therefore, no information is available." + "\n\n"
-                # parse 成功
-                else:
-                    useful_information = "The useful information in {url} for user goal {goal} as follows: \n\n".format(url=url, goal=goal)
-                    useful_information += "Evidence in page: \n" + str(raw["evidence"]) + "\n\n"
-                    useful_information += "Summary: \n" + str(raw["summary"]) + "\n\n"
-
-                    summary_retries -= 1
-
-                if len(useful_information) < 10 and summary_retries < 0:
-                    print("[visit] Could not generate valid summary after maximum retries")
-                    useful_information = "[visit] Failed to read page"
-                print("jinai_return true")
-                return useful_information
-                
-            # If we're on the last attempt, return the last result
-            if attempt == max_attempts - 1:
-                useful_information = "The useful information in {url} for user goal {goal} as follows: \n\n".format(url=url, goal=goal)
-                useful_information += "Evidence in page: \n" + "The provided webpage content could not be accessed. Please check the URL or file format." + "\n\n"
-                useful_information += "Summary: \n" + "The webpage content could not be processed, and therefore, no information is available." + "\n\n"
-                return useful_information
+        content = self.jina_readpage(url)
+        if content.startswith(("[visit] Failed", "[visit] Empty", "[document_parser]")):
+            return json.dumps({"url": url, "goal": goal, "status": "fetch_failed",
+                               "evidence": [], "note": "No successful reader response; no conclusion about page facts."})
+        context = current_run()
+        root = context.directory / "pages" if context else Path(os.getenv("VISIT_ARTIFACT_DIR", str(Path(__file__).parent / "artifacts" / "visits")))
+        result = PageReader(count_reading_units, self._generate, root, reading_config()).read(url, goal, content)
+        # Raw responses and full prompts stay in the artifact; never echo them back to the agent.
+        visible = {k: v for k, v in result.items() if k not in {"requests", "chunks"}}
+        visible["accounting"] = "input_budget_in_utf8_bytes_plus_chat_overhead;output_bytes_and_provider_tokens_separate"
+        visible["source_scope"] = "Full Jina reader response, not original HTML or dynamically rendered DOM."
+        visible["evidence_limit"] = "Exact quotes are source-checked; relevance and semantic completeness are not guaranteed."
+        return json.dumps(visible, ensure_ascii=False)

@@ -1,0 +1,59 @@
+{
+  "kind": "retained_real_native_recall_parameter_failure",
+  "source_record_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/record.json",
+  "source_record_sha256": "57cc02cf537098dfd3d48151f9fc78b1ab602b4a798232a1bc2b21dc47a65694",
+  "source_response_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/model_responses/5cefec605368445199b236bc12eb4424.json",
+  "source_response_sha256": "9014022531c596a6e74ac02c4f571b8af811dbdcf5bdaca2a164a382af7b5889",
+  "source_page_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/pages/c6ac7bac19f84bf186e68cd1ecfda79b/result.json",
+  "source_page_sha256": "10cc5c97940e061711282559734d514f30083de34059f115cc67e859ab7f582d",
+  "source_snapshot_path": "artifacts/nativerun1207/s1/runs/webdev_001__chunk_recall/runtime/0f9a045bc9e84b9c83d49babacdec39f/pages/c6ac7bac19f84bf186e68cd1ecfda79b/page.txt",
+  "source_snapshot_sha256": "a183404fc223d9f0393f29afbd482f91e5814c08a8033465db847f6ba453ec66",
+  "message": {
+    "content": "",
+    "refusal": null,
+    "role": "assistant",
+    "annotations": null,
+    "audio": null,
+    "function_call": null,
+    "tool_calls": [
+      {
+        "id": "call_e25095e70c46443e8a2acfe0",
+        "function": {
+          "arguments": "{\"evidence_id\": \"ev_1fb449b3b406c9b9b84ce927\", \"context_chars\": 400}",
+          "name": "recall"
+        },
+        "type": "function",
+        "index": 0
+      }
+    ]
+  },
+  "metadata": {
+    "id": "chatcmpl-a31eff27-86ce-901d-a4a7-a63c4184b9a6",
+    "response_model": "qwen3.8-flash",
+    "finish_reason": "tool_calls",
+    "request_id": "a31eff27-86ce-901d-a4a7-a63c4184b9a6",
+    "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk_recall\\runtime\\0f9a045bc9e84b9c83d49babacdec39f\\model_responses\\5cefec605368445199b236bc12eb4424.json"
+  },
+  "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 2555,
+    "total_tokens": 2618,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": null,
+      "rejected_prediction_tokens": null,
+      "text_tokens": 63
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": 2555
+    }
+  },
+  "arguments_sha256": "591e63988de7fb5209661ad1726b7f4835a5c26e339f1260cbde36723ac15748",
+  "original_outcome": "invalid_action / invalid_tool_arguments; Recall not dispatched",
+  "synthetic_success_policy": "Only a separate explicitly synthetic include_context=true request is tested for the new interface; the historical 400 request remains invalid."
+}

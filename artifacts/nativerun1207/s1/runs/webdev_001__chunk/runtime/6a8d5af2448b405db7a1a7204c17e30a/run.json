@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "run_id": "6a8d5af2448b405db7a1a7204c17e30a",
+  "created_at": "2026-12-07T05:30:55.368770+00:00",
+  "status": "stopped",
+  "stop_reason": "call_budget_exhausted",
+  "elapsed_seconds": 65.32704750000266,
+  "limits": {
+    "max_calls": 24,
+    "max_tokens_estimate": 120000,
+    "timeout_seconds": 180
+  },
+  "call_count": 24,
+  "accounted_tokens": 63725,
+  "in_flight_reservation": 0,
+  "remaining_estimate": 56275,
+  "in_flight_count": 0,
+  "usage_unknown_count": 0,
+  "last_denial": {
+    "purpose": "visit",
+    "reason": "call_budget_exhausted",
+    "elapsed_seconds": 65.3100667000108
+  },
+  "calls": [
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:1",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 0.005891200009500608,
+      "input_estimate": 2116,
+      "output_reservation": 1024,
+      "reserved_estimate": 3140,
+      "accounted_tokens": 748,
+      "provider_usage": {
+        "prompt_tokens": 668,
+        "completion_tokens": 80,
+        "total_tokens": 748
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\c65cc72f63c448fa8315446155437033.json",
+      "ended_seconds": 3.064313300012145
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:2",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 3.085822100023506,
+      "input_estimate": 8163,
+      "output_reservation": 1024,
+      "reserved_estimate": 9187,
+      "accounted_tokens": 2569,
+      "provider_usage": {
+        "prompt_tokens": 2314,
+        "completion_tokens": 255,
+        "total_tokens": 2569
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\b267a41f677b4a32a669770e51d05b04.json",
+      "ended_seconds": 6.334482300007949
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:3",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 6.357082700007595,
+      "input_estimate": 8195,
+      "output_reservation": 1024,
+      "reserved_estimate": 9219,
+      "accounted_tokens": 2325,
+      "provider_usage": {
+        "prompt_tokens": 2254,
+        "completion_tokens": 71,
+        "total_tokens": 2325
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\458e252a5d88467abe20060a1adcf471.json",
+      "ended_seconds": 8.571929199999431
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:4",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 8.58072450000327,
+      "input_estimate": 8186,
+      "output_reservation": 1024,
+      "reserved_estimate": 9210,
+      "accounted_tokens": 2409,
+      "provider_usage": {
+        "prompt_tokens": 2351,
+        "completion_tokens": 58,
+        "total_tokens": 2409
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\1535e1259aa9415c883fb566a4304398.json",
+      "ended_seconds": 10.646252200007439
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:5",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 10.654747399996268,
+      "input_estimate": 8219,
+      "output_reservation": 1024,
+      "reserved_estimate": 9243,
+      "accounted_tokens": 2330,
+      "provider_usage": {
+        "prompt_tokens": 2257,
+        "completion_tokens": 73,
+        "total_tokens": 2330
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\dbbc819d19934b0eb312dc2f83c1cacd.json",
+      "ended_seconds": 13.721328300016467
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:6",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 13.729822299996158,
+      "input_estimate": 8224,
+      "output_reservation": 1024,
+      "reserved_estimate": 9248,
+      "accounted_tokens": 2176,
+      "provider_usage": {
+        "prompt_tokens": 2115,
+        "completion_tokens": 61,
+        "total_tokens": 2176
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\a7ee4ddc98544bc28e5fecbda294e756.json",
+      "ended_seconds": 15.980830900021829
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:7",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 15.994341600016924,
+      "input_estimate": 7585,
+      "output_reservation": 1024,
+      "reserved_estimate": 8609,
+      "accounted_tokens": 2358,
+      "provider_usage": {
+        "prompt_tokens": 2274,
+        "completion_tokens": 84,
+        "total_tokens": 2358
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\4490a43ced664cf489d8811dd5b900bb.json",
+      "ended_seconds": 18.623669699998572
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:8",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 18.64270240001497,
+      "input_estimate": 8214,
+      "output_reservation": 1024,
+      "reserved_estimate": 9238,
+      "accounted_tokens": 2714,
+      "provider_usage": {
+        "prompt_tokens": 2328,
+        "completion_tokens": 386,
+        "total_tokens": 2714
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\7cc8aa9a80b044e6899a4be07acc1810.json",
+      "ended_seconds": 22.847310300014215
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:9",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 22.868250900006387,
+      "input_estimate": 8158,
+      "output_reservation": 1024,
+      "reserved_estimate": 9182,
+      "accounted_tokens": 2181,
+      "provider_usage": {
+        "prompt_tokens": 2126,
+        "completion_tokens": 55,
+        "total_tokens": 2181
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\c6a5cfb4ffc046569cda739c473146ca.json",
+      "ended_seconds": 24.930160500021884
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:10",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 24.93879410001682,
+      "input_estimate": 8219,
+      "output_reservation": 1024,
+      "reserved_estimate": 9243,
+      "accounted_tokens": 2302,
+      "provider_usage": {
+        "prompt_tokens": 2252,
+        "completion_tokens": 50,
+        "total_tokens": 2302
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\0eeea382c26144a3bb7414fa169ab9bc.json",
+      "ended_seconds": 27.11529220000375
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:11",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 27.123765399999684,
+      "input_estimate": 8223,
+      "output_reservation": 1024,
+      "reserved_estimate": 9247,
+      "accounted_tokens": 2320,
+      "provider_usage": {
+        "prompt_tokens": 2253,
+        "completion_tokens": 67,
+        "total_tokens": 2320
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\dedbf25773084089af990b9af053bc81.json",
+      "ended_seconds": 29.41805259999819
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:12",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 29.427483900013613,
+      "input_estimate": 8220,
+      "output_reservation": 1024,
+      "reserved_estimate": 9244,
+      "accounted_tokens": 2405,
+      "provider_usage": {
+        "prompt_tokens": 2356,
+        "completion_tokens": 49,
+        "total_tokens": 2405
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\b931b43518064d00b006e4df9014086d.json",
+      "ended_seconds": 31.30681390000973
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:13",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 31.321359699999448,
+      "input_estimate": 13642,
+      "output_reservation": 1024,
+      "reserved_estimate": 14666,
+      "accounted_tokens": 4178,
+      "provider_usage": {
+        "prompt_tokens": 4097,
+        "completion_tokens": 81,
+        "total_tokens": 4178
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\64c1770975c34aa5b6d88ae901d10a1e.json",
+      "ended_seconds": 33.858228600001894
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:14",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 33.879238599998644,
+      "input_estimate": 8201,
+      "output_reservation": 1024,
+      "reserved_estimate": 9225,
+      "accounted_tokens": 2630,
+      "provider_usage": {
+        "prompt_tokens": 2326,
+        "completion_tokens": 304,
+        "total_tokens": 2630
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\f37bebf4f1da42c782146b543d35178b.json",
+      "ended_seconds": 37.808600500022294
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:15",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 37.83403830000316,
+      "input_estimate": 8210,
+      "output_reservation": 1024,
+      "reserved_estimate": 9234,
+      "accounted_tokens": 2499,
+      "provider_usage": {
+        "prompt_tokens": 2256,
+        "completion_tokens": 243,
+        "total_tokens": 2499
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\144a2ccf11f0466e9ec89fc993bc4f62.json",
+      "ended_seconds": 40.95064710002043
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:16",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 40.9595616000006,
+      "input_estimate": 8201,
+      "output_reservation": 1024,
+      "reserved_estimate": 9225,
+      "accounted_tokens": 2425,
+      "provider_usage": {
+        "prompt_tokens": 2353,
+        "completion_tokens": 72,
+        "total_tokens": 2425
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\425d2a1a473640e797d9fd6acdbd95d1.json",
+      "ended_seconds": 43.358809099998325
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:17",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 43.368183200014755,
+      "input_estimate": 8208,
+      "output_reservation": 1024,
+      "reserved_estimate": 9232,
+      "accounted_tokens": 2191,
+      "provider_usage": {
+        "prompt_tokens": 2137,
+        "completion_tokens": 54,
+        "total_tokens": 2191
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\aac5887f1733490f848dd6333fa1c147.json",
+      "ended_seconds": 45.37805240001762
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:18",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 45.38777000000118,
+      "input_estimate": 8194,
+      "output_reservation": 1024,
+      "reserved_estimate": 9218,
+      "accounted_tokens": 2180,
+      "provider_usage": {
+        "prompt_tokens": 2107,
+        "completion_tokens": 73,
+        "total_tokens": 2180
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\62414cd6048847e4b68caef403aa0a98.json",
+      "ended_seconds": 48.01111590000801
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:19",
+      "purpose": "scratchpad",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 48.02585440000985,
+      "input_estimate": 6522,
+      "output_reservation": 1024,
+      "reserved_estimate": 7546,
+      "accounted_tokens": 2354,
+      "provider_usage": {
+        "prompt_tokens": 2090,
+        "completion_tokens": 264,
+        "total_tokens": 2354
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\e2616a632c7a4ff9982e0c1e35cf974c.json",
+      "ended_seconds": 51.73633470002096
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:20",
+      "purpose": "main",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 51.74197450000793,
+      "input_estimate": 26642,
+      "output_reservation": 1024,
+      "reserved_estimate": 27666,
+      "accounted_tokens": 8816,
+      "provider_usage": {
+        "prompt_tokens": 8734,
+        "completion_tokens": 82,
+        "total_tokens": 8816
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\d89fa6695b9e46d4b4396443fa28001c.json",
+      "ended_seconds": 54.52890400000615
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:21",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 54.54842639999697,
+      "input_estimate": 8223,
+      "output_reservation": 1024,
+      "reserved_estimate": 9247,
+      "accounted_tokens": 2414,
+      "provider_usage": {
+        "prompt_tokens": 2354,
+        "completion_tokens": 60,
+        "total_tokens": 2414
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\941e1989114d424ab98e775659223627.json",
+      "ended_seconds": 57.243815699999686
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:22",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 57.24944450001931,
+      "input_estimate": 8222,
+      "output_reservation": 1024,
+      "reserved_estimate": 9246,
+      "accounted_tokens": 2298,
+      "provider_usage": {
+        "prompt_tokens": 2250,
+        "completion_tokens": 48,
+        "total_tokens": 2298
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\beaa06b23c054349a03c25d0a30e97b4.json",
+      "ended_seconds": 59.668075100024
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:23",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 59.6730429000163,
+      "input_estimate": 8217,
+      "output_reservation": 1024,
+      "reserved_estimate": 9241,
+      "accounted_tokens": 2569,
+      "provider_usage": {
+        "prompt_tokens": 2326,
+        "completion_tokens": 243,
+        "total_tokens": 2569
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\570ffc39a7d542d18ca3cb878ba11e9d.json",
+      "ended_seconds": 62.946365200012224
+    },
+    {
+      "request_id": "6a8d5af2448b405db7a1a7204c17e30a:24",
+      "purpose": "visit",
+      "model": "qwen3.8-flash",
+      "status": "finished",
+      "outcome": "returned",
+      "started_seconds": 62.96738170000026,
+      "input_estimate": 8205,
+      "output_reservation": 1024,
+      "reserved_estimate": 9229,
+      "accounted_tokens": 2334,
+      "provider_usage": {
+        "prompt_tokens": 2247,
+        "completion_tokens": 87,
+        "total_tokens": 2334
+      },
+      "error_type": null,
+      "response_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\model_responses\\673def548f6842ccb0ddb75d1a0f718b.json",
+      "ended_seconds": 65.30086660000961
+    }
+  ],
+  "accounting": "estimated_input_plus_output_cap_reserved;provider_tokens_when_available;unknown_usage_keeps_reservation",
+  "billing_limit": "not_a_currency_cap;search_and_fetch_fees_not_estimated",
+  "result_path": "C:\\找工作\\websearch-longread-20261205\\WebSearchAgent\\artifacts\\nativerun1207\\s1\\runs\\webdev_001__chunk\\runtime\\6a8d5af2448b405db7a1a7204c17e30a\\run.json"
+}

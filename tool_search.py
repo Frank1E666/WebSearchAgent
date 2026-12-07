@@ -4,6 +4,7 @@ from typing import List, Union
 import requests
 import os
 import time
+from run_context import current_run
 
 SEARCH_API_URL = os.getenv("SEARCH_API_URL")
 GOOGLE_SEARCH_KEY = os.getenv("GOOGLE_SEARCH_KEY")
@@ -44,33 +45,39 @@ class Search(BaseTool):
 
         max_retries = 8
         for i in range(max_retries):
+            context = current_run()
+            if context:
+                context.check()
             # 每次重试都建一个新 Session，避免复用已被服务器关闭的连接
             session = requests.Session()
             try:
-                response = session.post(url, headers=headers, data=json.dumps(data), timeout=15)
+                def request():
+                    return session.post(url, headers=headers, data=json.dumps(data),
+                                        timeout=context.remaining_seconds(15) if context else 15)
+                response = context.external_call("search", request) if context else request()
                 if response.status_code == 429:
                     # 指数退避：0.5s, 1s, 2s, 4s, 8s ...
                     wait = 0.5 * (2 ** i)
                     print(f"[search] 429 Rate limit, retry {i+1}/{max_retries} after {wait:.1f}s ...")
-                    time.sleep(wait)
+                    context.sleep(wait) if context else time.sleep(wait)
                     continue
                 results = response.json()
                 break
-            except Exception as e:
-                print(f"[search] attempt {i+1}/{max_retries} failed: {e}")
+            except (requests.RequestException, ValueError) as e:
+                print(f"[search] attempt {i+1}/{max_retries} failed: {type(e).__name__}")
                 if i == max_retries - 1:
                     return "Google search failed, please try again later."
                 # SSL/网络错误：指数退避，让服务端恢复
                 wait = 1 * (2 ** i)
                 print(f"[search] retrying after {wait:.1f}s ...")
-                time.sleep(wait)
+                context.sleep(wait) if context else time.sleep(wait)
             finally:
                 session.close()
         else:
             return f"Google search failed after {max_retries} retries."
 
         if response.status_code != 200:
-            raise Exception(f"Error: {response.status_code} - {response.text}")
+            raise RuntimeError(f"Search HTTP {response.status_code}")
 
         try:
             if "organic" not in results:
@@ -118,6 +125,7 @@ class Search(BaseTool):
             results = []
             for q in query:
                 results.append(self.google_search(q))
-                time.sleep(0.3)  # 串行执行，约 3 req/s，低于 5 req/s 限制
+                context = current_run()
+                context.sleep(0.3) if context else time.sleep(0.3)
             response = "\n=======\n".join(results)
         return response

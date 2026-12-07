@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "reviewer": "assistant_not_human",
+  "purpose": "Offline evidence-annotation review and unchanged-answer rescoring",
+  "no_model_calls": true,
+  "no_network_calls": true,
+  "new_model_quality_result": false,
+  "parent_dataset": {
+    "dataset_id": "web_reading_dev_v1",
+    "fingerprint": "34b5543f2bb12c1cfa77b9529315cf9c1619a7b2188cf899d53294bc4ea49452",
+    "files_sha256": {
+      "sources.json": "ca939203a72c132212ad257c0df044a095dddffb86d3064b105cea0902cf37d8",
+      "cases.jsonl": "1a4ce64a8f3f5bf38f3292c822a535b28b0a9ab7b6954eec83907dbff2104f29"
+    },
+    "cases": 20,
+    "sources": 8,
+    "answerable_cases": 16,
+    "unanswerable_cases": 4,
+    "required_evidence_spans": 25,
+    "cross_group_cases": 9,
+    "source_lengths_chars": {
+      "asyncio_task": 41821,
+      "dataclasses": 28980,
+      "pathlib": 52152,
+      "sqlite3": 71547,
+      "concurrent_futures": 19732,
+      "json": 24297,
+      "urllib_parse": 26536,
+      "collections": 44236
+    },
+    "annotations": "assistant_authored_not_human_gold",
+    "split": "development",
+    "all_hashes_and_spans_valid": true,
+    "limitations": [
+      "English Python documentation only; Chinese questions.",
+      "Several questions per source are correlated; no population or live-search claim.",
+      "No human gold review yet; annotations are assistant-authored development labels."
+    ]
+  },
+  "revised_dataset": {
+    "dataset_id": "web_reading_dev_v2",
+    "fingerprint": "4cd93d6a24e5493f553496e6c256ac4e8273c2a0032dda410079500572bc1d98",
+    "files_sha256": {
+      "sources.json": "f51f381ee7601b0195f35d31bf5b79d5ee15ba22ac533a44e61fd9a46d197d34",
+      "cases.jsonl": "6d7a4e4c4a0be3d414e82e98ec8db5a317b42306e4103b8742df057436f6e9b9"
+    },
+    "cases": 20,
+    "sources": 8,
+    "answerable_cases": 16,
+    "unanswerable_cases": 4,
+    "required_evidence_spans": 25,
+    "cross_group_cases": 9,
+    "source_lengths_chars": {
+      "asyncio_task": 41821,
+      "dataclasses": 28980,
+      "pathlib": 52152,
+      "sqlite3": 71547,
+      "concurrent_futures": 19732,
+      "json": 24297,
+      "urllib_parse": 26536,
+      "collections": 44236
+    },
+    "annotations": "assistant_authored_not_human_gold",
+    "split": "development",
+    "all_hashes_and_spans_valid": true,
+    "limitations": [
+      "English Python documentation only; Chinese questions.",
+      "Several questions per source are correlated; no population or live-search claim.",
+      "No human gold review yet; annotations are assistant-authored development labels.",
+      "v2 annotations were reviewed after observing development outputs; rescoring old answers measures a label revision, not model improvement. No human semantic review has been performed."
+    ]
+  },
+  "statistics": {
+    "reviewed_cases": 20,
+    "reviewed_spans": 25,
+    "changed_cases": 4,
+    "changed_spans": 5,
+    "required_groups_before": 25,
+    "required_groups_after": 25,
+    "evidence_characters_before": 4552,
+    "evidence_characters_after": 4068
+  },
+  "cases": [
+    {
+      "case_id": "webdev_001",
+      "question": "asyncio.wait_for(aw, timeout) 超时后会怎样处理 aw？为什么实际等待时间可能大于 timeout？",
+      "decision": "shorten_irrelevant_branches",
+      "rationale": "问题只要求超时取消/TimeoutError，以及等待实际取消的因果关系；shield 避免取消和取消中异常传播不是这两个问题的必要证据。",
+      "required_groups": [
+        "timeout_action",
+        "wait_for_cancellation"
+      ],
+      "spans_reviewed": 2,
+      "changes": [
+        {
+          "group": "timeout_action",
+          "before": {
+            "source_id": "asyncio_task",
+            "start": 23169,
+            "end": 23287,
+            "quote": "If a timeout occurs, it cancels\naw\nand raises\nTimeoutError\n.\nTo prevent\naw\nfrom being cancelled, wrap it in\nshield()\n.",
+            "group": "timeout_action"
+          },
+          "after": {
+            "source_id": "asyncio_task",
+            "start": 23169,
+            "end": 23229,
+            "quote": "If a timeout occurs, it cancels\naw\nand raises\nTimeoutError\n.",
+            "group": "timeout_action"
+          },
+          "reason": "问题只要求超时取消/TimeoutError，以及等待实际取消的因果关系；shield 避免取消和取消中异常传播不是这两个问题的必要证据。"
+        },
+        {
+          "group": "wait_for_cancellation",
+          "before": {
+            "source_id": "asyncio_task",
+            "start": 23288,
+            "end": 23461,
+            "quote": "The function will wait until the future is actually cancelled,\nso the total wait time may exceed the\ntimeout\n. If an exception\nhappens during cancellation, it is propagated.",
+            "group": "wait_for_cancellation"
+          },
+          "after": {
+            "source_id": "asyncio_task",
+            "start": 23288,
+            "end": 23398,
+            "quote": "The function will wait until the future is actually cancelled,\nso the total wait time may exceed the\ntimeout\n.",
+            "group": "wait_for_cancellation"
+          },
+          "reason": "问题只要求超时取消/TimeoutError，以及等待实际取消的因果关系；shield 避免取消和取消中异常传播不是这两个问题的必要证据。"
+        }
+      ]
+    },
+    {
+      "case_id": "webdev_002",
+      "question": "Task.cancel() 是否保证任务一定取消？如果协程决定抑制取消异常，文档要求它还调用什么方法？",
+      "decision": "retain",
+      "rationale": "保留两组完整取消条件链：协程可以抑制取消、cancel 不保证成功，以及决定抑制时需额外 uncancel。不能只保留方法名而删掉前提。",
+      "required_groups": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_003",
+      "question": "这份文档规定，wait_for 的 timeout=1 秒时，等待取消最多还可以额外耗时多少毫秒？",
+      "decision": "retain",
+      "rationale": "原文没有取消处理额外耗时的固定毫秒上界；保留限定页面下无答案标注，不以文档定性描述推出数值。",
+      "required_groups": [],
+      "spans_reviewed": 0,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_004",
+      "question": "dataclasses.field 的 metadata 会用哪个类型包装，从而提供只读视图？",
+      "decision": "retain",
+      "rationale": "保留 metadata 的指代上下文，以及 MappingProxyType/read-only 的连贯说明；只截方法名不能同时说明处理对象与只读作用。",
+      "required_groups": [
+        "readonly_metadata"
+      ],
+      "spans_reviewed": 1,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_005",
+      "question": "dataclass 的 frozen=True 是否意味着对象真正不可变？为什么生成的 __init__ 会有一点性能损耗？",
+      "decision": "shorten_irrelevant_branches",
+      "rationale": "保留不能创建真正不可变对象、frozen=True 模拟不可变两项事实；删去未被问到的 setter/deleter 抛错旁支。初始化不能简单赋值且必须 object.__setattr__ 的第二组保持原样。",
+      "required_groups": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "spans_reviewed": 2,
+      "changes": [
+        {
+          "group": "emulated_immutability",
+          "before": {
+            "source_id": "dataclasses",
+            "start": 22598,
+            "end": 22901,
+            "quote": "It is not possible to create truly immutable Python objects.  However,\nby passing\nfrozen=True\nto the\n@dataclass\ndecorator you can\nemulate immutability.  In that case, dataclasses will add\n__setattr__()\nand\n__delattr__()\nmethods to the class.  These\nmethods will raise a\nFrozenInstanceError\nwhen invoked.",
+            "group": "emulated_immutability"
+          },
+          "after": {
+            "source_id": "dataclasses",
+            "start": 22598,
+            "end": 22749,
+            "quote": "It is not possible to create truly immutable Python objects.  However,\nby passing\nfrozen=True\nto the\n@dataclass\ndecorator you can\nemulate immutability.",
+            "group": "emulated_immutability"
+          },
+          "reason": "保留不能创建真正不可变对象、frozen=True 模拟不可变两项事实；删去未被问到的 setter/deleter 抛错旁支。初始化不能简单赋值且必须 object.__setattr__ 的第二组保持原样。"
+        }
+      ]
+    },
+    {
+      "case_id": "webdev_006",
+      "question": "这份文档给出的 frozen=True 初始化性能损耗的精确百分比是多少？",
+      "decision": "retain",
+      "rationale": "原文仅定性说明 tiny penalty，没有固定百分比；保留无答案，不把主观小幅理解成量化值。",
+      "required_groups": [],
+      "spans_reviewed": 0,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_007",
+      "question": "PurePath.is_relative_to() 会读取文件系统，并把 .. 先解析成真实上级目录再判断吗？",
+      "decision": "retain",
+      "rationale": "两项否定（不访问文件系统、不特殊处理 ..）都直接对应问题，当前一句已足够紧凑且完整，保留。",
+      "required_groups": [
+        "lexical_path_check"
+      ],
+      "spans_reviewed": 1,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_008",
+      "question": "Path.resolve(strict=False) 遇到不存在的路径部分时，如何构造返回路径？",
+      "decision": "shorten_irrelevant_branches",
+      "rationale": "只问 strict=False，保留该明确前提以及尽可能解析/剩余路径不检查存在性；删去 strict=True/OSError 分支。",
+      "required_groups": [
+        "non_strict_resolution"
+      ],
+      "spans_reviewed": 1,
+      "changes": [
+        {
+          "group": "non_strict_resolution",
+          "before": {
+            "source_id": "pathlib",
+            "start": 24713,
+            "end": 24938,
+            "quote": "If a path doesn’t exist or a symlink loop is encountered, and\nstrict\nis\nTrue\n,\nOSError\nis raised.  If\nstrict\nis\nFalse\n, the path is\nresolved as far as possible and any remainder is appended without checking\nwhether it exists.",
+            "group": "non_strict_resolution"
+          },
+          "after": {
+            "source_id": "pathlib",
+            "start": 24812,
+            "end": 24938,
+            "quote": "If\nstrict\nis\nFalse\n, the path is\nresolved as far as possible and any remainder is appended without checking\nwhether it exists.",
+            "group": "non_strict_resolution"
+          },
+          "reason": "只问 strict=False，保留该明确前提以及尽可能解析/剩余路径不检查存在性；删去 strict=True/OSError 分支。"
+        }
+      ]
+    },
+    {
+      "case_id": "webdev_009",
+      "question": "这份文档保证，对任意机器上十万个路径执行 Path.resolve()，最多需要多少毫秒？",
+      "decision": "retain",
+      "rationale": "原文没有指定 10 万条路径处理时间上界；保留无答案，不能把方法行为当作性能保证。",
+      "required_groups": [],
+      "spans_reviewed": 0,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_010",
+      "question": "sqlite3.Connection.iterdump 的 filter 参数是哪个 Python 版本新增的？",
+      "decision": "retain",
+      "rationale": "版本号和 filter 参数新增说明必须一起保留，防止将其他 version change 当作本参数版本。",
+      "required_groups": [
+        "filter_version"
+      ],
+      "spans_reviewed": 1,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_011",
+      "question": "Connection.backup() 可以在数据库被其他客户端或同一连接并发访问时工作吗？",
+      "decision": "retain",
+      "rationale": "保留其他客户端或同一连接并发访问两类条件，不将只出现 backup 字样当作并发支持证明。",
+      "required_groups": [
+        "concurrent_backup"
+      ],
+      "spans_reviewed": 1,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_012",
+      "question": "sqlite3 参数替换的 qmark 和 named 两种占位符，对传入参数的类型、数量或键有什么不同要求？",
+      "decision": "retain",
+      "rationale": "qmark 的序列/数量匹配/异常和 named 的 dict/键覆盖/多余项三类约束均对应题目，全部保留。",
+      "required_groups": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_013",
+      "question": "调用 Executor.shutdown(wait=False, cancel_futures=True)，是否意味着 Python 程序可以马上退出，并且已经运行的任务也会被取消？",
+      "decision": "retain",
+      "rationale": "必须同时证明 wait=False 不保证进程立即结束，以及 cancel_futures 只取消未开始的任务、不取消运行或完成的任务；两个条件段均保留。",
+      "required_groups": [
+        "process_exit",
+        "only_pending_cancelled"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_014",
+      "question": "文档中 max_workers=1 的 wait_on_future 示例，为什么在任务里面对新提交的 future 调用 result() 会死锁？",
+      "decision": "retain",
+      "rationale": "保留单 worker、内部 submit 与阻塞 result 的同一代码示例；只摘 deadlock 注释会丢失资源等待形成的原因。",
+      "required_groups": [
+        "single_worker_deadlock"
+      ],
+      "spans_reviewed": 1,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_015",
+      "question": "json.loads 同时设置 object_hook 和 object_pairs_hook 时，哪个优先？",
+      "decision": "retain",
+      "rationale": "保留 object_pairs_hook 优先级，以及 loads 与 load 的行为等价桥接段；题目问 loads，而优先级段位于 load 描述，不能删掉该桥接。",
+      "required_groups": [
+        "hook_priority",
+        "load_loads_equivalence"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_016",
+      "question": "这份 json 文档为 json.loads 解析 1 MB 文件承诺的统一最低吞吐量是多少 MB/s？",
+      "decision": "retain",
+      "rationale": "页面没有 JSON 解码每秒吞吐保证；保留无答案，吞吐依赖输入及环境，不能由接口说明推算。",
+      "required_groups": [],
+      "spans_reviewed": 0,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_017",
+      "question": "把攻击者控制的 username 传给 urljoin(\"https://website.com/users/\", username)，结果一定仍在 website.com 吗？为什么？",
+      "decision": "retain",
+      "rationale": "保留绝对 URL 覆盖 hostname/scheme 的前提，以及 attacker-controlled username 的具体例子；避免只摘 not secure 而丢失攻击成立条件。",
+      "required_groups": [
+        "absolute_url_override",
+        "attacker_controlled_input"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_018",
+      "question": "使用 urlencode 时，如果想让空格编码为 %20 而不是 +，文档列出的 quote_via 替代函数是什么？",
+      "decision": "shorten_irrelevant_branches",
+      "rationale": "问题只问经 quote_via 将空格编码成 %20 的函数；保留 quote_via→quote()→%20 的关系，删去斜杠不编码及 safe 参数控制的旁支。",
+      "required_groups": [
+        "quote_via_option"
+      ],
+      "spans_reviewed": 1,
+      "changes": [
+        {
+          "group": "quote_via_option",
+          "before": {
+            "source_id": "urllib_parse",
+            "start": 24073,
+            "end": 24283,
+            "quote": "An alternate function that can be\npassed as\nquote_via\nis\nquote()\n, which will encode spaces as\n%20\nand not encode ‘/’ characters.  For maximum control of what is quoted, use\nquote\nand specify a value for\nsafe\n.",
+            "group": "quote_via_option"
+          },
+          "after": {
+            "source_id": "urllib_parse",
+            "start": 24073,
+            "end": 24171,
+            "quote": "An alternate function that can be\npassed as\nquote_via\nis\nquote()\n, which will encode spaces as\n%20",
+            "group": "quote_via_option"
+          },
+          "reason": "问题只问经 quote_via 将空格编码成 %20 的函数；保留 quote_via→quote()→%20 的关系，删去斜杠不编码及 safe 参数控制的旁支。"
+        }
+      ]
+    },
+    {
+      "case_id": "webdev_019",
+      "question": "对于 defaultdict(list)，d[missing_key] 和 d.get(missing_key) 在缺失键时是否都会调用 list 工厂？请说明差异。",
+      "decision": "retain",
+      "rationale": "保留默认工厂写入字典、缺失下标访问调用 __missing__、get 不调用默认工厂的完整链条；较长但各部分对应不同必要条件，不为缩短而拆掉。",
+      "required_groups": [
+        "factory_inserts_default",
+        "getitem_vs_get"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    },
+    {
+      "case_id": "webdev_020",
+      "question": "ChainMap 查找键与修改键时会操作哪些底层映射？如果底层映射在外部被修改，ChainMap 会反映变化吗？",
+      "decision": "retain",
+      "rationale": "保留逐层查找/只改第一层与底层映射按引用关联两组机制；否则不能回答外部修改是否可见。",
+      "required_groups": [
+        "lookup_vs_mutation",
+        "live_references"
+      ],
+      "spans_reviewed": 2,
+      "changes": []
+    }
+  ],
+  "snapshot_integrity": [
+    {
+      "path": "snapshots/asyncio_task.html",
+      "sha256": "3b0c075c781b9774f8cf80347251c7521d035e32581e9d9babca1be3204bf2e0",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/asyncio_task.txt",
+      "sha256": "a183404fc223d9f0393f29afbd482f91e5814c08a8033465db847f6ba453ec66",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/collections.html",
+      "sha256": "efcedf844b0fe57374fe5312859d00ee6e13cd6032c64d89bdb0ce990631a920",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/collections.txt",
+      "sha256": "e332059b7d154e2f1b01ef36dbf261e737b1edd0dbc5d1a530d203539463f89e",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/concurrent_futures.html",
+      "sha256": "e6c281fb30f4be5997cf258434431fb41b278694ec724105220b5cb2df56c368",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/concurrent_futures.txt",
+      "sha256": "d2f12c0b9c14cf8e53065c700e42cc17f7608720747e291932eebe28a73be11a",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/dataclasses.html",
+      "sha256": "ce669b148b317cf81d17185f3e14365c288f9d51b28e4d2f67fd8c4e20818f5e",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/dataclasses.txt",
+      "sha256": "55fbe71db72be9f479c7708ed08b4bfd98995b0582908237737bccf5fc86991e",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/json.html",
+      "sha256": "b61e54cb1d5424fd9350787ad0d83953b2ff5da349fd2e800257cc2009be9319",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/json.txt",
+      "sha256": "2f3b9828d17443b84c8505f50e2086cf86aaa3bd026f6e97329c1ab408f853ab",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/pathlib.html",
+      "sha256": "13415ff5a1138f8874f9d8de85a00066464c04c286dd82ccd457a0160dc61e83",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/pathlib.txt",
+      "sha256": "edd83000c3094d1bf7c43a7823c2173e84a24caf9df25c3b45fbf72326954b5d",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/python_license.html",
+      "sha256": "5564e1101a9c64480e4e417589983a904dc480bdebde9c0d58abac0e7da8185b",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/python_license.txt",
+      "sha256": "934f4ef46d93116db7e38d6524d654d9ad516fbac352028cbf5de90eb4a94e12",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/sqlite3.html",
+      "sha256": "0b48435e0531855d832912ba2fddef3a63d400bb752efe79547204cabeb93efd",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/sqlite3.txt",
+      "sha256": "de5fcf7007acf353b7ee1b858a68e849ad0eff89696a838407b65fbfd34882ed",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/urllib_parse.html",
+      "sha256": "ae8171ba891e7e66b042963efb615cfa17c5678ddc2a9522aefe0f6804484dc0",
+      "equal_to_v1": true
+    },
+    {
+      "path": "snapshots/urllib_parse.txt",
+      "sha256": "d2dec56113ad170968b3e349d7de97e79bc2f6307da9fa9f04995131995d1414",
+      "equal_to_v1": true
+    }
+  ],
+  "archived_prediction_source": {
+    "path": "artifacts/rwp1207/s1/records.jsonl",
+    "sha256": "87364154baa2cea566a6f88f6b9ae90188ef560eb9a75b3281f63d00ec4d5d69"
+  },
+  "scorer_sha256": "adc153f04a66c42a909f0d34d5ac9dc4f822cdd8c4477260d42d98052a7f303e",
+  "rescoring": [
+    {
+      "case_id": "webdev_001",
+      "arm": "chunk",
+      "prediction_origin": "unchanged_archived_live_model_result",
+      "prediction_sha256": "204120c31104ec05af52e64a04e82fcb5b71853e9c95483df58553d65339192e",
+      "archived_scores_unchanged": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [],
+        "annotated_evidence_coverage": 0.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      },
+      "v1_recomputed_scores": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "execution_completed": true,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [],
+        "annotated_evidence_coverage": 0.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      },
+      "v2_annotation_rescored": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "execution_completed": true,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [
+          "timeout_action",
+          "wait_for_cancellation"
+        ],
+        "annotated_evidence_coverage": 1.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      }
+    },
+    {
+      "case_id": "webdev_001",
+      "arm": "chunk_recall",
+      "prediction_origin": "unchanged_archived_live_model_result",
+      "prediction_sha256": "02e17bb32faba041a8da55a21d94d4a359f5e07980ceca84890de6315aee776e",
+      "archived_scores_unchanged": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [],
+        "annotated_evidence_coverage": 0.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      },
+      "v1_recomputed_scores": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "execution_completed": true,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [],
+        "annotated_evidence_coverage": 0.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      },
+      "v2_annotation_rescored": {
+        "protocol_valid": true,
+        "protocol_conflict": false,
+        "execution_completed": true,
+        "answer_exact_match": null,
+        "abstention_correct": true,
+        "citation_count": 2,
+        "source_valid_citation_count": 2,
+        "citation_source_valid_rate": 1.0,
+        "citation_characters": 170,
+        "required_evidence_groups": 2,
+        "covered_evidence_groups": [
+          "timeout_action",
+          "wait_for_cancellation"
+        ],
+        "annotated_evidence_coverage": 1.0,
+        "semantic_support_status": "pending_human_review",
+        "scoring_limit": "Source presence/annotated span overlap is not entailment. Exact match is lexical and may reject correct paraphrases; long quotes may inflate coverage."
+      }
+    },
+    {
+      "case_id": "webdev_001",
+      "arm": "prefix",
+      "prediction_origin": "unchanged_archived_live_model_result",
+      "prediction_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "archived_scores_unchanged": {
+        "protocol_valid": false,
+        "answer_exact_match": null,
+        "abstention_correct": null,
+        "citation_source_valid_rate": null,
+        "citation_count": 0,
+        "annotated_evidence_coverage": null,
+        "semantic_support_status": "not_scorable_invalid_output"
+      },
+      "v1_recomputed_scores": {
+        "protocol_valid": false,
+        "answer_exact_match": null,
+        "abstention_correct": null,
+        "citation_source_valid_rate": null,
+        "citation_count": 0,
+        "annotated_evidence_coverage": null,
+        "semantic_support_status": "not_scorable_invalid_output"
+      },
+      "v2_annotation_rescored": {
+        "protocol_valid": false,
+        "answer_exact_match": null,
+        "abstention_correct": null,
+        "citation_source_valid_rate": null,
+        "citation_count": 0,
+        "annotated_evidence_coverage": null,
+        "semantic_support_status": "not_scorable_invalid_output"
+      }
+    }
+  ],
+  "interpretation": "v2 coverage differences are caused by annotation changes on the same predictions. This is not a new model run, an accuracy increase, an arm comparison, or semantic validation. Explanation correctness remains pending human review.",
+  "validation": {
+    "test_module": "tests/test_evidence_revision.py",
+    "tests_run": 9,
+    "passed": 9,
+    "failures": 0,
+    "errors": 0,
+    "network_blocked": true,
+    "model_calls": 0,
+    "run_date": "2026-12-07",
+    "scope": "Targeted CPU software regressions; no new model-quality evaluation."
+  }
+}

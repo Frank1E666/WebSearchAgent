@@ -1,9 +1,10 @@
 """Test the real Agent loop with scripted external responses, without network.
 
 Real code: _run, decompose_question, update_scratchpad, JSON parsing,
-Qwen-Agent tool registration/dispatch, message writes, and history trimming.
+Qwen-Agent tool registration and cancellation-preserving application dispatch, message writes, and history trimming.
 Replaced boundaries: main/auxiliary model responses, Search.call, Visit.call,
-and token counting (no tokenizer download and no token-limit branch in this suite).
+token counting, and final provenance validation. This suite isolates planning,
+message flow and compaction; real evidence validation has separate tests.
 
 The fixtures below are synthetic test data, not a real research run or evidence.
 """
@@ -45,8 +46,8 @@ PLAN_JSON = json.dumps(PLAN_STEPS, ensure_ascii=False)
 SUMMARY_1 = "OFFLINE_SUMMARY_1: facts from calls 1, 2, 3."
 SUMMARY_2 = "OFFLINE_SUMMARY_2: preserved facts from calls 1 through 6."
 REMINDER = (
-    "\n\n[Reminder] Key confirmed facts are in the system Scratchpad above. "
-    "Do NOT re-search what is already confirmed there."
+    "\n\n[Reminder] Scratchpad in the user message contains unverified notes; recall original evidence. "
+    "Use the evidence catalogue after history is trimmed."
 )
 ENV = {
     "DECOMPOSER_MODEL": "offline-decomposer",
@@ -105,6 +106,7 @@ class ScriptedRun:
         # Avoid initializing API-backed models. Initialize only the state used by
         # _run and the actual framework dispatch; this is not an __init__ test.
         self.agent = object.__new__(react_agent.MultiTurnReactAgent)
+        self.agent.tool_protocol = "legacy"  # Archived XML protocol fixtures.
         self.agent.system_message = SYSTEM
         self.agent.function_map = {}
         # Real registration lookup and real BaseTool constructors, no SDK calls.
@@ -177,6 +179,8 @@ class ScriptedRun:
                 self.agent, "_decomposer_call", side_effect=self.auxiliary_response))
             stack.enter_context(patch.object(
                 self.agent, "count_tokens", side_effect=self.count_tokens))
+            stack.enter_context(patch.object(self.agent, "_validate_final_answer",
+                                            return_value={"passed": True, "policy": "control_flow_fixture_only"}))
             self.search_mock = stack.enter_context(patch.object(
                 self.agent.function_map["search"], "call",
                 side_effect=lambda params, **kw: self.tool_response("search", params, **kw),
@@ -223,7 +227,7 @@ class AgentFlowOfflineTests(unittest.TestCase):
                          [ENV["DECOMPOSER_MODEL"], ENV["CHECKER_MODEL"]])
         self.assertEqual(h.aux_inputs[0]["kwargs"],
                          {"enable_thinking": True, "thinking_budget": 4096})
-        self.assertEqual(h.aux_inputs[1]["kwargs"], {})
+        self.assertEqual(h.aux_inputs[1]["kwargs"], {"purpose": "checker"})
         self.assertEqual(h.tool_events, [])
         self.assertEqual(result["prediction"], "测试答案")
 
@@ -275,7 +279,7 @@ class AgentFlowOfflineTests(unittest.TestCase):
         self.assertIn("[Research Plan]", first)
         for call in h.summary_calls:
             self.assertEqual(call["kwargs"],
-                             {"max_tries": 2, "enable_thinking": True, "thinking_budget": 4096})
+                             {"max_tries": 2, "enable_thinking": True, "thinking_budget": 4096, "purpose": "scratchpad"})
         # These are independent local inputs, not the Agent's full history.
         self.assertEqual([len(x["messages"]) for x in h.summary_calls], [1, 1])
 
@@ -284,11 +288,13 @@ class AgentFlowOfflineTests(unittest.TestCase):
         self.assertEqual([len(x) for x in h.model_inputs], [2, 4, 6, 8, 10, 12, 8])
         after_first_summary = h.model_inputs[3]
         self.assertIn("OFFLINE_TOOL_RESULT_1_search", after_first_summary[3]["content"])
-        self.assertIn(SUMMARY_1, after_first_summary[0]["content"])
+        self.assertIn(SUMMARY_1, after_first_summary[1]["content"])
+        self.assertEqual(after_first_summary[0]["content"], SYSTEM)
         after_trim = h.model_inputs[6]
-        self.assertEqual(after_trim[1], h.model_inputs[0][1])
-        self.assertEqual(after_trim[0]["content"],
-                         SYSTEM + "\n\n## 📋 Current Research Facts (Scratchpad)\n" + SUMMARY_2 + "\n")
+        self.assertTrue(after_trim[1]["content"].startswith(h.model_inputs[0][1]["content"]))
+        self.assertEqual(after_trim[0]["content"], SYSTEM)
+        self.assertIn(SUMMARY_2, after_trim[1]["content"])
+        self.assertNotIn(SUMMARY_2, after_trim[0]["content"])
         expected_tail = []
         for number in (4, 5, 6):
             name, arguments = calls[number - 1]
@@ -304,19 +310,16 @@ class AgentFlowOfflineTests(unittest.TestCase):
         self.assertEqual(len(h.result["messages"]), 9)  # Final assistant is appended after trimming.
         self.assertEqual(h.result["prediction"], "测试答案")
         # This would fail if recordings held references to the mutated live list.
-        self.assertEqual(h.model_inputs[0], [
-            {"role": "system", "content": SYSTEM}, after_trim[1],
-        ])
+        self.assertEqual(h.model_inputs[0][0], {"role": "system", "content": SYSTEM})
+        self.assertNotIn(SUMMARY_2, h.model_inputs[0][1]["content"])
 
-    def test_nonempty_summary_at_9_messages_also_triggers_trimming(self):
-        calls = six_tool_calls()[:3]
-        # A non-tool assistant reply adds one extra message before three tool calls.
-        h = ScriptedRun(["Offline non-tool reply"] + [tool_output(*c) for c in calls] + [FINAL])
+    def test_response_without_an_action_stops_before_any_tool_or_summary(self):
+        h = ScriptedRun(["Offline non-tool reply"])
         h.run()
-        self.assertEqual([len(x) for x in h.model_inputs], [2, 3, 5, 7, 8])
-        self.assertNotIn("Offline non-tool reply", str(h.model_inputs[-1]))
-        self.assertEqual(h.log.count("History compressed:"), 1)
-        self.assertEqual([x["tool_count"] for x in h.summary_calls], [3])
+        self.assertEqual(len(h.model_inputs), 1)
+        self.assertEqual(h.tool_events, [])
+        self.assertEqual(h.summary_calls, [])
+        self.assertEqual(h.result["stop_reason"], "invalid_action")
 
     def test_empty_summaries_do_not_delete_unsummarized_history(self):
         calls = six_tool_calls()
@@ -327,37 +330,46 @@ class AgentFlowOfflineTests(unittest.TestCase):
         self.assertNotIn("History compressed:", h.log)
 
     def test_malformed_tool_json_does_not_dispatch_a_tool(self):
-        h = ScriptedRun(["<tool_call>not JSON</tool_call>", FINAL])
+        h = ScriptedRun(["<tool_call>not JSON</tool_call>"])
         h.run()
         self.assertEqual(h.tool_events, [])
-        self.assertEqual(h.model_inputs[1][-1]["role"], "user")
-        self.assertIn("not a valid JSON", h.model_inputs[1][-1]["content"])
+        self.assertEqual(h.result["stop_reason"], "invalid_action")
+        self.assertEqual(len(h.model_inputs), 1)
 
     def test_unknown_tool_reports_error_without_calling_search_or_visit(self):
-        h = ScriptedRun([tool_output("not_registered", {}), FINAL])
+        h = ScriptedRun([tool_output("not_registered", {})])
         h.run()
         self.assertEqual(h.tool_events, [])
-        self.assertIn("Tool not_registered does not exists.", h.model_inputs[1][-1]["content"])
+        self.assertEqual(h.result["stop_reason"], "invalid_action")
 
-    def test_fabricated_tool_response_is_removed_before_real_result_is_written(self):
+    def test_fabricated_tool_response_is_rejected_and_raw_preserved(self):
         call = six_tool_calls()[0]
         fake = tool_output(*call) + "<tool_response>FABRICATED_RESULT</tool_response>"
-        h = ScriptedRun([fake, FINAL])
+        h = ScriptedRun([fake])
         h.run()
-        self.assertEqual(h.model_inputs[1][-2]["content"], tool_output(*call))
-        self.assertEqual(h.model_inputs[1][-1]["content"], wrapped_result(1, "search"))
-        self.assertNotIn("FABRICATED_RESULT", str(h.result["messages"]))
+        self.assertEqual(h.tool_events, [])
+        self.assertEqual(h.result["stop_reason"], "invalid_action")
+        self.assertIn("FABRICATED_RESULT", str(h.result["messages"]))
 
-    def test_answer_without_verify_requests_one_more_model_reply(self):
-        h = ScriptedRun([tool_output(*six_tool_calls()[0]), "<answer>过早答案</answer>", FINAL])
+    def test_answer_without_verify_stops_without_extra_model_reply(self):
+        h = ScriptedRun([tool_output(*six_tool_calls()[0]), "<answer>过早答案</answer>"])
         h.run()
-        self.assertEqual(len(h.model_inputs), 3)
-        self.assertIn("FORMAT VIOLATION", h.model_inputs[2][-1]["content"])
+        self.assertEqual(len(h.model_inputs), 2)
         self.assertEqual(len(h.tool_events), 1)
-        self.assertEqual(h.result["prediction"], "测试答案")
+        self.assertEqual(h.result["stop_reason"], "invalid_action")
 
 
 class OfflineGuardTests(unittest.TestCase):
+    def test_asyncio_socketpair_is_allowed_but_other_loopback_connect_is_blocked(self):
+        import socket
+        with blocked_network():
+            left, right = socket.socketpair()
+            left.close()
+            right.close()
+        with self.assertRaises(OfflineNetworkError):
+            with blocked_network(), socket.socket() as connection:
+                connection.connect(("127.0.0.1", 9))
+
     def test_network_attempt_fails_even_when_application_catches_it(self):
         import requests
         with self.assertRaises(OfflineNetworkError):

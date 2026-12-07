@@ -21,7 +21,8 @@ os.environ["NO_PROXY"] = ",".join(
 
 import tool_search  # 注册 search 工具
 import tool_visit  # 注册 visit 工具
-from prompt import SYSTEM_PROMPT_MULTI, USER_PROMPT
+from prompt import NATIVE_SYSTEM_PROMPT as SYSTEM_PROMPT_MULTI
+from prompt import NATIVE_USER_PROMPT as USER_PROMPT
 from react_agent import MultiTurnReactAgent
 
 
@@ -38,6 +39,7 @@ agent = MultiTurnReactAgent(
         "model_type": "qwen_dashscope",
     },
     function_list=["search", "visit"],
+    tool_protocol="native",
     system_message=(
         SYSTEM_PROMPT_MULTI
         + "\nCurrent date: "
