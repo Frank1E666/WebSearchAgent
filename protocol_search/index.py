@@ -33,13 +33,14 @@ def sections(number, raw, expected):
     sha = hashlib.sha256(raw).hexdigest()
     if sha != expected:
         raise ValueError(f"RFC {number}: snapshot hash mismatch")
-    text = raw.decode("utf-8-sig")
+    # EvidenceStore counts the leading BOM in the unmodified UTF-8 snapshot.
+    text = raw.decode("utf-8")
     headings = list(HEADING.finditer(text))
     for i, h in enumerate(headings):
         end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
         stop = END.search(text, h.end(), end)
         body = text[h.start():stop.start() if stop else end].rstrip()
-        if "References" in h[3] or "\n" not in body:
+        if h[3] in {"References", "Normative References", "Informative References"} or "\n" not in body:
             continue
         yield Section(f"{number}#{h[1]}{h[2]}", h[3], body, h.start(), sha)
 

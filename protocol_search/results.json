@@ -1,5 +1,5 @@
 {
-  "sections": 545,
+  "sections": 546,
   "questions": 24,
   "paired_at_5": {
     "gains": [
@@ -1450,8 +1450,8 @@
             "9001#4.8",
             "9001#2.1",
             "9114#1.2",
-            "9369#5",
             "9001#4.1",
+            "9369#5",
             "9001#4",
             "9001#8",
             "9001#5.1"
@@ -2128,8 +2128,8 @@
             "9002#7",
             "9002#4.8",
             "9002#7.3.3",
-            "9002#B.6",
-            "9000#13.2.7"
+            "9000#13.2.7",
+            "9002#B.6"
           ],
           "all_at": {
             "1": true,
@@ -2231,10 +2231,10 @@
     }
   },
   "sha256": {
-    "index.py": "5b0ed80b78912ba0e45cbb49e4be178ffc542a1424daef0d9c4badce9b9708cb",
+    "index.py": "2951ee2a71e3417ae6142d87750a81e254fa387d849d32ea42dd2f47cf8d147f",
     "glossary.tsv": "0b454923db0194ab9dd84d27785aeffd23a71c84f8f493b503bf4e1a0602f23a",
     "sources.json": "1b09915ebeaf01e9eff8fac10a2affde527c189f52f62c2d01cd686638ffef90",
     "cases.json": "ce6102133d1fb8390c09c8e125fc5a0a36c3e8a7ea17d4a71562190b4bc89522",
-    "benchmark.py": "4b16901dbfdb5e13a390675d19abdd52e85d7d0cace86139c93491423c6dc7ae"
+    "benchmark.py": "ddb4355fbcdd6f4a4d3b7727da10fbb0c08e0aca1ffd021dd0b11111f7846e51"
   }
 }

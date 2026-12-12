@@ -28,6 +28,7 @@ except Exception:
 
 class InvokeRequest(BaseModel):
     question: str = Field(..., min_length=1)
+    include_evidence: bool = Field(False, strict=True, description="Return source quotes with JSON answers.")
 
 
 app = FastAPI(title="WebSearchAgent LangStudio", version="1.0.0")
@@ -123,16 +124,41 @@ def _iter_text_chunks(text: str, chunk_size: int = 24):
         yield text[i : i + chunk_size]
 
 
+def _evidence_response(raw, run):
+    """Expose only this run's executor-rendered quotes, never model-supplied citations."""
+    if run["stop_reason"] == "deadline_exceeded":
+        raise HTTPException(status_code=504, detail="request timeout")
+    response = {"run_id": run["run_id"], "status": run["status"],
+                "answer": "unknown", "citations": []}
+    validation = raw["final_answer_validation"]
+    if run["status"] != "finished" or raw["answer_origin"] != "model":
+        reason = "rejected" if validation["status"] == "rejected" else "stopped"
+        return {**response, "evidence_status": reason}
+    answer = validation.get("materialized_answer")
+    if (validation["passed"] is not True or validation.get("run_id") != run["run_id"]
+            or not answer):
+        return {**response, "evidence_status": "rejected"}
+    if answer["abstain"]:
+        return {**response, "evidence_status": "abstained"}
+    fields = ("evidence_id", "url", "quote", "start", "end", "offset_unit", "snapshot_sha256")
+    return {**response, "answer": answer["answer"], "evidence_status": "exact_source_only",
+            "citations": [{key: citation[key] for key in fields} for citation in answer["citations"]]}
+
+
 @app.post("/")
 async def query(req: InvokeRequest, request: Request):
+    stream = "text/event-stream" in request.headers.get("accept", "").lower()
+    if stream and req.include_evidence:
+        raise HTTPException(status_code=406, detail="include_evidence requires a JSON response")
     context = RunContext(timeout_seconds=REQUEST_TIMEOUT_SECONDS)
-    accept = request.headers.get("accept", "")
-    if "text/event-stream" not in accept:
+    if not stream:
         try:
             result = await asyncio.wait_for(
                 asyncio.to_thread(_run_once, req, context),
                 timeout=REQUEST_TIMEOUT_SECONDS,
             )
+            if req.include_evidence:
+                return _evidence_response(result["raw"], context.summary())
             return {
                 "answer": _to_answer_text(result),
                 "run_id": context.run_id,
@@ -140,7 +166,8 @@ async def query(req: InvokeRequest, request: Request):
             }
         except ValueError as exc:
             context.finish("failed")
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+            detail = "question cannot be empty" if not req.question.strip() else "invalid request"
+            raise HTTPException(status_code=400, detail=detail) from exc
         except asyncio.CancelledError:
             context.cancel("client_disconnected")
             raise
@@ -149,7 +176,7 @@ async def query(req: InvokeRequest, request: Request):
             raise HTTPException(status_code=504, detail="request timeout") from exc
         except RuntimeError as exc:
             context.finish("failed")
-            raise HTTPException(status_code=500, detail=str(exc)) from exc
+            raise HTTPException(status_code=500, detail="agent execution failed") from exc
 
     async def stream_response():
         task = None

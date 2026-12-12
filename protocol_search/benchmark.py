@@ -46,8 +46,7 @@ def evaluate(index, cases):
     return {"sections": len(docs), "questions": len(cases), "paired_at_5": paired, "runs": runs}
 
 
-def run(cache):
-    label_path = ROOT / "cases.json"
+def run(cache, label_path=ROOT / "cases.json"):
     result = evaluate(Index(load_sections(cache)), json.loads(label_path.read_text("utf-8")))
     result["sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
                         (ROOT / "index.py", ROOT / "glossary.tsv", ROOT / "sources.json",
@@ -59,8 +58,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path("artifacts/my-rfc-sources"))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cases", type=Path, default=ROOT / "cases.json")
     args = parser.parse_args()
-    out = run(args.cache)
+    out = run(args.cache, args.cases)
     with args.output.open("x", encoding="utf-8", newline="\n") as file:
         json.dump(out, file, ensure_ascii=False, indent=2)
         file.write("\n")

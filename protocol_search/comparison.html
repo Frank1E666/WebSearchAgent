@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前五条证据够用吗 · WebSearchAgent</title>
+<style>
+:root{--ink:#102e3b;--green:#006858;--line:#d4dfe0;--paper:#fff;--muted:#516772}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f7;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 10px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+main,.bar{max-width:1180px;margin:auto;padding:0 4vw}
+header{background:#123340;color:white}.bar,.line,.pair,.chipset{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar,.line{justify-content:space-between}.bar{min-height:57px;font-size:16px}.bar a{color:#bcefe3;font-size:14px}
+h1{font-size:clamp(24px,3.5vw,33px);line-height:1.3;margin:25px 0 7px}
+p{margin:3px 0 13px}.muted{color:var(--muted);font-size:14px}button:focus-visible,a:focus-visible{outline:3px solid #e49a2c}
+#groups,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+#groups button{text-align:left;padding:11px 17px;position:relative;line-height:1.45}
+#groups button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green);background:#ecf9f4}
+#groups button strong{display:block;font-size:15px}
+#groups .scores{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+#groups .scores span{font-weight:400;color:#6d838b;margin:0 7px}
+#groups .scores b{color:var(--green)}
+.meter{display:flex;gap:3px;margin-top:6px}
+.meter i{height:5px;border-radius:2px;background:#dce5e9;flex:1}.meter i.both{background:#78929e}.meter i.gain{background:#00836a}.meter i.loss{background:#ba5b30}
+#scope{margin:11px 0 15px}
+section{background:white;padding:19px 22px;border:1px solid var(--line);border-radius:11px}
+#pick{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+#pick button{font-size:13px;padding:4px 8px;border-radius:6px;font-weight:600}
+#pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.both{background:#e9eff2;color:#415e6b}.gain{background:#d7f6eb;color:#006353}.miss{background:#f2f4f5;color:#5c6d77}.loss{background:#ffe8da;color:#964118}
+#question{font-size:18px;line-height:1.65;margin:10px 0;overflow-wrap:anywhere}
+#gold{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:16px}
+#gold a{background:#f6faf8;border:1px solid #d0e3da;padding:2px 7px;border-radius:5px}
+.col{min-width:0;border-top:2px solid #89a2ae;padding:10px 0 0}
+.col:last-child{border-top-color:#147b69}
+.col ol{list-style:none;padding:0;margin:9px 0}.col li{border-bottom:1px solid #e7eeef;padding:8px}
+.col li a{display:flex;align-items:baseline;gap:7px;color:inherit;font-size:14px;line-height:1.4}
+.col li a span{overflow-wrap:anywhere}
+.col li.hit{background:#e3f6ee;color:#006858;font-weight:600}
+code{font:13px Consolas,monospace;white-space:nowrap;color:inherit}
+#explain{padding:10px 12px;background:#f4f7f7;margin:3px 0;font-size:14px}
+footer{padding:15px 0 30px}#outcome{border-radius:5px;font-size:13px;padding:3px 10px}
+@media(max-width:700px){.bar{padding:11px 4vw}.cols{grid-template-columns:1fr}section{padding:12px}#groups{gap:6px}#groups button{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 10px}#groups .scores{font-size:17px}.meter{grid-column:1/-1}#question{font-size:16px}.col li a{flex-wrap:wrap}#pick{gap:6px}}
+</style></head>
+<body>
+<header><div class="bar"><strong>WebSearchAgent　/　检索对照</strong><a href="WebSearchAgent-RFC.html" target="_blank" rel="noreferrer">打开离线检索器 ↗</a></div></header>
+<main><h1>前五条结果能找全需要的章节吗？</h1>
+<p class="muted">每组左侧为英文 BM25，右侧加入标题权重和中英术语扩展。两侧搜索同一批章节，只有找全全部标注才计一题。</p>
+<div id="groups"></div>
+<p class="muted" id="scope"></p>
+<section><div class="line"><strong id="subset"></strong><div class="chipset muted">切换题号检查结果　<span id="outcome"></span></div></div>
+<div id="pick"></div>
+<div class="line"><h2 id="question"></h2><a id="original" target="_blank" rel="noreferrer">查看原 Issue ↗</a></div>
+<div id="gold"></div>
+<div class="cols"><div id="bm25" class="col"></div><div id="protocol" class="col"></div></div>
+<div id="explain"></div></section>
+<footer class="muted">浅绿色标出与参考章节完全一致的候选。点击候选打开同目录的离线检索器，点击参考章节访问 RFC Editor。检索只衡量章节定位，未检验模型能否答对、用户采纳率或节省的时间。</footer></main>
+<script>
+const {groups,sections}=__RESULTS__;
+const $=id=>document.getElementById(id);
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;
+}
+function link(el,label,url){
+ const a=add(el,'a',label);a.href=url;a.target='_blank';a.rel='noreferrer';return a;
+}
+const hit=(c,m)=>c.gold.every(k=>c[m].includes(k));
+const bucket=c=>hit(c,'bm25')?(hit(c,'protocol')?'both':'loss'):(hit(c,'protocol')?'gain':'miss');
+const labels={both:'两侧都找全',loss:'改进版漏检',gain:'新增命中',miss:'两侧均未找全'};
+const name=k=>'RFC '+k.replace('#',' § ');
+function show(group,c){
+ for(const btn of $('pick').children)btn.setAttribute('aria-pressed',String(btn.textContent===c.id));
+ $('question').textContent=c.question;
+ $('outcome').className=bucket(c);$('outcome').textContent=labels[bucket(c)];
+ $('original').hidden=!group.issues;if(group.issues)$('original').href=c.url;
+ $('gold').textContent=group.issues?'首帖引用':'标注章节';
+ for(const k of c.gold)link($('gold'),name(k)+' ↗',sections[k][1]).title=sections[k][0];
+ for(const mode of ['bm25','protocol']){
+  const container=$(mode);container.replaceChildren();
+  const row=add(container,'div','','line');
+  add(row,'strong',mode==='bm25'?'英文 BM25':'标题加权 + 中英术语');
+  add(row,'span','找到 '+c.gold.filter(k=>c[mode].includes(k)).length+' / '+c.gold.length+' 节','muted');
+  const ol=add(container,'ol','');
+  if(!c[mode].length)add(ol,'li','没有可用的匹配词。','muted');
+  c[mode].forEach((k,i)=>{
+   const li=add(ol,'li','',c.gold.includes(k)?'hit':'');
+   const a=link(li,'','WebSearchAgent-RFC.html#'+new URLSearchParams({q:c.question,mode,section:k}));
+   add(a,'code',(i+1)+'  '+k.replace('#',' § '));add(a,'span',sections[k][0]);
+  });
+ }
+ const miss=c.gold.filter(k=>!c.protocol.includes(k));
+ $('explain').textContent=miss.length?'仍缺 '+miss.map(name).join('、')+'。相邻章节或同一 RFC 的其他段落不计入命中。':
+ '所有标注首次集齐在第 '+Math.max(...c.gold.map(k=>c.protocol.indexOf(k)+1))+' 位。可以打开对应的原文核对它是否足以支持结论。';
+}
+function choose(group){
+ const rows=group.rows;
+ for(const [i,btn] of Array.from($('groups').children).entries())btn.setAttribute('aria-pressed',String(groups[i]===group));
+ $('scope').textContent=group.issues?'4 个开源项目的公开 Issue。仅用英文标题检索，首帖所引章节是弱标签，可能只提供背景。英文标题未触发中文扩展。':'按规范独立编写的合成题，未采集真实用户问题。'+(group===groups[0]?'4 题需要同时命中两节。':'有 8 题不含英文字母，英文基线在这类题上有明显局限。');
+ $('subset').textContent=group.label+'　'+Object.keys(labels).map(k=>[k,rows.filter(c=>bucket(c)===k).length]).filter(([,n])=>n).map(([k,n])=>labels[k]+' '+n).join(' · ');
+ $('pick').replaceChildren();
+ rows.forEach(c=>{const b=add($('pick'),'button',c.id,bucket(c));b.title=labels[bucket(c)];b.onclick=()=>show(group,c)});
+ show(group,group===groups[0]?rows.find(c=>bucket(c)==='gain'&&c.gold.length>1)||rows[0]:rows.find(c=>bucket(c)==='miss')||rows[0]);
+}
+for(const group of groups){
+ const button=add($('groups'),'button','');button.onclick=()=>choose(group);
+ add(button,'strong',group.label+(group.issues?' · 引用找回':' · 合成题'));
+ const total=mode=>group.rows.filter(c=>hit(c,mode)).length+' / '+group.rows.length;
+ const scores=add(button,'div',total('bm25'),'scores');add(scores,'span','→');add(scores,'b',total('protocol'));
+ const bar=add(button,'div','','meter');bar.setAttribute('aria-hidden','true');
+ group.rows.forEach(c=>add(bar,'i','',bucket(c)));
+}
+choose(groups[0]);
+</script></body></html>
