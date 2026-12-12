@@ -9,8 +9,9 @@ from pathlib import Path
 import sys
 import tempfile
 
-repo = (Path(sys.argv[1]) if len(sys.argv) > 1 else
-        Path(__file__).resolve().parents[1])
+repo = Path(__file__).resolve().parents[1]
+if __name__ == "__main__" and len(sys.argv) > 1:
+    repo = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(repo.resolve()))
 from page_reader import PageReader, ReadConfig
 
@@ -51,7 +52,7 @@ def measure(reader, question, source, text):
     return schedules, sizes, chunks
 
 
-def audit(directory):
+def audit(directory, *, examples=None):
     data = repo / "data/web_reading_dev_v2"
     pages = json.loads((data / "sources.json").read_text(encoding="utf-8"))["sources"]
     sources = {s["source_id"]: s for s in pages}
@@ -74,6 +75,8 @@ def audit(directory):
         assert spans and all(e["source_id"] == key and text[e["start"]:e["end"]] == e["quote"]
                              for e in spans)
         assert len({e["group"] for e in spans}) == len(spans)
+        if examples is not None:
+            examples.append((case, source, text, chunks))
         for policy, ids in plans.items():
             for limit in (1, 2, 3, reader.config.max_calls):
                 chosen = ids[:limit]

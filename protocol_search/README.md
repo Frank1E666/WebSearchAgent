@@ -1,6 +1,6 @@
 # 在 QUIC、HTTP/3 和 QPACK 规范中定位原文
 
-给定一个开发问题，最多返回 5 个候选章节。原文、出处、字符区间与文件指纹一起保存。读者可以回到原文，核查建议的适用条件。离线模式不会生成答案，也没有把规范偷偷附加到联网 Agent 的提示词中。
+给定一个开发问题，最多返回 5 个候选章节。原文、出处、字符区间与文件指纹一起保存。这个独立的离线检索器复用 WebSearchAgent 的证据存储，供读者核对规范，不生成答案。
 
 ## 复现
 
@@ -40,7 +40,7 @@ python -m protocol_search.benchmark --cases protocol_search/extension/cases.json
 
 英文 BM25 找回 9/13，加标题后为 10/13。新增一条 [quic-go #3319](https://github.com/quic-go/quic-go/issues/3319)，RFC 9000 §8.1 从前五名之外进入第 5 位。[quic-go #3727](https://github.com/quic-go/quic-go/issues/3727)、[quic-go #4958](https://github.com/quic-go/quic-go/issues/4958) 和 [neqo #2577](https://github.com/mozilla/neqo/issues/2577) 都没找回原帖链接。标题可能信息不足，首帖链接也可能只提供背景。它们是弱标签，不能和合成题合算，更不能计为用户试用或问题已解决。
 
-原始标题与完整筛选明细只保留在本地。对另存的同格式数据，先用 benchmark 的 --cases 和 --output 生成同目录 results.json，然后运行 `python -m protocol_search.report --probe 目录 --output comparison-with-probe.html`。报告生成时会复算所有排序，任何一组和原始记录不同都会停止。默认不带 --probe 时只展示两组合成问题。
+查看 [13 条原帖、逐项排名与筛选方法](public_issues/README.md)。`python -B -m protocol_search.public_issues` 通过 GitHub 公开 API 重建题目，核验标题、章节链接、输入文件与原始排名。默认的对照页只包含两组合成题。若要加入 Issue，重建成功后运行 `python -m protocol_search.report --probe artifacts/my-public-issues --output comparison-with-probe.html`。若要核验所有候选的引文与出处，执行 `python -m protocol_search.check_quotes --probe artifacts/my-public-issues`，结果见[快照核验记录](../docs/experiments/quote-check.json)。
 
 ## 单独复现长网页排序对照
 

@@ -1,0 +1,45 @@
+{
+  "sections_checked": 546,
+  "n_docs": 8,
+  "kind": "offline_quote_roundtrip",
+  "splits": {
+    "quic": {
+      "queries": 24,
+      "exact_quotes": 120,
+      "question_language": {
+        "has_english": {
+          "n": 24,
+          "baseline": 19,
+          "combined": 24
+        }
+      }
+    },
+    "extension": {
+      "queries": 16,
+      "exact_quotes": 80,
+      "question_language": {
+        "no_english": {
+          "n": 8,
+          "baseline": 0,
+          "combined": 4
+        },
+        "has_english": {
+          "n": 8,
+          "baseline": 6,
+          "combined": 6
+        }
+      }
+    },
+    "issue": {
+      "queries": 13,
+      "exact_quotes": 62,
+      "question_language": {
+        "has_english": {
+          "n": 13,
+          "baseline": 9,
+          "combined": 10
+        }
+      }
+    }
+  }
+}

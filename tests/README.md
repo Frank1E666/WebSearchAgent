@@ -7,7 +7,7 @@ python -m pip install -r requirements-test.txt
 python -B scripts/run_offline_tests.py --output artifacts/my-tests
 ```
 
-输出为 `tests.log` 和 `receipt.json`，包含测试总数、失败/错误/跳过数、网络保护状态及源码哈希。发布整理前的改进版本为 360 项通过；本次发布补充了归档路径可移植性检查，最新数量与结果见 [docs/publication](../docs/publication/)，不要把历史回执当作当前提交的执行结果。
+输出为 `tests.log` 和 `receipt.json`，包含测试总数、失败/错误/跳过数、网络保护状态及源码哈希。查看 [12 月 12 日验收记录](../docs/experiments/validation.json) 和 [12 月 7 日原始归档](../docs/publication/)。历史回执只代表对应源码版本。
 
 ## 测试覆盖什么
 

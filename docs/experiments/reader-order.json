@@ -1,0 +1,2004 @@
+{
+  "scope": "Reader input only, frozen answerable development cases, no model",
+  "method": "Same chunks; document order simulated, ranked order checked against PageReader.read. At most 8192 estimated units per request and 48000 per page. Units count UTF-8 bytes of message content plus 32, not billed tokens. No extraction or QA.",
+  "page_reader_sha256": "9b63d46afb7cdc711aec29e6fdcb85152737db377a2155f997c517cebff2a47d",
+  "labels_sha256": "6d7a4e4c4a0be3d414e82e98ec8db5a317b42306e4103b8742df057436f6e9b9",
+  "summary": [
+    {
+      "cap": 1,
+      "policy": "document",
+      "cases": 16,
+      "all_spans_visible": 3,
+      "visible_spans": 5,
+      "total_spans": 25,
+      "calls": 16,
+      "units": 130806,
+      "missed": [
+        "webdev_001",
+        "webdev_002",
+        "webdev_004",
+        "webdev_005",
+        "webdev_007",
+        "webdev_008",
+        "webdev_010",
+        "webdev_011",
+        "webdev_012",
+        "webdev_015",
+        "webdev_017",
+        "webdev_018",
+        "webdev_019"
+      ]
+    },
+    {
+      "cap": 1,
+      "policy": "ranked",
+      "cases": 16,
+      "all_spans_visible": 12,
+      "visible_spans": 17,
+      "total_spans": 25,
+      "calls": 16,
+      "units": 129747,
+      "missed": [
+        "webdev_002",
+        "webdev_005",
+        "webdev_012",
+        "webdev_019"
+      ]
+    },
+    {
+      "cap": 2,
+      "policy": "document",
+      "cases": 16,
+      "all_spans_visible": 7,
+      "visible_spans": 11,
+      "total_spans": 25,
+      "calls": 32,
+      "units": 261541,
+      "missed": [
+        "webdev_001",
+        "webdev_002",
+        "webdev_005",
+        "webdev_008",
+        "webdev_010",
+        "webdev_011",
+        "webdev_012",
+        "webdev_018",
+        "webdev_019"
+      ]
+    },
+    {
+      "cap": 2,
+      "policy": "ranked",
+      "cases": 16,
+      "all_spans_visible": 14,
+      "visible_spans": 21,
+      "total_spans": 25,
+      "calls": 32,
+      "units": 260000,
+      "missed": [
+        "webdev_002",
+        "webdev_005"
+      ]
+    },
+    {
+      "cap": 3,
+      "policy": "document",
+      "cases": 16,
+      "all_spans_visible": 7,
+      "visible_spans": 11,
+      "total_spans": 25,
+      "calls": 48,
+      "units": 391100,
+      "missed": [
+        "webdev_001",
+        "webdev_002",
+        "webdev_005",
+        "webdev_008",
+        "webdev_010",
+        "webdev_011",
+        "webdev_012",
+        "webdev_018",
+        "webdev_019"
+      ]
+    },
+    {
+      "cap": 3,
+      "policy": "ranked",
+      "cases": 16,
+      "all_spans_visible": 15,
+      "visible_spans": 23,
+      "total_spans": 25,
+      "calls": 48,
+      "units": 387111,
+      "missed": [
+        "webdev_002"
+      ]
+    },
+    {
+      "cap": 8,
+      "policy": "document",
+      "cases": 16,
+      "all_spans_visible": 14,
+      "visible_spans": 21,
+      "total_spans": 25,
+      "calls": 73,
+      "units": 580481,
+      "missed": [
+        "webdev_002",
+        "webdev_012"
+      ]
+    },
+    {
+      "cap": 8,
+      "policy": "ranked",
+      "cases": 16,
+      "all_spans_visible": 15,
+      "visible_spans": 23,
+      "total_spans": 25,
+      "calls": 75,
+      "units": 592840,
+      "missed": [
+        "webdev_002"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8184,
+      "missing": [
+        "timeout_action",
+        "wait_for_cancellation"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16373,
+      "missing": [
+        "timeout_action",
+        "wait_for_cancellation"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24551,
+      "missing": [
+        "timeout_action",
+        "wait_for_cancellation"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40862,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        3
+      ],
+      "units": 8150,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        3,
+        0
+      ],
+      "units": 16334,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        3,
+        0,
+        1
+      ],
+      "units": 24523,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_001",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        3,
+        0,
+        1,
+        2,
+        4
+      ],
+      "units": 40862,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8132,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16271,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24436,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40804,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8132,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16271,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24436,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_002",
+      "source": "asyncio_task",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40804,
+      "missing": [
+        "cooperative_cancellation",
+        "not_guaranteed_and_uncancel"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8170,
+      "missing": [
+        "readonly_metadata"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16332,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24515,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 35705,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        1
+      ],
+      "units": 8162,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        1,
+        0
+      ],
+      "units": 16332,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        1,
+        0,
+        2
+      ],
+      "units": 24515,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_004",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        1,
+        0,
+        2,
+        3,
+        4
+      ],
+      "units": 35705,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8180,
+      "missing": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16371,
+      "missing": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24557,
+      "missing": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 35879,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8180,
+      "missing": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        2
+      ],
+      "units": 16366,
+      "missing": [
+        "emulated_immutability",
+        "initialization_cost"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        2,
+        3
+      ],
+      "units": 24502,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_005",
+      "source": "dataclasses",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        2,
+        3,
+        1,
+        4
+      ],
+      "units": 35879,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8191,
+      "missing": [
+        "lexical_path_check"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16373,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24498,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40871,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        1
+      ],
+      "units": 8182,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        1,
+        0
+      ],
+      "units": 16373,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        1,
+        0,
+        2
+      ],
+      "units": 24498,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_007",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        1,
+        0,
+        2,
+        3,
+        7,
+        4
+      ],
+      "units": 47568,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8192,
+      "missing": [
+        "non_strict_resolution"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16379,
+      "missing": [
+        "non_strict_resolution"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24559,
+      "missing": [
+        "non_strict_resolution"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40869,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        3
+      ],
+      "units": 8120,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        3,
+        0
+      ],
+      "units": 16312,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        3,
+        0,
+        1
+      ],
+      "units": 24499,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_008",
+      "source": "pathlib",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        3,
+        0,
+        1,
+        2,
+        5
+      ],
+      "units": 40864,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8184,
+      "missing": [
+        "filter_version"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16342,
+      "missing": [
+        "filter_version"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24507,
+      "missing": [
+        "filter_version"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40834,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        4
+      ],
+      "units": 8168,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        4,
+        0
+      ],
+      "units": 16352,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        4,
+        0,
+        1
+      ],
+      "units": 24510,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_010",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "units": 40834,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8169,
+      "missing": [
+        "concurrent_backup"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16310,
+      "missing": [
+        "concurrent_backup"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24498,
+      "missing": [
+        "concurrent_backup"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40855,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        4
+      ],
+      "units": 8190,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        4,
+        5
+      ],
+      "units": 16382,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        4,
+        5,
+        0
+      ],
+      "units": 24551,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_011",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        4,
+        5,
+        0,
+        1,
+        2
+      ],
+      "units": 40880,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8192,
+      "missing": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16356,
+      "missing": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24548,
+      "missing": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40900,
+      "missing": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        2
+      ],
+      "units": 8192,
+      "missing": [
+        "qmark_requirements",
+        "named_requirements"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        2,
+        8
+      ],
+      "units": 16383,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        2,
+        8,
+        1
+      ],
+      "units": 24547,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_012",
+      "source": "sqlite3",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        2,
+        8,
+        1,
+        3,
+        5
+      ],
+      "units": 40906,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8162,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16353,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23916,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23916,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8162,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        2
+      ],
+      "units": 15725,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        2,
+        1
+      ],
+      "units": 23916,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_013",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        2,
+        1
+      ],
+      "units": 23916,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8134,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16321,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23838,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23838,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8134,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16321,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23838,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_014",
+      "source": "concurrent_futures",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 23838,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8166,
+      "missing": [
+        "hook_priority",
+        "load_loads_equivalence"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16357,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24527,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "units": 29775,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        1
+      ],
+      "units": 8191,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        1,
+        0
+      ],
+      "units": 16357,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        1,
+        0,
+        3
+      ],
+      "units": 21605,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_015",
+      "source": "json",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "units": 29775,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8177,
+      "missing": [
+        "absolute_url_override",
+        "attacker_controlled_input"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16365,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24554,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "units": 31829,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        1
+      ],
+      "units": 8188,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        1,
+        0
+      ],
+      "units": 16365,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        1,
+        0,
+        2
+      ],
+      "units": 24554,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_017",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "units": 31829,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8192,
+      "missing": [
+        "quote_via_option"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16346,
+      "missing": [
+        "quote_via_option"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24531,
+      "missing": [
+        "quote_via_option"
+      ],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "units": 31746,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        3
+      ],
+      "units": 7215,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        3,
+        0
+      ],
+      "units": 15407,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        3,
+        0,
+        1
+      ],
+      "units": 23561,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_018",
+      "source": "urllib_parse",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "units": 31746,
+      "missing": [],
+      "total_spans": 1
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8190,
+      "missing": [
+        "factory_inserts_default",
+        "getitem_vs_get"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16345,
+      "missing": [
+        "factory_inserts_default",
+        "getitem_vs_get"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24537,
+      "missing": [
+        "factory_inserts_default",
+        "getitem_vs_get"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40897,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8190,
+      "missing": [
+        "factory_inserts_default",
+        "getitem_vs_get"
+      ],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        3
+      ],
+      "units": 16373,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        3,
+        1
+      ],
+      "units": 24528,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_019",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        3,
+        1,
+        4,
+        6,
+        2
+      ],
+      "units": 46533,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "document",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8191,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "document",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16347,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "document",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24528,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "document",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40901,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 1,
+      "chunks": [
+        0
+      ],
+      "units": 8191,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 2,
+      "chunks": [
+        0,
+        1
+      ],
+      "units": 16347,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 3,
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "units": 24528,
+      "missing": [],
+      "total_spans": 2
+    },
+    {
+      "case": "webdev_020",
+      "source": "collections",
+      "policy": "ranked",
+      "cap": 8,
+      "chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": 40901,
+      "missing": [],
+      "total_spans": 2
+    }
+  ]
+}

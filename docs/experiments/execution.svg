@@ -1,0 +1,70 @@
+<svg width="100%" viewBox="0 0 680 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, sans-serif">
+  <title id="title">多跳检索的工具循环与引文核验</title>
+  <desc id="desc">拆解问题后主模型可以多次调用工具。执行器校验本次任务实际返回过的证据 ID，按原文位置回填引文。外部请求共享预算和截止时间。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .model rect {fill:#E6F1FB;stroke:#185FA5}
+    .model text {fill:#0C447C}
+    .tool rect {fill:#EEEDFE;stroke:#534AB7}
+    .tool text {fill:#3C3489}
+    .proof rect {fill:#E1F5EE;stroke:#0F6E56}
+    .proof text {fill:#085041}
+    .wire {stroke:#5F5E5A;stroke-width:1.5;fill:none}
+    .label {font-size:12px;fill:#444441}
+    @media(prefers-color-scheme:dark){
+      .model rect {fill:#0C447C;stroke:#85B7EB}
+      .model text {fill:#B5D4F4}
+      .tool rect {fill:#3C3489;stroke:#AFA9EC}
+      .tool text {fill:#CECBF6}
+      .proof rect {fill:#085041;stroke:#5DCAA5}
+      .proof text {fill:#9FE1CB}
+      .wire {stroke:#B4B2A9}
+      .label {fill:#D3D1C7}
+    }
+  </style>
+  <g class="model" text-anchor="middle" dominant-baseline="central" transform="translate(40 88)">
+    <rect width="160" height="56" rx="8" stroke-width=".5"/>
+    <text x="80" y="18" font-size="14" font-weight="500">拆解问题</text>
+    <text x="80" y="38" font-size="12">多步计划再交给校验器</text>
+  </g>
+  <g class="model" text-anchor="middle" dominant-baseline="central" transform="translate(260 88)">
+    <rect width="160" height="56" rx="8" stroke-width=".5"/>
+    <text x="80" y="18" font-size="14" font-weight="500">主模型决策</text>
+    <text x="80" y="38" font-size="12">调用工具或提交答案</text>
+  </g>
+  <g class="tool" text-anchor="middle" dominant-baseline="central" transform="translate(480 88)">
+    <rect width="160" height="56" rx="8" stroke-width=".5"/>
+    <text x="80" y="18" font-size="14" font-weight="500">执行工具</text>
+    <text x="80" y="38" font-size="12">search · visit · recall</text>
+  </g>
+  <g class="proof" text-anchor="middle" dominant-baseline="central" transform="translate(260 220)">
+    <rect width="160" height="56" rx="8" stroke-width=".5"/>
+    <text x="80" y="18" font-size="14" font-weight="500">核验证据 ID</text>
+    <text x="80" y="38" font-size="12">任务归属 · 回执 · 哈希</text>
+  </g>
+  <g class="proof" text-anchor="middle" dominant-baseline="central" transform="translate(480 220)">
+    <rect width="160" height="56" rx="8" stroke-width=".5"/>
+    <text x="80" y="18" font-size="14" font-weight="500">返回可核验的答案</text>
+    <text x="80" y="38" font-size="12">原文 · 链接 · 字符位置</text>
+  </g>
+  <g class="wire" marker-end="url(#arrow)" stroke-linejoin="round">
+    <path d="M200 116H256"/>
+    <path d="M420 116H476"/>
+    <path d="M560 88V62H340V84"/>
+    <path d="M340 144V216"/>
+    <path d="M420 248H476"/>
+  </g>
+  <g class="label" text-anchor="middle" dominant-baseline="central">
+    <text x="450" y="46">工具结果按调用 ID 配对，进入下一轮</text>
+    <text x="450" y="101">请求</text>
+    <text x="404" y="181">答案与证据 ID</text>
+    <text x="450" y="233">通过</text>
+    <text x="120" y="229" font-size="14" font-weight="500">共享任务预算</text>
+    <text x="120" y="251">调用次数 · 用量 · 时间</text>
+    <text x="120" y="269">提前预留最终作答额度</text>
+  </g>
+</svg>

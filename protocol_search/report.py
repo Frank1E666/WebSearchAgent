@@ -26,20 +26,25 @@ def panel(folder, cache, label, *, issues=False):
     return {"label": label, "rows": comparisons, "issues": issues}
 
 
+def render(cache, probe=None):
+    groups = [panel(ROOT, cache, "QUIC"), panel(ROOT / "extension", cache, "HTTP/3 与 QPACK")]
+    if probe:
+        groups.append(panel(probe, cache, "公开 Issue", issues=True))
+    sections = {d.key: [d.title, d.url] for d in load_sections(cache)}
+    data = json.dumps({"groups": groups, "sections": sections}, ensure_ascii=False).replace("<", "\\u003c")
+    html = (ROOT / "comparison.html").read_text("utf-8")
+    return html.replace("__RESULTS__", data)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path("artifacts/my-rfc-sources"))
     parser.add_argument("--probe", type=Path, help="Local cases.json and results.json for public issues")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    groups = [panel(ROOT, args.cache, "QUIC"), panel(ROOT / "extension", args.cache, "HTTP/3 与 QPACK")]
-    if args.probe:
-        groups.append(panel(args.probe, args.cache, "公开 Issue", issues=True))
-    sections = {d.key: [d.title, d.url] for d in load_sections(args.cache)}
-    data = json.dumps({"groups": groups, "sections": sections}, ensure_ascii=False).replace("<", "\\u003c")
-    html = (ROOT / "comparison.html").read_text("utf-8")
+    html = render(args.cache, args.probe)
     with args.output.open("x", encoding="utf-8") as f:
-        f.write(html.replace("__RESULTS__", data))
+        f.write(html)
 
 
 if __name__ == "__main__":
