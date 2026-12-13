@@ -4,6 +4,8 @@
 
 [运行主循环](react_agent.py) · [多跳检索](research/retrieval.py#L139) · [摘录算法](research/excerpts.py#L46) · [独立复算](docs/research-v1/retention/reproduce.md) · [依赖升级评审 MCP](upgrade_review/README.md)
 
+**[证据留住之后，答案也会更准吗？](docs/research-v1/answer/README.md)**　另用固定的年份比较程序做离线问答。在新选出的 43 题中，完整保留证据从 35 题增至 38 题，答案和引用同时通过从 16 题增至 17 题，未达到预设的改善标准。保留原有默认策略。用 `python -B -S scripts/verify_answer_probe.py` 可核对归档，无需模型或密钥。
+
 ## 一分钟复核实验
 
 克隆或下载仓库后，在根目录运行以下命令。只需要 Python 3.10+ 的标准库，不读密钥、不调用模型。
