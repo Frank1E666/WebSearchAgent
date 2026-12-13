@@ -1,0 +1,30 @@
+{
+  "split": "transfer",
+  "n": 12576,
+  "input_sha256": "408e2dbb28edc6c8b9ca3ba0c94d4fc7bf17ffb923766593a3a7f546ab4cba59",
+  "development_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+  "protocol_sha256": "9fe32644b3949e3109bb21139549a815128914583750556da02d40b3cc16908c",
+  "columns": [
+    "id",
+    "question",
+    "context"
+  ],
+  "network": false,
+  "model_calls": 0,
+  "exclusions": {
+    "development_document": 35,
+    "eligible": 12541
+  },
+  "disjoint": 12541,
+  "runtime_arms_checked": 78,
+  "ids_sha256": "af0399a229766bd1637d1ff612337ff1ed8f2221ddd9ed6e93b32a83010a5cdf",
+  "predictions_sha256": "911b685463bc7d3bc80bf8223c15f53abcd3910a7a4aec714dcff71c98b65c6b",
+  "historical_windows_and_cards_checked": 0,
+  "code": {
+    "research/excerpts.py": "ff8d396c40172c967358343796905e3e3737c1fd853eb14a439f79c302703117",
+    "research/retention.py": "ea9f71003faad82f2558102bfe3e9eae176fe799e7388696912612a171b6914a",
+    "research/retrieval.py": "740198e5cdd2996f725415d3841f15143a98f948063474fe56af5eef38057363",
+    "research/hotpot.py": "941919c40b9caa6c3fbf1cc32ebbe772520e81c94e94f6c4a3836f332f230ed8",
+    "page_reader.py": "9b63d46afb7cdc711aec29e6fdcb85152737db377a2155f997c517cebff2a47d"
+  }
+}

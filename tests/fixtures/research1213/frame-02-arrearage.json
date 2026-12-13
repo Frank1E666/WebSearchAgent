@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "version": "0f4445ec0543d318c6f855e6e77a4601ca9e5a33",
+    "qid": "frame-02",
+    "source_sha256": {
+      "request": "82a12547b19466afcb0d8a77825a342b204af4ec420a42ce6f7ec661c8f4012a",
+      "ledger": "ed570ec78d138e35a70b01d7f679080b665d112bbbed06d4d93472e426660a66",
+      "audit": "d67a7e2b04e3bfbece99684be1683ff1a54b486a8a8f24c074132517e9d5b655"
+    },
+    "notes": "Redacted failure contract. Hash of the original file plus a SHA-256 of canonical request arguments excluding the dynamic timeout. No provider identifiers, request body, access credentials or account timestamps."
+  },
+  "record": {
+    "requested_model": "qwen3.8-flash",
+    "error": {
+      "type": "ProtocolError",
+      "status_code": null,
+      "request_id": null
+    }
+  },
+  "ledger": {
+    "stop_reason": "model_BadRequestError_400",
+    "accounted_tokens": 1750
+  },
+  "provider_audit": {
+    "model": "qwen3.8-flash",
+    "status_code": 400,
+    "error_code": "Arrearage",
+    "usage_display": "-"
+  },
+  "planning_sha256": "e8e3a9588b0b6439947e4ee139388aeb60bfdd184fc79778a7861a411904b57c"
+}

@@ -13,9 +13,10 @@ import httpx
 from openai import APIStatusError
 from openai.types.chat import ChatCompletion
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_test_support import blocked_network
+from model_errors import ProviderError
 from model_requests import ModelResponseProtocolError, complete
 from run_context import Completion, RunContext, RunStopped, bind_run
 
@@ -200,6 +201,27 @@ class ModelResponseRecordTests(unittest.TestCase):
         self.assertNotIn(SECRET, json.dumps(saved))
         self.assertIsNone(saved["response"])
         self.assertEqual(self.context.summary()["calls"][-1]["status"], "usage_unknown")
+
+    def test_consumed_unbuffered_error_never_masks_the_provider_code(self):
+        raw = httpx.Response(400, stream=httpx.ByteStream(b"discarded"),
+                             request=httpx.Request("POST", "https://example.invalid"))
+        list(raw.iter_raw())
+        error = ProviderError(APIStatusError(SECRET, response=raw, body={"code": "Arrearage"}))
+        self.assertEqual((error.category, error.details["code"], error.details["request_id"]),
+                         ("billing", "Arrearage", None))
+        self.assertNotIn(SECRET, str(error))
+
+    def test_sdk_unwrapped_error_still_preserves_sibling_request_id(self):
+        raw = httpx.Response(400, json={"request_id": "synthetic-sibling-01",
+                                       "error": {"code": "Arrearage", "message": SECRET}},
+                             request=httpx.Request("POST", "https://example.invalid"))
+        error = ProviderError(APIStatusError(SECRET, response=raw, body=raw.json()["error"]))
+        with self.assertRaises(ProviderError):
+            self.call(Provider(error=error))
+        saved = self.saved()
+        self.assertEqual(saved["error"]["request_id"], "synthetic-sibling-01")
+        self.assertEqual(self.context.summary()["calls"][0]["provider_request_id"], "synthetic-sibling-01")
+        self.assertNotIn(SECRET, json.dumps(saved))
 
     def test_stream_retains_chunks_finish_and_uncut_received_text(self):
         usage = SimpleNamespace(prompt_tokens=8, completion_tokens=2, total_tokens=10)

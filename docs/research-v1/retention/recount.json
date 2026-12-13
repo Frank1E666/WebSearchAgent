@@ -1,0 +1,684 @@
+{
+  "development": {
+    "counts": {
+      "questions": 7405,
+      "invalid_labels": 1,
+      "recounted_read_or_excerpt_rows": 251770
+    },
+    "diagnostic_subsets": {
+      "reposition": {
+        "lost_by_sliding": 713,
+        "lead_share": 587,
+        "dynamic": 643,
+        "multi": 675,
+        "matched": 620
+      },
+      "missing_at_most_ten": {
+        "lost_by_sliding": 87,
+        "lead_share": 81,
+        "dynamic": 83,
+        "multi": 85,
+        "matched": 77
+      },
+      "share": {
+        "lost_by_sliding": 214,
+        "lead_share": 124,
+        "dynamic": 165,
+        "multi": 189,
+        "matched": 146
+      },
+      "missing_whole_sentence": {
+        "lost_by_sliding": 280,
+        "lead_share": 150,
+        "dynamic": 180,
+        "multi": 235,
+        "matched": 217
+      },
+      "separate": {
+        "lost_by_sliding": 50,
+        "lead_share": 0,
+        "dynamic": 0,
+        "multi": 27,
+        "matched": 27
+      }
+    },
+    "examples": {
+      "5a7166395542994082a3e814": {
+        "support": [
+          [
+            4,
+            0,
+            76
+          ],
+          [
+            9,
+            122,
+            248
+          ],
+          [
+            9,
+            249,
+            412
+          ]
+        ],
+        "spans": {
+          "read": [
+            [
+              9,
+              0,
+              657
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ],
+          "sliding": [
+            [
+              9,
+              123,
+              643
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ],
+          "lead_share": [
+            [
+              9,
+              0,
+              657
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ],
+          "dynamic": [
+            [
+              9,
+              0,
+              657
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ],
+          "multi": [
+            [
+              9,
+              0,
+              657
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ],
+          "matched": [
+            [
+              9,
+              0,
+              412
+            ],
+            [
+              9,
+              573,
+              657
+            ],
+            [
+              4,
+              0,
+              76
+            ]
+          ]
+        }
+      },
+      "5a760ab65542994ccc918697": {
+        "support": [
+          [
+            8,
+            0,
+            232
+          ],
+          [
+            8,
+            309,
+            727
+          ],
+          [
+            2,
+            0,
+            104
+          ]
+        ],
+        "spans": {
+          "read": [
+            [
+              8,
+              0,
+              886
+            ],
+            [
+              2,
+              0,
+              614
+            ]
+          ],
+          "sliding": [
+            [
+              8,
+              366,
+              886
+            ],
+            [
+              2,
+              94,
+              614
+            ]
+          ],
+          "lead_share": [
+            [
+              8,
+              0,
+              520
+            ],
+            [
+              2,
+              0,
+              520
+            ]
+          ],
+          "dynamic": [
+            [
+              8,
+              0,
+              727
+            ],
+            [
+              2,
+              0,
+              242
+            ]
+          ],
+          "multi": [
+            [
+              8,
+              0,
+              727
+            ],
+            [
+              2,
+              0,
+              242
+            ]
+          ],
+          "matched": [
+            [
+              8,
+              0,
+              727
+            ],
+            [
+              2,
+              0,
+              242
+            ]
+          ]
+        }
+      },
+      "5a8099935542996402f6a58b": {
+        "support": [
+          [
+            3,
+            0,
+            156
+          ],
+          [
+            3,
+            429,
+            758
+          ],
+          [
+            4,
+            0,
+            93
+          ],
+          [
+            4,
+            94,
+            304
+          ]
+        ],
+        "spans": {
+          "read": [
+            [
+              4,
+              0,
+              423
+            ],
+            [
+              3,
+              0,
+              758
+            ]
+          ],
+          "sliding": [
+            [
+              4,
+              0,
+              423
+            ],
+            [
+              3,
+              33,
+              553
+            ]
+          ],
+          "lead_share": [
+            [
+              4,
+              0,
+              423
+            ],
+            [
+              3,
+              0,
+              617
+            ]
+          ],
+          "dynamic": [
+            [
+              4,
+              0,
+              423
+            ],
+            [
+              3,
+              0,
+              428
+            ]
+          ],
+          "multi": [
+            [
+              4,
+              0,
+              423
+            ],
+            [
+              3,
+              0,
+              253
+            ],
+            [
+              3,
+              429,
+              758
+            ]
+          ],
+          "matched": [
+            [
+              4,
+              0,
+              304
+            ],
+            [
+              3,
+              0,
+              253
+            ],
+            [
+              3,
+              429,
+              758
+            ]
+          ]
+        }
+      },
+      "5adf4ba65542992d7e9f931c": {
+        "support": [
+          [
+            2,
+            102,
+            535
+          ],
+          [
+            0,
+            159,
+            508
+          ]
+        ],
+        "spans": {
+          "read": [
+            [
+              2,
+              0,
+              600
+            ],
+            [
+              0,
+              0,
+              1040
+            ]
+          ],
+          "sliding": [
+            [
+              2,
+              80,
+              600
+            ],
+            [
+              0,
+              33,
+              553
+            ]
+          ],
+          "lead_share": [
+            [
+              2,
+              0,
+              520
+            ],
+            [
+              0,
+              0,
+              520
+            ]
+          ],
+          "dynamic": [
+            [
+              2,
+              0,
+              600
+            ],
+            [
+              0,
+              0,
+              158
+            ]
+          ],
+          "multi": [
+            [
+              2,
+              0,
+              535
+            ],
+            [
+              0,
+              0,
+              158
+            ],
+            [
+              0,
+              509,
+              810
+            ]
+          ],
+          "matched": [
+            [
+              2,
+              0,
+              535
+            ],
+            [
+              0,
+              0,
+              158
+            ],
+            [
+              0,
+              509,
+              810
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "heldout": {
+    "counts": {
+      "questions": 5000,
+      "invalid_labels": 2,
+      "recounted_read_or_excerpt_rows": 120000
+    },
+    "diagnostic_subsets": {},
+    "examples": {}
+  },
+  "transfer": {
+    "counts": {
+      "questions": 12576,
+      "invalid_labels": 0,
+      "recounted_read_or_excerpt_rows": 301824,
+      "adjacent_sentences_in_selected_sources": 98961,
+      "upper_after_punctuation": 90006,
+      "ascii_upper_after_punctuation": 89945,
+      "ascii_capitalized_word": 88290
+    },
+    "diagnostic_subsets": {},
+    "examples": {}
+  },
+  "replication": {
+    "counts": {
+      "questions": 5000,
+      "invalid_labels": 0,
+      "recounted_read_or_excerpt_rows": 65000
+    },
+    "diagnostic_subsets": {},
+    "examples": {}
+  },
+  "technical": {
+    "counts": {
+      "questions": 24,
+      "invalid_labels": 0,
+      "recounted_read_or_excerpt_rows": 576
+    },
+    "diagnostic_subsets": {},
+    "examples": {
+      "python-04": {
+        "support": [
+          [
+            "dataclasses",
+            22598,
+            22749
+          ],
+          [
+            "dataclasses",
+            22902,
+            23060
+          ],
+          [
+            "sqlite3",
+            54307,
+            54442
+          ],
+          [
+            "sqlite3",
+            54443,
+            54600
+          ]
+        ],
+        "spans": {
+          "read": [
+            [
+              "dataclasses",
+              3970,
+              6242
+            ],
+            [
+              "dataclasses",
+              23703,
+              25858
+            ],
+            [
+              "sqlite3",
+              52989,
+              55169
+            ],
+            [
+              "dataclasses",
+              21775,
+              23959
+            ]
+          ],
+          "sliding": [
+            [
+              "dataclasses",
+              5681,
+              6201
+            ],
+            [
+              "dataclasses",
+              23724,
+              24244
+            ],
+            [
+              "sqlite3",
+              54185,
+              54705
+            ],
+            [
+              "dataclasses",
+              22557,
+              23077
+            ]
+          ],
+          "lead_share": [
+            [
+              "dataclasses",
+              3970,
+              4490
+            ],
+            [
+              "dataclasses",
+              23703,
+              24223
+            ],
+            [
+              "sqlite3",
+              52989,
+              53509
+            ],
+            [
+              "dataclasses",
+              21775,
+              22295
+            ]
+          ],
+          "dynamic": [
+            [
+              "dataclasses",
+              5768,
+              5917
+            ],
+            [
+              "dataclasses",
+              23834,
+              24724
+            ],
+            [
+              "sqlite3",
+              54635,
+              55168
+            ],
+            [
+              "dataclasses",
+              22231,
+              22727
+            ]
+          ],
+          "multi": [
+            [
+              "dataclasses",
+              4839,
+              4914
+            ],
+            [
+              "dataclasses",
+              5699,
+              5907
+            ],
+            [
+              "dataclasses",
+              23703,
+              24056
+            ],
+            [
+              "dataclasses",
+              24321,
+              24724
+            ],
+            [
+              "sqlite3",
+              54241,
+              54327
+            ],
+            [
+              "sqlite3",
+              54738,
+              55103
+            ],
+            [
+              "dataclasses",
+              22231,
+              22709
+            ],
+            [
+              "dataclasses",
+              23625,
+              23730
+            ]
+          ],
+          "matched": [
+            [
+              "dataclasses",
+              4839,
+              4914
+            ],
+            [
+              "dataclasses",
+              5699,
+              5907
+            ],
+            [
+              "dataclasses",
+              23703,
+              24056
+            ],
+            [
+              "dataclasses",
+              24321,
+              24724
+            ],
+            [
+              "sqlite3",
+              54241,
+              54327
+            ],
+            [
+              "sqlite3",
+              54738,
+              55103
+            ],
+            [
+              "dataclasses",
+              22231,
+              22709
+            ],
+            [
+              "dataclasses",
+              23625,
+              23730
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

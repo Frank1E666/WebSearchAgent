@@ -1,0 +1,46 @@
+:root{color-scheme:light;--ink:#192f35;--dim:#597078;--deep:#0d6356;--line:#d9e2de;--mint:#e5f3ec;--paper:#fff;--bg:#f5f7f4;--mono:Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;font:16px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.sheet{max-width:1080px;padding:38px 44px 0;margin:0 auto}
+.brand{font-size:18px;letter-spacing:-.5px;font-weight:680;border-bottom:1px solid var(--line);padding-bottom:20px}
+.brand span{font-size:12px;font-weight:550;color:var(--deep);letter-spacing:1.3px;text-transform:uppercase}
+.brief{overflow-wrap:anywhere;min-width:0}
+.brief-head{margin:36px 0 22px}
+.eyebrow,.sub,.ordinal{color:var(--deep);font-size:13px;font-weight:650}
+.eyebrow span{color:#98aaa4;margin:0 9px}
+.brief h1{font-size:clamp(22px,2.55vw,31px);line-height:1.46;letter-spacing:-.55px;margin:10px 0 14px}
+.byline,.note,.locator,.hash{font-size:13px;color:var(--dim)}
+.notice{font-size:14px;margin:0;padding:11px 16px;background:#edf1e9;color:#42584a;border-left:3px solid #87a98a}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,31%);gap:52px}
+.main-col,aside{min-width:0}
+.brief h2{font-size:19px;letter-spacing:-.3px;margin:28px 0 12px;line-height:1.6}
+.brief small{color:var(--dim);font-size:13px;font-weight:400;margin-left:6px}
+.brief a{color:var(--deep);text-underline-offset:3px}
+.findings{font-size:16px;margin:0;padding:0 0 0 1.4em}
+.findings li{margin:10px 0}
+.goal{padding:15px 0;border-top:1px solid var(--line)}
+.goal h3{font-size:16px;line-height:1.6;margin:4px 0 8px;font-weight:600}
+.note{margin:6px 0}
+.ref{display:inline-flex;align-items:center;justify-content:center;font:600 13px var(--mono);text-decoration:none;background:var(--mint);border:1px solid #c3e3d6;border-radius:6px;padding:3px 7px;min-height:28px;vertical-align:middle}
+.ref:hover,.ref:focus-visible{background:var(--deep);color:white}
+.trace{list-style:none;margin:0 0 0 4px;padding:0 0 0 18px;border-left:1px solid #c7d4cf}
+.trace li{position:relative;margin:0 0 15px;font-size:13px}
+.trace li:before{content:"";position:absolute;left:-23px;top:7px;width:9px;height:9px;border-radius:50%;background:#548d7d;box-shadow:0 0 0 4px var(--bg)}
+.trace span{display:block;color:var(--dim);margin-top:3px}
+.card{padding:21px 26px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:15px}
+.card:target{border-color:#2b876f;box-shadow:0 0 0 3px #29836e21}
+.source-head{display:flex;gap:14px;align-items:baseline;line-height:1.45}
+.ordinal{font:600 14px var(--mono)}
+.source-head a{font-size:16px;font-weight:620;text-decoration:none}
+.source-head a:hover{text-decoration:underline}
+.locator{margin-top:6px}
+.card blockquote,.card pre{font:15px/1.75 "Segoe UI","Microsoft YaHei",Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+.card pre{padding:15px 18px;background:var(--bg);border-radius:8px;font-size:14px}
+.card mark{background:#ffe3a2;padding:1px 0;color:#452e01}
+.card details{border-top:1px solid #e5ecea;padding-top:12px;font-size:13px}
+.card summary{cursor:pointer;color:var(--deep);font-weight:600}
+.hash{font:12px/1.7 var(--mono)}
+.brief footer{font-size:12px;color:var(--dim);padding:21px 0 34px;margin-top:24px;border-top:1px solid var(--line)}
+@media(max-width:710px){.sheet{padding:18px 17px 0}.brief-head{margin-top:22px}.layout{display:block}.card{padding:16px}.byline{line-height:2}.brief h2{margin-top:20px}.trace{padding-left:16px}.trace li:before{left:-21px}.card pre{padding:10px}.ref{padding:5px 10px;min-height:32px}}
+@media print{body{background:white}.sheet{max-width:none;padding:0}.card,.goal,.findings li{break-inside:avoid}details,footer a{display:none}.layout{display:block}.trace{columns:2}.notice{border:1px solid #ddd}}

@@ -1,5 +1,60 @@
 # WebSearchAgent
 
+面向多跳问答的搜索 Agent。模型分解问题、选择搜索或阅读工具，程序按请求 ID 核验执行状态，保留原文坐标与调用账本。赛后用两个独立实验定位检索和摘录阶段的信息损失。
+
+[运行主循环](react_agent.py) · [多跳检索](research/retrieval.py#L139) · [摘录算法](research/excerpts.py#L46) · [独立复算](docs/research-v1/retention/reproduce.md) · [依赖升级评审 MCP](upgrade_review/README.md)
+
+## 一分钟复核实验
+
+克隆或下载仓库后，在根目录运行以下命令。只需要 Python 3.10+ 的标准库，不读密钥、不调用模型。
+
+~~~sh
+python -B -X utf8 -S scripts/check_evidence.py
+~~~
+
+| 观察的问题 | 固定的条件 | 整题证据覆盖 |
+|---|---|---|
+| 第二跳能否找全依据 | HotpotQA distractor 验证集，每题最多读两个窗口 | 标题增强 BM25 3,508/7,405 → 沿首段提及的候选标题追查 5,209/7,405 |
+| 阅读后损失了多少 | 同一批已选窗口，每段滑窗保留至多 520 字符 | 5,209 题中剩 4,232 题，977 题在摘录时丢失依据 |
+| 同样的正文用量能否保留更多 | 另留 5,000 题，固定所读窗口，逐题不超过旧滑窗实用字符数 | 3,061/5,000 → 3,538/5,000，新增 511 题，退步 34 题 |
+
+所有标注支持句都完整落在同源摘录中才算覆盖。若只固定每题 1,040 字符总上限，允许多用正文，第三行新方法为 3,599 题。两种约束分开比较。上述指标都不测最终答案、token 用量或线上成本。
+
+[逐题分数与假设](docs/research-v1/retention/findings.md) · [公开范围与第三方资料](docs/research-v1/PUBLIC_SNAPSHOT.md)
+
+## Research Agent V1.3 · 只读两段，怎样把关键依据留下来？
+
+**[交互演示，下载后打开](docs/research-v1/retention/overview.html)** · [逐题对照与失败案例](docs/research-v1/retention/findings.md) · [断网复核](docs/research-v1/retention/reproduce.md) · [算法和实例](docs/research-v1/retention/interview.md)
+
+一份资料介绍演员，另一篇把剧集简介放在开头、演员名单放在末尾。旧滑窗从中间截取 520 个字符，两头都被切断。现在可以按句选择，把字符额度分给更需要的那篇，给同一篇保留两处有独立出处的引文。这道题的四句依据全部留下，两篇合计从 943 减至 886 个字符。
+
+**实测改善发生在摘录环节。** 从 HotpotQA 训练分片另留 5,000 题，排除与开发集重复的问题及候选全文。固定每题两处已读原文，逐题限制摘录正文字符数不超过旧滑窗的实际用量，全部标注支持句的整题覆盖率从 **61.22% 增至 70.76%**，补回 511 题，另有 34 题退步。[首轮计分](docs/research-v1/retention/results/heldout/metrics.json) · [原文独立复算](scripts/recount_retention.py)
+
+**为何继续保留简单方案？** 在另一批 2Wiki 留出题中，允许共享额度的多片段选法保住 4,304/5,000 题，简单的前缀借额保住 4,311 题。在已见的技术文档上，多片段从 6/20 退到 5/20。因此工作台默认原滑窗，可在「保留证据」里选择多片段、逐题限额或随机顺序盲评。结果只衡量离线证据覆盖，未测模型答对率、费用或用户收益。
+
+~~~sh
+python -B -S -m research serve --port 0 --open
+python -B -S scripts/verify_retention.py
+~~~
+
+第一行启动仅监听本机的离线工作台，第二行可在另一终端独立运行。需要 Python 3.10+，无需密钥。直接核对 [摘录器](research/excerpts.py) · [归档校验](research/audit.py) · [预先写下的评分规则](docs/research-v1/retention/protocol.md)。
+
+## 从搜索到引文的执行过程
+
+**[使用说明](docs/research-v1/README.md)**　·　[系统架构与三家技术调研](docs/research-v1/architecture.md)　·　[实验与失败分析](docs/research-v1/findings.md)　·　[交互报告，下载后打开](docs/research-v1/overview.html)
+
+**[一次实际中断的修复过程](docs/research-v1/observation-repair.md)**　·　[离线交互讲解](docs/research-v1/observation-v11.html)。重放 frame-02 的三次历史响应，修复超长备注导致原文丢失的问题。入库原文覆盖的参考句从 1/2 恢复到 2/2。录制在写作前结束，尚无真实模型的配对成绩。
+
+第一段读到的电影名，能不能帮助选对第二份资料？在 HotpotQA distractor 验证集的 7,405 题上，每题最多读 2 段，从**标题增强**切换到**沿已读原文追查候选标题**，完整覆盖全部支持句的题数从 **3,508 增至 5,209**，提高 **22.97 个百分点**。在比较两个明确对象的 1,487 题里，后一种策略少覆盖 34 题。每段压成最多 520 字符后，5,209 题中只剩 4,232 题的短摘录仍覆盖全部支持句。
+
+本轮用原来的 7,405 题逐一复现了选段和旧摘录坐标。多片段把 4,232 道完整覆盖恢复至 5,098 道，仍低于选段阶段的 5,209 道。遗漏的上游资料需要继续检索。另见 [V1.2 失败分类和预算对账](docs/research-v1/provider-errors-v12.md)。
+
+## 既有应用与问答实验
+
+**[打开 Python 依赖升级评审](https://websearchagent-review.wiolletagorica76.chatgpt.site/)**　·　[复现实验](https://websearchagent-review.wiolletagorica76.chatgpt.site/#bench)　·　[本地 CLI 与 MCP](upgrade_review/README.md)
+
+依赖检查通过，客户端为什么仍会在启动时失败？在三个隔离环境复现 OpenAI SDK 与 HTTPX 的兼容问题，并用 Starlette 的真实补丁验证构造参数定位。网页可检查自己的 Python 代码，点击行号核对改动，再导出附上游证据的评审单。
+
 **在有限预算内做多跳搜索，让每条引文都能回到原文。** Agent 拆解问题、搜索网页、按目标选读正文。历史被压缩后，模型可以按证据 ID 召回原文。最终引文由程序从快照中取出。
 
 [**下载离线演示（约 924 KB）**](https://github.com/Frank1E666/WebSearchAgent/raw/refs/heads/main/docs/experiments/WebSearchAgent-demo.zip)　·　[实验与失败案例](docs/experiments/README.md)　·　[13 条公开 Issue 逐条核对](protocol_search/public_issues/README.md)　·　[Agent 主循环](react_agent.py)

@@ -1,0 +1,76 @@
+{
+  "kind": "historical_usage_observed",
+  "summary": {
+    "model": "qwen3.8-flash",
+    "runs": 1,
+    "stop_categories": {
+      "unclassified": 1
+    },
+    "model_calls": 3,
+    "failed_model_calls": 0,
+    "non_model_calls_excluded": 0,
+    "known_usage_calls": 3,
+    "usage_unknown_calls": 0,
+    "in_flight_calls": 0,
+    "known_prompt_tokens": 1886,
+    "known_completion_tokens": 437,
+    "known_usage_tokens": 2323,
+    "unknown_reserved_units": 0,
+    "total_usage_tokens": 2323,
+    "in_flight_reserved_units": 0,
+    "occupied_units": 2323,
+    "rates_cny_per_million": {
+      "input": "0.8",
+      "output": "2.7"
+    },
+    "unpriced_usage_calls": 0,
+    "known_usage_estimate_cny": "0.0026887",
+    "reservation_value_cny": "0.0",
+    "estimated_cost_cny": "0.0026887",
+    "billed_cny": null
+  },
+  "calls": [
+    {
+      "purpose": "research_plan",
+      "outcome": "returned",
+      "status": "finished",
+      "input_estimate": 707,
+      "output_reservation": 800,
+      "reserved_estimate": 1507,
+      "accounted_tokens": 370,
+      "provider_usage": {
+        "prompt_tokens": 160,
+        "completion_tokens": 210,
+        "total_tokens": 370
+      }
+    },
+    {
+      "purpose": "research_review",
+      "outcome": "returned",
+      "status": "finished",
+      "input_estimate": 3351,
+      "output_reservation": 550,
+      "reserved_estimate": 3901,
+      "accounted_tokens": 843,
+      "provider_usage": {
+        "prompt_tokens": 728,
+        "completion_tokens": 115,
+        "total_tokens": 843
+      }
+    },
+    {
+      "purpose": "research_review",
+      "outcome": "returned",
+      "status": "finished",
+      "input_estimate": 3909,
+      "output_reservation": 550,
+      "reserved_estimate": 4459,
+      "accounted_tokens": 1110,
+      "provider_usage": {
+        "prompt_tokens": 998,
+        "completion_tokens": 112,
+        "total_tokens": 1110
+      }
+    }
+  ]
+}

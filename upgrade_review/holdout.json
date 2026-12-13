@@ -1,0 +1,299 @@
+[
+  {
+    "name": "serialize_record.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\n\nclass Record(BaseModel):\n    owner: str\n    size: int\n\nrecord = Record(owner=\"test\", size=3)\nfields = record.dict(exclude_none=True)\n",
+    "expected": [
+      {
+        "id": "pydantic-dump",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "name": "read_manifest.py",
+    "pkg": "pydantic",
+    "source": "import pydantic as pd\n\nclass Artifact(pd.BaseModel):\n    name: str\n    revision: int\n\ndef load_manifest(payload):\n    return Artifact.parse_obj(\n        payload\n    )\n",
+    "expected": [
+      {
+        "id": "pydantic-validate",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "name": "cache_config.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseSettings as Config\n\nclass Cache(Config):\n    namespace: str = 'sandbox'\n    ttl: int = 120\n",
+    "expected": [
+      {
+        "id": "pydantic-settings",
+        "line": 1
+      }
+    ]
+  },
+  {
+    "name": "job_payload.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel as Model\n\nclass Job(Model):\n    uid: int\n\ndef normalize(body):\n    instance = Job.parse_obj(body)\n    return instance.dict(\n        include={'uid'}\n    )\n",
+    "expected": [
+      {
+        "id": "pydantic-validate",
+        "line": 7
+      },
+      {
+        "id": "pydantic-dump",
+        "line": 8
+      }
+    ]
+  },
+  {
+    "name": "queue_options.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import (\n    Field,\n    BaseSettings,\n)\n\nclass QueueOptions(BaseSettings):\n    workers: int = Field(default=2, ge=1)\n",
+    "expected": [
+      {
+        "id": "pydantic-settings",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "name": "audit_envelope.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\n\nclass Envelope(BaseModel):\n    kind: str\n\n    def serializable(self):\n        return self.dict(exclude_defaults=True)\n",
+    "expected": [
+      {
+        "id": "pydantic-dump",
+        "line": 7
+      }
+    ]
+  },
+  {
+    "name": "derive_schema.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\n\nclass BasicRow(BaseModel):\n    key: int\n\nclass LabeledRow(BasicRow):\n    label: str\n\nrow = LabeledRow.parse_obj({'key': 4, 'label': 'alpha'})\n",
+    "expected": [
+      {
+        "id": "pydantic-validate",
+        "line": 9
+      }
+    ]
+  },
+  {
+    "name": "domain_adapter.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\n\nclass Product(BaseModel):\n    sku: str\n\nclass Query:\n    def dict(self):\n        return {'limit': 10}\n\nparams = Query().dict()\n",
+    "expected": []
+  },
+  {
+    "name": "migration_notes.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\nfrom pydantic_settings import BaseSettings\n\nclass Build(BaseModel):\n    tag: str\n\n# Previous usage: Build.parse_obj(payload)\nnote = \"\"\"from pydantic import BaseSettings\nbuild.dict()\"\"\"\noutput = Build(tag='2').model_dump()\n",
+    "expected": []
+  },
+  {
+    "name": "independent_decoder.py",
+    "pkg": "pydantic",
+    "source": "from pydantic import BaseModel\n\nclass Entry(BaseModel):\n    label: str\n\nclass TabDecoder:\n    @staticmethod\n    def parse_obj(line):\n        return line.split()\n\ndef read_row(line, Entry=TabDecoder):\n    return Entry.parse_obj(line)\n",
+    "expected": []
+  },
+  {
+    "name": "proxy_pool.py",
+    "pkg": "httpx",
+    "source": "import httpx\n\ndef make_pool(proxy_url):\n    return httpx.Client(proxies=proxy_url, timeout=5)\n",
+    "expected": [
+      {
+        "id": "httpx-proxies",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "asgi_test.py",
+    "pkg": "httpx",
+    "source": "from httpx import AsyncClient as Session\n\nasync def check_dashboard(asgi):\n    async with Session(\n        base_url=\"http://testserver\",\n        app=asgi,\n    ) as client:\n        return await client.get('/health')\n",
+    "expected": [
+      {
+        "id": "httpx-app",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "token_fetch.py",
+    "pkg": "httpx",
+    "source": "import httpx as web\n\nasync def token_info(proxy_map):\n    session = web.AsyncClient(\n        headers={'accept': 'application/json'},\n        proxies = proxy_map,\n    )\n    async with session:\n        return await session.get('https://example.org/status')\n",
+    "expected": [
+      {
+        "id": "httpx-proxies",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "wsgi_probe.py",
+    "pkg": "httpx",
+    "source": "from httpx import Client\n\ndef probe(wsgi_app):\n    with Client(app=wsgi_app, base_url='http://testserver') as client:\n        return client.get('/ready').status_code\n",
+    "expected": [
+      {
+        "id": "httpx-app",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "worker_transport.py",
+    "pkg": "httpx",
+    "source": "from httpx import Client as SyncClient\n\nPool = SyncClient\n\ndef build(proxy):\n    return Pool(\n        proxies=proxy,\n        follow_redirects=False,\n    )\n",
+    "expected": [
+      {
+        "id": "httpx-proxies",
+        "line": 6
+      }
+    ]
+  },
+  {
+    "name": "two_environments.py",
+    "pkg": "httpx",
+    "source": "import httpx\n\ndef build(environment, wsgi):\n    if environment == 'dev':\n        return httpx.Client(app=wsgi, base_url='http://testserver')\n    return httpx.Client(proxies='http://proxy.invalid:8080')\n",
+    "expected": [
+      {
+        "id": "httpx-app",
+        "line": 5
+      },
+      {
+        "id": "httpx-proxies",
+        "line": 6
+      }
+    ]
+  },
+  {
+    "name": "conditional_alias.py",
+    "pkg": "httpx",
+    "source": "from httpx import AsyncClient\n\nclass Recorder:\n    def __init__(self, app):\n        self.app = app\n\ndef fake(app, AsyncClient=Recorder):\n    return AsyncClient(app=app)\n\ndef production(app):\n    return AsyncClient(app=app, base_url='http://testserver')\n",
+    "expected": [
+      {
+        "id": "httpx-app",
+        "line": 11
+      }
+    ]
+  },
+  {
+    "name": "mounted_transport.py",
+    "pkg": "httpx",
+    "source": "import httpx\n\ndef make(app):\n    return httpx.AsyncClient(\n        transport=httpx.ASGITransport(app=app),\n        base_url='http://testserver',\n    )\n",
+    "expected": []
+  },
+  {
+    "name": "client_hints.py",
+    "pkg": "httpx",
+    "source": "import httpx\n\nconfig_hint = 'httpx.Client(proxies=old_url)'\n# Old test fixture used httpx.AsyncClient(app=asgi)\npool = httpx.Client(proxy='http://proxy.invalid:8080')\n",
+    "expected": []
+  },
+  {
+    "name": "custom_web_client.py",
+    "pkg": "httpx",
+    "source": "from httpx import Timeout\n\nclass Client:\n    def __init__(self, app, proxies):\n        self.timeout = Timeout(2)\n        self.app, self.proxies = app, proxies\n\nstub = Client(app='demo', proxies=[])\n",
+    "expected": []
+  },
+  {
+    "name": "compose_reply.py",
+    "pkg": "openai",
+    "source": "import openai\n\ndef compose(messages):\n    return openai.ChatCompletion.create(model=\"sample-chat\", messages=messages)\n",
+    "expected": [
+      {
+        "id": "openai-chat",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "index_sections.py",
+    "pkg": "openai",
+    "source": "import openai as ai\n\ndef prepare_vectors(chunks):\n    response = ai.Embedding.create(\n        model='sample-embedding',\n        input=chunks,\n    )\n    return response['data']\n",
+    "expected": [
+      {
+        "id": "openai-embedding",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "draft_title.py",
+    "pkg": "openai",
+    "source": "from openai import ChatCompletion as Chat\n\ndef draft_title(note):\n    response = Chat.create(\n        messages=[{'role': 'user', 'content': note}],\n        model='sample-chat',\n    )\n    return response.choices[0]\n",
+    "expected": [
+      {
+        "id": "openai-chat",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "search_ticket.py",
+    "pkg": "openai",
+    "source": "from openai import Embedding\n\ndef ticket_vector(text):\n    return Embedding.create(input=[text], model='sample-embedding')['data'][0]\n",
+    "expected": [
+      {
+        "id": "openai-embedding",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "name": "enrich_ticket.py",
+    "pkg": "openai",
+    "source": "import openai\n\ndef enrich(prompt, snippets):\n    vectors = openai.Embedding.create(model='sample-embedding', input=snippets)\n    conversation = [{'role': 'user', 'content': prompt}]\n    reply = openai.ChatCompletion.create(\n        messages=conversation,\n        model='sample-chat',\n    )\n    return vectors, reply\n",
+    "expected": [
+      {
+        "id": "openai-embedding",
+        "line": 4
+      },
+      {
+        "id": "openai-chat",
+        "line": 6
+      }
+    ]
+  },
+  {
+    "name": "mirror_encoder.py",
+    "pkg": "openai",
+    "source": "import openai as sdk\n\nEncoder = sdk.Embedding\n\ndef encode(document):\n    return Encoder.create(model='sample-embedding', input=document)\n",
+    "expected": [
+      {
+        "id": "openai-embedding",
+        "line": 6
+      }
+    ]
+  },
+  {
+    "name": "lazy_conversation.py",
+    "pkg": "openai",
+    "source": "def answer(messages):\n    from openai import (\n        ChatCompletion as Dialogue,\n    )\n    return Dialogue.create(messages=messages, model='sample-chat')\n",
+    "expected": [
+      {
+        "id": "openai-chat",
+        "line": 5
+      }
+    ]
+  },
+  {
+    "name": "modern_response.py",
+    "pkg": "openai",
+    "source": "from openai import OpenAI\n\ndef summarize(messages):\n    client = OpenAI()\n    return client.chat.completions.create(model='sample-chat', messages=messages)\n",
+    "expected": []
+  },
+  {
+    "name": "recorded_responses.py",
+    "pkg": "openai",
+    "source": "import openai\n\nclass Memory:\n    @staticmethod\n    def create(**kwargs):\n        return kwargs\n\nclass TestApi:\n    Embedding = Memory\n\ndef mock(openai=TestApi):\n    return openai.Embedding.create(input='stub')\n",
+    "expected": []
+  },
+  {
+    "name": "docs_examples.py",
+    "pkg": "openai",
+    "source": "import openai\n\nmigration_text = \"\"\"\nopenai.Embedding.create(input=documents)\n\"\"\"\n# openai.ChatCompletion.create(model=target, messages=payload)\ndef endpoint():\n    return openai.__name__\n",
+    "expected": []
+  }
+]

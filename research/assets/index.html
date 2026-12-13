@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f5f7f5">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究工作台 · WebSearchAgent</title>
+<link rel="stylesheet" href="/report.css">
+<link rel="stylesheet" href="/workbench.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a href="#question" class="skip">跳到研究问题</a>
+<header class="top"><div class="wrap head">
+  <div class="wordmark" translate="no"><svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" fill="none">
+    <rect x="1" y="1" width="34" height="34" rx="10" fill="#105849"/>
+    <path d="M9 11.5h12m-12 6h8m-8 6h5" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="22" cy="21" r="4.6" stroke="#bcf6cd" stroke-width="2.3"/>
+    <path d="M25 24l3.5 3.5" stroke="#bcf6cd" stroke-width="2.3" stroke-linecap="round"/>
+  </svg>WebSearchAgent<span>Research V1.3</span></div>
+  <span class="local"><i></i> 本地运行</span>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1 id="title">研究工作台</h1>
+    <p>提出问题，挑选资料。在有限的阅读次数内，找出最值得核对的原文。</p></div>
+    <details id="scope"><summary>这版能做什么？</summary><div class="help">
+      <p>当前网页使用本地检索。按问号、分号或换行分题，再从资料库找出相关段落。英文资料建议保留产品名或英文术语。</p>
+      <p>这里不调用模型，不联网搜资料。可导出 HTML 和 Markdown。你填写的内容和运行记录仅保存在运行程序的电脑上。请勿粘贴私密材料。</p>
+      <p>盲评会给两组相同的阅读上限。提交一次选择后显示策略名。这个选择只表示个人偏好。</p>
+    </div></details>
+  </div>
+  <form id="research" aria-labelledby="title">
+    <div class="field-top"><label for="question">研究问题</label><button type="button" id="clear">清空</button></div>
+    <div id="case-hint" hidden><p>这是一道英文多跳检索题。候选资料固定，建议先读 2 段，再尝试“盲评 · 标题与追查”。</p>
+    <small>选自 Yang 等人的 <a href="https://hotpotqa.github.io/" target="_blank" rel="noopener noreferrer">HotpotQA</a> 和维基百科历史快照，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 提供。当前网页可能已更新。</small></div>
+    <textarea id="question" rows="3" maxlength="1200" name="question" required placeholder="例如，两个框架分别如何恢复中断任务？…" autocomplete="off"></textarea>
+    <div class="controls">
+      <label>资料范围<select id="library" name="library"></select></label>
+      <label>阅读策略<select id="strategy" name="strategy">
+        <option value="plan">分题轮读</option><option value="adaptive">动态补读</option>
+        <option value="flat">整题 BM25</option><option value="legacy">关键词排序</option>
+        <option value="titles">标题增强</option><option value="linked">沿来源追查</option>
+        <option value="named_first">先读点名来源</option>
+        <optgroup label="随机顺序对照"><option value="compare">盲评 · 整题与分题</option><option value="compare_dynamic">盲评 · 分题与动态</option>
+          <option value="compare_link">盲评 · 标题与追查</option></optgroup>
+      </select></label>
+      <label>保留证据<select id="excerpts" name="excerpts">
+        <option value="sliding">关键词滑窗</option>
+        <option value="multi">跨窗多片段</option>
+        <option value="matched">逐题等额</option>
+        <option value="lead_share">前缀借额</option>
+        <option value="local">长文保留邻文</option>
+        <option value="compare_cards">盲评 · 滑窗与多片段</option>
+      </select></label>
+      <label>每组预算<select id="reads" name="reads"><option value="2">读 2 段</option><option value="4" selected>读 4 段</option><option value="6">读 6 段</option></select></label>
+      <button type="submit" class="primary" id="submit" disabled>开始研究 <span aria-hidden="true">→</span></button>
+    </div>
+    <p id="method"></p>
+    <section id="supply" hidden>
+      <p>粘贴 1 到 6 份公开资料。网址仅作来源标记，程序只读你粘贴的正文。每份上限 12 万字。</p>
+      <div id="texts"></div>
+      <button type="button" class="small-btn" id="add">＋ 添加材料</button>
+    </section>
+  </form>
+  <div id="samples" class="samples">
+    <div class="section-head"><h2>从示例开始</h2><details id="catalogue"><summary>查看资料清单</summary><ul></ul></details></div>
+    <div id="examples"></div>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="result" tabindex="-1"></div>
+  <footer class="foot">WebSearchAgent　 /　 使用公开材料快照　 ·　 来源时效以原始文档为准</footer>
+</main>
+<template id="doc">
+  <fieldset><legend>材料</legend>
+    <div><label>标题<input type="text" name="docTitle" required maxlength="160" placeholder="例如，SDK 使用指南…" autocomplete="off"></label>
+    <label>原文网址<input type="url" name="docUrl" required maxlength="1200" pattern="https://.+" placeholder="https://example.org/docs…" autocomplete="off"></label></div>
+    <label>正文<textarea name="docText" required rows="4" maxlength="120000" placeholder="粘贴原文，保留段落…" autocomplete="off"></textarea></label>
+    <button type="button" class="remove">移除材料</button>
+  </fieldset>
+</template>
+</body></html>

@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-12",
+  "environment": {
+    "python": "3.13.5",
+    "pyarrow": "23.0.1",
+    "os": "Windows"
+  },
+  "scope": "offline_validation_only",
+  "previous_evidence_files_verified": 147,
+  "suite": {
+    "kind": "offline_software_tests",
+    "network_blocked": true,
+    "model_calls": 0,
+    "tests_run": 411,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "guard_error": null
+  },
+  "research_unit_tests": 37,
+  "browser": {
+    "kind": "synthetic_browser_tests",
+    "engine": "158.0.8127.108",
+    "widths": [
+      1366,
+      768,
+      360
+    ],
+    "states": [
+      {
+        "width": 1366,
+        "step": "workbench"
+      },
+      {
+        "width": 1366,
+        "step": "report"
+      },
+      {
+        "width": 1366,
+        "step": "evidence"
+      },
+      {
+        "width": 1366,
+        "step": "linked"
+      },
+      {
+        "width": 1366,
+        "step": "compare"
+      },
+      {
+        "width": 1366,
+        "step": "reveal"
+      },
+      {
+        "width": 1366,
+        "step": "custom"
+      },
+      {
+        "width": 1366,
+        "step": "empty"
+      },
+      {
+        "width": 768,
+        "step": "workbench"
+      },
+      {
+        "width": 768,
+        "step": "report"
+      },
+      {
+        "width": 768,
+        "step": "evidence"
+      },
+      {
+        "width": 768,
+        "step": "linked"
+      },
+      {
+        "width": 768,
+        "step": "compare"
+      },
+      {
+        "width": 768,
+        "step": "reveal"
+      },
+      {
+        "width": 768,
+        "step": "custom"
+      },
+      {
+        "width": 768,
+        "step": "empty"
+      },
+      {
+        "width": 360,
+        "step": "workbench"
+      },
+      {
+        "width": 360,
+        "step": "report"
+      },
+      {
+        "width": 360,
+        "step": "evidence"
+      },
+      {
+        "width": 360,
+        "step": "linked"
+      },
+      {
+        "width": 360,
+        "step": "compare"
+      },
+      {
+        "width": 360,
+        "step": "reveal"
+      },
+      {
+        "width": 360,
+        "step": "custom"
+      },
+      {
+        "width": 360,
+        "step": "empty"
+      }
+    ],
+    "consoleErrors": [],
+    "external": [],
+    "downloads": [
+      "html",
+      "md"
+    ],
+    "user_feedback": false
+  },
+  "replay_file_hashes": {
+    "hotpot_identical_runs_canonical_lf": {
+      "predictions.jsonl.gz": "0f7a59e51455da6f10755011f38dfc6c71f1b51f9c9e65ca108cc83de91772bf",
+      "scored.jsonl.gz": "372c90a0631d3f7098f010632be6bfdadc3627125662dd848b51d5083074e60f",
+      "metrics.json": "f2386989dacdd1fd7fc06cf0b0b892b8edf9c2f5aab30a2fd4baf7ae4ebc0e54"
+    },
+    "development_identical_runs": "20b9ea79269efdbf3b31cab3266e5291e7e0cee5e7a04f7b9a85d4a90a964fd3"
+  },
+  "research_source_sha256": {
+    "evidence_store.py": "e22519f661b140e85ab86d3f1833e937f6eb7ed5993f5658071f128beb4ebe9f",
+    "model_requests.py": "9e0b50ef9979376127f34bc3e42db3bda30d995f475b2986c63abd4b4af46c7a",
+    "page_reader.py": "9b63d46afb7cdc711aec29e6fdcb85152737db377a2155f997c517cebff2a47d",
+    "run_context.py": "427b6677c4521d1e9243f29f6773b1af8463097be1678103703fb0c3a2138aaa",
+    "research/agent.py": "626cb35422e1d818a52b7dac8ea11cdf83a22f0f28b683b9c2071e096187cd75",
+    "research/audit.py": "e5451b63f70cd6863130c8c159fb551b163c165e5e248f0855296538c562e5cc",
+    "research/card_audit.py": "b44ba8d9bbf08636d8eca8f4845ca7b4640659b378d8ae85164a5d85feaf6666",
+    "research/evaluate.py": "fc6903a1ac1070fb7261d1aa929b3332f0ae61734b1620f7a25db92447e8ef61",
+    "research/examples.py": "4b48fa55cb9906bc91304558860731be8bf8d84b7f475b4f807fe271ce0f91a8",
+    "research/feedback.py": "57c4801c0edfe4a0a992c751eda6383ffa0e3d95d42594cfbe518dbdbddbb497",
+    "research/hotpot.py": "941919c40b9caa6c3fbf1cc32ebbe772520e81c94e94f6c4a3836f332f230ed8",
+    "research/hotpot_cards.py": "228ddfe0c84cfb0969cf9621fbdffaa0a9c53cad92f44e5e46f2f48be9a2622f",
+    "research/hotpot_diagnostics.py": "a71060a75f43cf9d2d35f9c3e12f7baf034aabc2280be0a261e8eb4c075be436",
+    "research/hotpot_score.py": "d1880d92c2fd13dc214fc782425fa7c44dc3a2f375a858a7956e3c023c5e6939",
+    "research/policy.py": "e1c2fdda9a32acf2ce3486ea61d601586b34cf85d0afd7067afc097901a075ab",
+    "research/report.py": "ead321f190a4ffea8def44475a997702e2ae9aaa12dc183771e6cf5e89b9b117",
+    "research/retrieval.py": "740198e5cdd2996f725415d3841f15143a98f948063474fe56af5eef38057363",
+    "research/runtime.py": "bdd55a176a4d3cf621669f17614a20f78acada2fcbddd57eb70b2b1238040bb6",
+    "research/server.py": "1db174e2c151caa2886ee7c9e8eccf8ffb263a5c13afd444475ae4eada118945",
+    "research/sources.py": "b52856734a4ddaf24bdd636c9e1f13264b4ad5cfa517b4d6518a9ce11503dc94",
+    "research/study.py": "60a83c18d99f103b7312980afb68214a1ad91b24f1ad5ed2d7bc7f740e47e920",
+    "research/trial.py": "fb2b4f2e07ef7a2f9a490317c46615fabb3f4d03e5bfd0a24148f1f1049560b9",
+    "research/web.py": "17be1436aefbafa12fc58d498d4deab5cba212c8b82a7639ee7677dfa2e0e8fa",
+    "research/workbench.py": "5a96719299bdec6d83ad2650f949c3e2273dd4f76a991b024a06584db986c02a",
+    "research/__init__.py": "84f5c05b9c35e82492fbdc8031268aabc0bffcbb6b8ff6dc1988de78d165b101",
+    "research/__main__.py": "94b9960afe38fb723c7df5ba827364968f7a225409cbae92661c780bcfeef8ef",
+    "tests/test_research_execution.py": "0612cbab9419a9c989f160105fc67a2cfb9e0e33d926246ff4da0b22ed42e5ba",
+    "tests/test_research_integrity.py": "07350d4328996cde9300a2f9c3ad9256abd8ee0d8e1744f3d847b221d10c3767",
+    "tests/test_research_retrieval.py": "47f803b64de9db2adf375d8d593509a6f7181ad937d4e6ea26254a2bcc8f0d91"
+  }
+}

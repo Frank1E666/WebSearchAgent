@@ -1,0 +1,80 @@
+{
+  "kind": "synthetic_sdk_mock_transport",
+  "openai": "1.109.1",
+  "httpx": "0.28.1",
+  "upstream_calls": 0,
+  "cases": [
+    {
+      "case": "sdk_header",
+      "simulated_requests": 1,
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "code": "Arrearage",
+        "request_id": "synthetic-header-12345678",
+        "category": "billing",
+        "retryable": false
+      }
+    },
+    {
+      "case": "sibling_id",
+      "simulated_requests": 1,
+      "error": {
+        "type": "BadRequestError",
+        "status_code": 400,
+        "code": "Arrearage",
+        "request_id": "synthetic-sibling-12345678",
+        "category": "billing",
+        "retryable": false
+      }
+    },
+    {
+      "case": "vendor_header",
+      "simulated_requests": 1,
+      "error": {
+        "type": "RateLimitError",
+        "status_code": 429,
+        "code": "Throttling",
+        "request_id": "synthetic-vendor-12345678",
+        "category": "rate_limit",
+        "retryable": true
+      }
+    },
+    {
+      "case": "plain_failure",
+      "simulated_requests": 1,
+      "error": {
+        "type": "InternalServerError",
+        "status_code": 503,
+        "code": null,
+        "request_id": null,
+        "category": "server",
+        "retryable": true
+      }
+    },
+    {
+      "case": "timeout",
+      "simulated_requests": 1,
+      "error": {
+        "type": "APITimeoutError",
+        "status_code": null,
+        "code": null,
+        "request_id": null,
+        "category": "timeout",
+        "retryable": true
+      }
+    },
+    {
+      "case": "connection",
+      "simulated_requests": 1,
+      "error": {
+        "type": "APIConnectionError",
+        "status_code": null,
+        "code": null,
+        "request_id": null,
+        "category": "connection",
+        "retryable": true
+      }
+    }
+  ]
+}

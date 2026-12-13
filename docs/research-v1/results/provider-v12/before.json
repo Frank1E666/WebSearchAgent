@@ -1,0 +1,27 @@
+{
+  "kind": "offline_reconstructed_sdk_error",
+  "upstream_calls": 0,
+  "simulated_calls": 1,
+  "matching_request_except_timeout": true,
+  "request_sha256": "82a12547b19466afcb0d8a77825a342b204af4ec420a42ce6f7ec661c8f4012a",
+  "historical_local_error": {
+    "type": "ProtocolError",
+    "status_code": null,
+    "request_id": null
+  },
+  "historical_audit": {
+    "model": "qwen3.8-flash",
+    "status_code": 400,
+    "error_code": "Arrearage",
+    "usage_display": "-"
+  },
+  "replay_error": {
+    "type": "ProtocolError",
+    "status_code": null,
+    "request_id": null
+  },
+  "stop_reason": "model_BadRequestError_400",
+  "arms_started": 0,
+  "stage2_started": false,
+  "reserved_units": 1750
+}

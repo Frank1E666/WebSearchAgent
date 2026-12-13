@@ -1,0 +1,167 @@
+{
+  "constraints": {
+    "evidence_id": "ev_8317640d05175808036e4410",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/pyproject.toml#L11",
+    "snapshot_sha256": "ac82ff7f97a802b8589094800907b2da660f1948d38f24da20f5c40cf89f218a",
+    "evidence_start": 239,
+    "evidence_end": 256,
+    "start": 239,
+    "end": 256,
+    "quote": "httpx>=0.23.0, <1",
+    "offset_unit": "python_characters"
+  },
+  "default": {
+    "evidence_id": "ev_61e23fd3a220a3541a6fce63",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/_base_client.py#L825",
+    "snapshot_sha256": "12f055d9c9e4807a3d603d01cc298a899155b62a139c5bac315bf76edafd277d",
+    "evidence_start": 28931,
+    "evidence_end": 28969,
+    "start": 28931,
+    "end": 28969,
+    "quote": "http_client or SyncHttpxClientWrapper(",
+    "offset_unit": "python_characters"
+  },
+  "forward": {
+    "evidence_id": "ev_60ce6d587e861c253648e554",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/_base_client.py#L829",
+    "snapshot_sha256": "12f055d9c9e4807a3d603d01cc298a899155b62a139c5bac315bf76edafd277d",
+    "evidence_start": 29143,
+    "evidence_end": 29158,
+    "start": 29143,
+    "end": 29158,
+    "quote": "proxies=proxies",
+    "offset_unit": "python_characters"
+  },
+  "async": {
+    "evidence_id": "ev_c84d77e3436600b108858c1c",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/_base_client.py#L1404",
+    "snapshot_sha256": "12f055d9c9e4807a3d603d01cc298a899155b62a139c5bac315bf76edafd277d",
+    "evidence_start": 47575,
+    "evidence_end": 47590,
+    "start": 47575,
+    "end": 47590,
+    "quote": "proxies=proxies",
+    "offset_unit": "python_characters"
+  },
+  "proxies": {
+    "evidence_id": "ev_dac5259928f046539f9c2b97",
+    "url": "https://github.com/encode/httpx/blob/0.28.1/CHANGELOG.md#L28",
+    "snapshot_sha256": "2cd04b965b20eff7a4d3b30cc020c63b125da9f731874513bad2e59ca9743258",
+    "evidence_start": 949,
+    "evidence_end": 1004,
+    "start": 949,
+    "end": 1004,
+    "quote": "The deprecated `proxies` argument has now been removed.",
+    "offset_unit": "python_characters"
+  },
+  "app": {
+    "evidence_id": "ev_3130cab0f83479ecf9dc3f94",
+    "url": "https://github.com/encode/httpx/blob/0.28.1/CHANGELOG.md#L29",
+    "snapshot_sha256": "2cd04b965b20eff7a4d3b30cc020c63b125da9f731874513bad2e59ca9743258",
+    "evidence_start": 1007,
+    "evidence_end": 1058,
+    "start": 1007,
+    "end": 1058,
+    "quote": "The deprecated `app` argument has now been removed.",
+    "offset_unit": "python_characters"
+  },
+  "fix": {
+    "evidence_id": "ev_6eb5745485cf938cf97b7003",
+    "url": "https://github.com/openai/openai-python/blob/v1.55.3/CHANGELOG.md#L9",
+    "snapshot_sha256": "b3ba05105ea2ac27df2f643c13a826134ce54270116581a17e8b6dbc4b173a8f",
+    "evidence_start": 170,
+    "evidence_end": 206,
+    "start": 170,
+    "end": 206,
+    "quote": "compat with new httpx 0.28.0 release",
+    "offset_unit": "python_characters"
+  },
+  "old-chat": {
+    "evidence_id": "ev_6ce4d74ab7f1732fae901d41",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/lib/_old_api.py#L57",
+    "snapshot_sha256": "5d99d706b10ab9377bd22262ae3e66196df97d9a2aaee2686db053aba6ef835d",
+    "evidence_start": 1534,
+    "evidence_end": 1550,
+    "start": 1534,
+    "end": 1550,
+    "quote": "\"ChatCompletion\"",
+    "offset_unit": "python_characters"
+  },
+  "old-embedding": {
+    "evidence_id": "ev_248ffec1292d3dd4b4eced9a",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/lib/_old_api.py#L51",
+    "snapshot_sha256": "5d99d706b10ab9377bd22262ae3e66196df97d9a2aaee2686db053aba6ef835d",
+    "evidence_start": 1423,
+    "evidence_end": 1434,
+    "start": 1423,
+    "end": 1434,
+    "quote": "\"Embedding\"",
+    "offset_unit": "python_characters"
+  },
+  "removed": {
+    "evidence_id": "ev_3943e8bbea82faeed424ab23",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/src/openai/lib/_old_api.py#L39",
+    "snapshot_sha256": "5d99d706b10ab9377bd22262ae3e66196df97d9a2aaee2686db053aba6ef835d",
+    "evidence_start": 1254,
+    "evidence_end": 1295,
+    "start": 1254,
+    "end": 1295,
+    "quote": "raise APIRemovedInV1(symbol=self._symbol)",
+    "offset_unit": "python_characters"
+  },
+  "dump": {
+    "evidence_id": "ev_f62d39b0f6b0df41cc392cd8",
+    "url": "https://github.com/pydantic/pydantic/blob/v2.7.4/docs/migration.md#L91",
+    "snapshot_sha256": "55f31611b8e2eb80a1515070a42c8c80d744dfc4096a9b70e88c309437227237",
+    "evidence_start": 3097,
+    "evidence_end": 3122,
+    "start": 3097,
+    "end": 3122,
+    "quote": "`dict()` | `model_dump()`",
+    "offset_unit": "python_characters"
+  },
+  "validate": {
+    "evidence_id": "ev_263d9e7187110c36070ec246",
+    "url": "https://github.com/pydantic/pydantic/blob/v2.7.4/docs/migration.md#L94",
+    "snapshot_sha256": "55f31611b8e2eb80a1515070a42c8c80d744dfc4096a9b70e88c309437227237",
+    "evidence_start": 3206,
+    "evidence_end": 3240,
+    "start": 3206,
+    "end": 3240,
+    "quote": "`parse_obj()` | `model_validate()`",
+    "offset_unit": "python_characters"
+  },
+  "chat": {
+    "evidence_id": "ev_b0de92fc054546358097f541",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/README.md#L38",
+    "snapshot_sha256": "59ec7bbf7cf47f7864494034040541a02287e04b4ed928e658f31f827e6f6769",
+    "evidence_start": 1289,
+    "evidence_end": 1320,
+    "start": 1289,
+    "end": 1320,
+    "quote": "client.chat.completions.create(",
+    "offset_unit": "python_characters"
+  },
+  "embedding": {
+    "evidence_id": "ev_27905616bcf42eba765dbf6d",
+    "url": "https://github.com/openai/openai-python/blob/v1.30.5/api.md#L70",
+    "snapshot_sha256": "55d77424b0bdb68e9bee506bee2c72b072b5652e28b5a063bf583658cfff3765",
+    "evidence_start": 1708,
+    "evidence_end": 1726,
+    "start": 1708,
+    "end": 1726,
+    "quote": "client.embeddings.",
+    "offset_unit": "python_characters"
+  },
+  "settings": {
+    "evidence_id": "ev_f729c1e0651f4a5d29acedaf",
+    "url": "https://github.com/pydantic/pydantic/blob/v2.7.4/pydantic/_migration.py#L297",
+    "snapshot_sha256": "8fa4db4692687e3017f25afe9369d59d070147d443d81f7523b525730fd9cc4a",
+    "evidence_start": 11328,
+    "evidence_end": 11393,
+    "start": 11328,
+    "end": 11393,
+    "quote": "`BaseSettings` has been moved to the `pydantic-settings` package.",
+    "offset_unit": "python_characters"
+  }
+}

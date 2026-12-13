@@ -3,11 +3,8 @@ import json
 import os
 from uuid import uuid4
 
+from model_errors import ModelResponseProtocolError, ProviderError, identifier
 from run_context import Completion, current_run
-
-
-class ModelResponseProtocolError(RuntimeError):
-    """An unusable SDK response, already preserved for offline diagnosis."""
 
 
 def provider_usage(response):
@@ -39,7 +36,7 @@ def _metadata(response, response_path, finish_reason=None):
     return {"id": getattr(response, "id", None),
             "response_model": getattr(response, "model", None),
             "finish_reason": finish_reason,
-            "request_id": getattr(response, "_request_id", None),
+            "request_id": identifier(getattr(response, "_request_id", None)),
             "response_path": str(response_path.resolve()) if response_path else None}
 
 
@@ -103,11 +100,11 @@ def complete(messages, model, *, purpose, client_factory, max_output_tokens=4096
                     record["metadata"] = _metadata(response, response_path)
                     save()
                     choices = getattr(response, "choices", None)
-                    if not choices:
-                        raise ModelResponseProtocolError("missing_response_choices")
+                    if not choices or getattr(choices[0], "message", None) is None:
+                        reason = "missing_response_message" if choices else "missing_response_choices"
+                        raise ModelResponseProtocolError(reason, usage=provider_usage(response),
+                                                         metadata=record["metadata"])
                     choice = choices[0]
-                    if getattr(choice, "message", None) is None:
-                        raise ModelResponseProtocolError("missing_response_message")
                     message = _decoded(choice.message)
                     metadata = _metadata(response, response_path, getattr(choice, "finish_reason", None))
                     record.update(status="received", metadata=metadata)
@@ -120,7 +117,7 @@ def complete(messages, model, *, purpose, client_factory, max_output_tokens=4096
                         record["chunks"].append(_decoded(chunk))
                         metadata["id"] = getattr(chunk, "id", None) or metadata["id"]
                         metadata["response_model"] = getattr(chunk, "model", None) or metadata["response_model"]
-                        metadata["request_id"] = getattr(chunk, "_request_id", None) or metadata["request_id"]
+                        metadata["request_id"] = identifier(getattr(chunk, "_request_id", None)) or metadata["request_id"]
                         if chunk.choices:
                             finish = getattr(chunk.choices[0], "finish_reason", None)
                             if finish is not None:
@@ -153,9 +150,15 @@ def complete(messages, model, *, purpose, client_factory, max_output_tokens=4096
         except BaseException as error:
             # Persist partial SDK evidence, then propagate. Never serialize error
             # bodies, exception text, HTTP headers or request credentials.
-            record.update(status="failed", error={"type": type(error).__name__,
-                "status_code": getattr(error, "status_code", None),
-                "request_id": getattr(error, "request_id", None)})
+            if isinstance(error, ProviderError):
+                details = error.details
+            elif isinstance(error, ModelResponseProtocolError):
+                details = {"type": type(error).__name__, "category": error.category,
+                           "status_code": None, "request_id": (error.metadata or {}).get("request_id")}
+            else:
+                details = {"type": type(error).__name__, "status_code": getattr(error, "status_code", None),
+                           "request_id": identifier(getattr(error, "request_id", None))}
+            record.update(status="failed", error=details)
             save()
             raise
 

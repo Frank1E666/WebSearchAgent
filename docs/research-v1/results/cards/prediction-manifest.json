@@ -1,0 +1,13 @@
+{
+  "input_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+  "columns": [
+    "id",
+    "question",
+    "context"
+  ],
+  "count": 7405,
+  "scope": "short cards only",
+  "from_predictions_sha256": "0f7a59e51455da6f10755011f38dfc6c71f1b51f9c9e65ca108cc83de91772bf",
+  "predictions_sha256": "fa06c93a6cbc878a422b46aa0b78d3b381c6a7f4e682dcaedb15927188983cec",
+  "provider_calls": 0
+}

@@ -15,6 +15,24 @@ import threading
 import time
 from uuid import uuid4
 
+from model_errors import ModelResponseProtocolError, ProviderError
+
+
+def usage_total(usage):
+    """Accept legacy total-only receipts. Never let inconsistent counts release a reservation."""
+    if not usage:
+        return None
+    total = usage.get("total_tokens")
+    if "prompt_tokens" in usage or "completion_tokens" in usage:
+        parts = (usage.get("prompt_tokens"), usage.get("completion_tokens"))
+        if any(type(n) is not int or n < 0 for n in parts):
+            return None
+        if total is None:
+            total = sum(parts)
+        elif total != sum(parts):
+            return None
+    return total if type(total) is int and total > 0 else None
+
 
 @dataclass(frozen=True)
 class Completion:
@@ -95,6 +113,7 @@ class RunContext:
         self._lock = threading.RLock()
         self._cancelled = threading.Event()
         self._reason = None
+        self._stop_category = None
         self._status = "running"
         self._calls = []
         self._charged = 0
@@ -128,6 +147,7 @@ class RunContext:
     def _check_locked(self):
         if self._reason is None and self.clock() >= self.deadline:
             self._reason = "deadline_exceeded"
+            self._stop_category = "deadline"
             self._status = "stopped"
             self._cancelled.set()
             self._persist_locked()
@@ -154,10 +174,11 @@ class RunContext:
             # An admitted call may have spent a little time serializing its request.
             return max(0.001, min(cap, remaining))
 
-    def cancel(self, reason="cancelled"):
+    def cancel(self, reason="cancelled", *, category=None):
         with self._lock:
             if self._reason is None:
                 self._reason = reason
+                self._stop_category = category or "cancelled"
             self._status = "stopped"
             self._cancelled.set()
             self._persist_locked()
@@ -200,6 +221,7 @@ class RunContext:
                 denied = "finalization_budget_insufficient" if self._phase == "finalization" else "token_budget_exhausted"
             if denied:
                 self._reason = denied
+                self._stop_category = "budget"
                 self._status = "stopped"
                 self._cancelled.set()
                 self._last_denial = {"purpose": purpose, "reason": denied,
@@ -231,29 +253,39 @@ class RunContext:
             result = operation()
         except BaseException as error:
             # Preserve interrupted-call evidence, then propagate unchanged.
-            self._settle(record, None, type(error).__name__)
+            self._settle(record, None, error)
             raise
         self._settle(record, result, None)
         return result
 
-    def _settle(self, record, result, error_type):
-        usage = result.usage if isinstance(result, Completion) else None
-        total = None
-        if usage is not None:
-            total = usage.get("total_tokens")
-            if total is None and all(usage.get(k) is not None for k in (
-                    "prompt_tokens", "completion_tokens")):
-                total = usage["prompt_tokens"] + usage["completion_tokens"]
+    def _settle(self, record, result, error):
+        response = error if isinstance(error, ModelResponseProtocolError) else result
+        usage = metadata = None
+        if isinstance(response, (Completion, ModelResponseProtocolError)):
+            usage, metadata = response.usage, response.metadata
+        total = usage_total(usage)
+        error_type = type(error).__name__ if error is not None else None
         unknown = record["model"] is not None and total is None
         charged = record["reserved_estimate"] if total is None else total
         with self._lock:
             self._reserved -= record["reserved_estimate"]
             self._charged += charged
+            if isinstance(error, ProviderError):
+                info = error.details
+                error_type = info["type"]
+                record.update(provider_request_id=info["request_id"], provider_error_code=info["code"],
+                              status_code=info["status_code"], error_category=info["category"],
+                              retryable=info["retryable"])
+            elif metadata:
+                record["provider_request_id"] = metadata.get("request_id")
+                record["response_model"] = metadata.get("response_model")
+                if isinstance(error, ModelResponseProtocolError):
+                    record["error_category"] = error.category
             record.update(
                 status="usage_unknown" if unknown else "failed" if error_type else "finished",
                 outcome="failed" if error_type else "returned",
                 ended_seconds=self.clock() - self.started,
-                accounted_tokens=charged, provider_usage=usage, error_type=error_type,
+                accounted_tokens=charged, provider_usage=usage if total is not None else None, error_type=error_type,
             )
             self._persist_locked()
 
@@ -268,13 +300,15 @@ class RunContext:
         return {
             "schema_version": 1, "run_id": self.run_id,
             "created_at": self.created_at, "status": self._status,
-            "stop_reason": self._reason,
+            "stop_reason": self._reason, "stop_category": self._stop_category,
             "elapsed_seconds": self.clock() - self.started,
             "limits": {"max_calls": self.max_calls,
                        "max_tokens_estimate": self.max_tokens_estimate,
                        "timeout_seconds": self.timeout_seconds},
             "call_count": len(self._calls),
             "accounted_tokens": self._charged,
+            "known_usage_tokens": sum(c["accounted_tokens"] for c in self._calls if c["provider_usage"]),
+            "unknown_reserved_units": sum(c["reserved_estimate"] for c in self._calls if c["status"] == "usage_unknown"),
             "in_flight_reservation": self._reserved,
             "remaining_estimate": max(0, self.max_tokens_estimate - self._charged - self._reserved),
             "in_flight_count": sum(c["status"] == "in_flight" for c in self._calls),

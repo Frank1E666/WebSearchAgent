@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>读到了，为什么还会漏？ · WebSearchAgent</title>
+<style>
+:root{--bg:#f7f6f1;--paper:#fffefa;--ink:#172c32;--sub:#526468;--line:#d9ded8;--win:#087464;--pale:#e1f0e9;--miss:#aa482a;--before:#75888e;--gold:#c99028;--navy:#15353c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);line-height:1.72;color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:none;background:none;padding:0}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #df912a;outline-offset:3px}
+main,header>div,footer>div{margin:auto;width:min(1140px,91%)}header{background:var(--navy);color:white}header>div{display:flex;justify-content:space-between;align-items:center;min-height:62px;gap:12px}header b{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.35px}header b:before{content:"";display:block;width:19px;height:18px;border-block:3px solid #8bd6b9;background:linear-gradient(#8bd6b9,#8bd6b9) left center/70% 3px no-repeat}header span{font-size:13px;color:#d1e1de}a{color:var(--win);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.5vw,52px);line-height:1.23;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:clamp(23px,2.6vw,32px);letter-spacing:-.03em;line-height:1.39}h3{font-size:18px;line-height:1.5}p{color:var(--sub)}.kicker{font-size:13px;letter-spacing:.07em;font-weight:700;color:var(--win)}
+.intro{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:7%;padding:47px 0 36px}.intro p{max-width:38em;font-size:16px}.intro aside{padding-left:26px;border-left:2px solid #b6cfc5}.intro aside p{font-size:14px;margin-top:6px}.intro aside strong{font-size:19px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;padding:19px 25px;border-bottom:1px solid var(--line)}label{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:14px}select{background:var(--paper);color:var(--ink);max-width:100%;border:1px solid #b8c7c3;border-radius:5px;min-height:40px;padding:5px 28px 5px 11px;font-size:15px;font-weight:600}#tag{font-size:13px;margin-left:auto;padding:4px 11px;background:#edf0eb;border-radius:4px;align-self:center;color:#536562}
+.panel{background:var(--paper);border-radius:14px;border:1px solid #d5dcd5;overflow:hidden;box-shadow:0 5px 20px #16353104}.graphic{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:5%;align-items:start;padding:30px}
+.nums{display:flex;align-items:baseline;gap:20px;margin:4px 0 12px;font-size:clamp(34px,4.4vw,54px);font-weight:690;letter-spacing:-.04em;line-height:1.2}.arr{font-size:.67em;align-self:center;color:#94a4a3;font-weight:400}
+.small,.guide,.caption,figcaption{font-size:14px;color:var(--sub)}.bars{display:grid;gap:13px;margin-top:22px}.plot{display:grid;grid-template-columns:92px minmax(30px,1fr) 68px;align-items:center;gap:10px;font-size:14px}.track{height:12px;background:#e9eeeb;position:relative}.fill{height:100%;min-width:0}.plot b{text-align:right}
+.compare{padding-left:8%;border-left:1px solid var(--line)}.big{font-size:38px;line-height:1.28;font-weight:700;letter-spacing:-1px}.unit{font-size:15px;font-weight:500;margin-left:6px}.pair{display:flex;gap:16px;margin:16px 0}.pair div{flex:1;display:flex;flex-flow:column-reverse}.pair strong{font-size:25px;line-height:1.3}.pair span{font-size:13px;color:var(--sub)}.good{color:var(--win)}.bad{color:var(--miss)}
+.notice{margin:0 30px 24px;padding:15px 19px;background:#f0f4f0;border-left:3px solid #659d8d}.notice p{font-size:14px}.notice b{display:block;margin-bottom:3px;font-size:16px}.caption{margin:0 30px 23px}.chapter{padding:53px 0 0}.chapter h2{margin:6px 0 10px}.chapter>p{margin-bottom:23px;max-width:62em}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}.step{border-top:3px solid #9baba9;padding-top:16px;position:relative}.step:last-child{border-color:var(--win)}.step .n{display:block;font-size:32px;font-weight:650;letter-spacing:-.04em;line-height:1.5}.step p{font-size:14px}.step:not(:last-child):after{content:"→";position:absolute;right:0;top:9px;font-size:26px;color:var(--sub)}
+.casebar{display:flex;flex-wrap:wrap;gap:6px 26px;padding:7px 23px 0;border-bottom:1px solid var(--line)}.casebar button{font-size:15px;min-height:49px;border-bottom:3px solid transparent;color:var(--sub);padding:5px 2px}.casebar button[aria-pressed=true]{border-color:var(--win);color:var(--win);font-weight:700}.examples{padding:25px 30px 22px}.case-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.case-head h3{font-size:21px}.ref{font:13px/1.7 Consolas,monospace;color:var(--sub);overflow-wrap:anywhere}
+figure{margin:22px 0 18px;background:#f7f7f2;padding:19px 20px}figcaption{margin-bottom:15px}figcaption b{color:var(--ink)}.rail{display:grid;grid-template-columns:96px 1fr 60px;align-items:center;gap:16px;margin:12px 0;font-size:14px}.rail>span:last-child{text-align:right}.strip{height:22px;background:linear-gradient(90deg,#e3e9e6 1px,transparent 1px) left/10% 100%,#edf0eb;position:relative}.strip i{position:absolute;top:0;bottom:0}.strip .gold{background:repeating-linear-gradient(120deg,#c69938 0 4px,#deb964 4px 7px)}.strip .edge{border-inline:1px dashed #96531699;top:-4px;bottom:-4px}.scale{display:flex;justify-content:space-between;margin:-6px 76px 0 112px;color:var(--sub);font:12px Consolas,monospace}
+#coords{margin:13px 0 0;display:grid;gap:4px;color:var(--sub);font-size:14px}.coords{display:grid;grid-template-columns:96px 1fr;gap:16px}.coords code{overflow-wrap:anywhere;font-size:14px}.example-body{margin-top:10px;color:var(--ink);font-size:16px}.lesson{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:27px 0 46px}.lesson h3{margin-bottom:6px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font-weight:640}details p{font-size:14px;margin:9px 0;max-width:68em}footer{margin-top:50px;padding:26px 0;background:#e9ede6;color:var(--sub);font-size:13px}
+@media (max-width:900px){.intro{display:block}.intro aside{margin:17px 0 0;padding-left:13px}.graphic{grid-template-columns:1fr;gap:25px}.compare{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.filters{gap:10px 20px}.case-head{display:block}.nums{font-size:48px}.casebar{gap:0 18px}.pair{max-width:390px}.intro{padding:30px 0}.flow{gap:18px}.plot{grid-template-columns:96px minmax(30px,1fr) 58px}}
+@media (max-width:620px){.intro aside{display:none}header b{font-size:15px}header span{font-size:12px}.intro p{font-size:15px}h1{letter-spacing:-1px}.filters{display:grid;grid-template-columns:minmax(0,1fr);padding:15px}label{display:grid;grid-template-columns:55px minmax(0,1fr);gap:6px}select{font-size:14px;padding-right:0}#tag{margin:0 auto 0 0}.graphic,.examples{padding:17px}.nums{font-size:clamp(29px,9vw,43px);gap:13px}.big{font-size:32px}.notice,.caption{margin:0 17px 18px}.notice{padding:12px}.plot{grid-template-columns:82px minmax(20px,1fr) 47px;gap:5px;font-size:13px}.flow,.lesson{grid-template-columns:1fr}.lesson{gap:17px;padding-bottom:25px}.step{border-width:2px;padding-top:11px}.step:not(:last-child):after{content:"↓"}.chapter{padding-top:36px}.casebar{padding:3px 14px 0;gap:0 14px}.casebar button{font-size:14px;min-height:40px}.rail{grid-template-columns:71px 1fr 48px;gap:6px;font-size:13px}.coords{grid-template-columns:71px 1fr;gap:6px}.coords code{font-size:12px;line-height:1.7}.scale{margin:0 54px 0 77px}figure{padding:12px;margin:16px -5px}.strip{height:18px}.example-body{font-size:15px}.pair{gap:12px}.pair strong{font-size:22px}.small,.caption,.guide{font-size:13px}}
+@media print{.panel,figure,.lesson{break-inside:avoid}body{background:#fff}*{print-color-adjust:exact}.chapter{padding-top:24px}header{background:white;color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div><b>WebSearchAgent</b><span>Research V1.3　·　离线实验</span></div></header>
+<main>
+<section class="intro">
+ <div><div class="kicker">上下文管理　/　证据保留</div><h1>读到了，为什么还会漏？</h1>
+ <p>两组读相同的原文，只改变交给下一步的摘录。只有每条依据都完整留在对应原文的某一处摘录中，才算覆盖。这里不评答案对错。</p></div>
+ <aside><strong>先选资料，再压缩成引文。</strong><p>如果检索时漏了一份资料，改摘录救不回来。下图的“压缩前”显示在这批原文里最多能保住多少题。</p></aside>
+</section>
+<div class="panel">
+ <div class="filters">
+  <label>数据集<select id="group">
+  <option value="results/heldout">HotpotQA · 首次留出</option>
+  <option value="recheck/replication">2Wiki · 新留出</option>
+  <option value="recheck/technical">技术文档 · 已见</option>
+  <option value="recheck/development">HotpotQA · 开发集</option>
+  <option value="results/transfer">2Wiki · 首轮验证</option>
+  <option value="recheck/transfer">2Wiki · 修正后重测</option>
+  <option value="recheck/heldout">HotpotQA · 修正后重测</option>
+  </select></label>
+  <label>摘录法<select id="arm"></select></label><span id="tag"></span>
+ </div>
+ <div id="metric" aria-live="polite">
+  <div class="graphic">
+   <div><div class="small">保留全部依据的题目比例</div>
+    <div class="nums"><span id="from"></span><span class="arr">→</span><span id="to"></span></div>
+    <div id="amount" class="small"></div><div class="bars" id="bars"></div>
+   </div>
+   <div class="compare">
+    <div class="small">与原滑窗逐题比较</div><div><strong class="big" id="net"></strong><span class="unit">个百分点</span></div>
+    <div id="ci" class="small"></div>
+    <div class="pair"><div><span>补回</span><strong class="good" id="win"></strong></div><div><span>退步</span><strong class="bad" id="loss"></strong></div><div><span>结果相同</span><strong id="tie"></strong></div></div>
+    <div id="cost" class="small"></div>
+   </div>
+  </div>
+  <div class="notice"><b id="point"></b><p id="scope"></p></div>
+  <p class="caption" id="method"></p>
+ </div>
+</div>
+<section class="chapter">
+ <div class="kicker">01　/　定位损失</div><h2>把一题拆成三步看</h2>
+ <p>以下固定使用 HotpotQA 的 7,405 道开发题。上面的筛选不会改变这组诊断。所有题最多读两段，压缩前后的差距可以定位到具体一步。</p>
+ <div class="flow">
+  <div class="step"><h3>沿首段追查下一份资料</h3><span class="n">5,209 题</span><p>第一段提到候选资料的标题时，为下一次检索加权。还有 2,196 题在摘录前就缺少依据。</p></div>
+  <div class="step"><h3>每段各留 520 字符</h3><span class="n">4,232 题</span><p>滑动窗口优先保留关键词密集处。原来已经找全的 977 题丢失了至少一条依据。</p></div>
+  <div class="step"><h3>两段共享 1,040 字符</h3><span class="n good">5,098 题</span><p>按句选取，允许每段保留两处原文。补回 891 题，另有 25 题退步，净多保住 866 题。</p></div>
+ </div>
+</section>
+<section class="chapter">
+ <div class="kicker">02　/　逐题复盘</div><h2>看摘录边界在哪里切断了依据</h2>
+ <p>每条横带用同一把尺子衡量。金色是原文中需要保留的区间，虚线标记它的两端。灰色和绿色分别是两种方法保留的内容。</p>
+ <div class="panel">
+  <div class="casebar" id="casebar" role="group" aria-label="切换案例"></div>
+  <div class="examples" aria-live="polite">
+   <div class="case-head"><h3 id="headline"></h3><div class="ref" id="qid"></div></div>
+   <p class="example-body" id="example"></p>
+   <figure><figcaption id="source"></figcaption><div id="slices"></div><div class="scale"><span id="lo"></span><span id="hi"></span></div>
+    <div id="coords"></div></figure>
+   <p id="why"></p>
+  </div>
+ </div>
+</section>
+<section class="chapter">
+ <div class="kicker">03　/　选型</div><h2>什么时候保留简单方案？</h2>
+ <div class="lesson">
+  <div><h3>百科简介里，开头本身就很有用</h3>
+  <p>把短段省下来的字数借给长段，直接截取两边的开头。在 2Wiki 新留出的 5,000 题上，这个方法覆盖了 4,311 题，多片段覆盖 4,304 题。相差 7 题，证据不足以认定谁更好。</p></div>
+  <div><h3>技术文档里，限定条件常在下文</h3>
+  <p>20 道可回答的技术题中，原滑窗保住 6 题，多片段只保住 5 题。改回保留长段的相邻原文后又是 6 题。样本少且已经看过，工作台仍默认用原滑窗。</p></div>
+ </div>
+ <details><summary>三个机制分别解决哪类丢失？</summary>
+  <p>把开发集里原滑窗漏掉的 977 题按标注位置分类。713 题理论上移动两个定长窗口就够，新方法补回 675 题。214 题要让某段超出 520 字符才能连续容纳，新方法补回 189 题。另有 50 题即使动态分配也放不进两段连续摘录，允许分开保留后补回 27 题。</p>
+  <p>这些分类用标准答案事后诊断。运行时只使用问题、资料标题、原文和词项权重。想单独看每个部件的影响，可以在页首切到“动态单段”“均分多片段”和“固定字符块”。</p>
+ </details>
+ <details><summary>复核题如何抽样？这代表真实回答质量吗？</summary>
+  <p>两批均取公开训练分片作离线评测，没有用于本项目训练。按题号、规范化问题和任一相同候选全文排除与前序集合的重复，再按题号 SHA-256 排序抽 5,000 题。2Wiki 第二批只有 5,898 题符合条件，其中取出的 5,000 题有 4,643 道比较题，样本构成与原验证集不同。</p>
+  <p>配对区间对每题记 +1、0 或 −1，用差值均值和标准误计算正态近似。题目之间可能共享来源。字符数和紧凑 JSON 字节数只描述载荷。没有让模型生成最终答案，也没有测量线上成本、用户偏好或节约时间。</p>
+ </details>
+</section>
+</main>
+<footer><div>2026 年 12 月 13 日　·　实验数据随页面保存，可断网查看。数据说明可查阅 <a href="https://huggingface.co/datasets/hotpotqa/hotpot_qa">HotpotQA</a> 和 <a href="https://github.com/Alab-NII/2wikimultihop">2WikiMultihopQA</a>（外部链接）。</div></footer>
+<script type="application/json" id="facts">
+{"groups":{"recheck/development":{"count":7405,"facts":18005,"arms":{"read":[5209,6498852,15006,6759450,14810],"sliding":[4232,5552686,13670,5807358,14810],"lead":[4480,5552686,14014,5805887,14810],"lead_share":[4841,5898816,14454,6154814,14810],"transfer":[4709,5898816,14261,6156055,14810],"boundary":[4655,5156316,14263,5406706,14810],"dynamic":[4991,5750223,14705,6005473,14810],"multi":[5098,5781821,14837,6056629,16091],"equal_multi":[4937,5254423,14635,5542277,17258],"blocks":[4819,5825688,14384,6110421,16731],"matched":[4960,5338978,14664,5622245,16892],"local":[5046,5755436,14758,6025551,15789],"old_multi":[5098,5781646,14837,6056374,16086],"sliding390":[3373,4778470,12201,5028052,14810],"multi390":[4782,4906210,14379,5191837,17299],"sliding650":[4722,5997735,14373,6255460,14810],"multi650":[5188,6217320,14969,6484622,15369],"three":[5096,5784155,14837,6061370,16245]},"pairs":{"lead":[468,220,2.659,4.039],"lead_share":[711,102,7.493,8.955],"transfer":[500,23,5.854,7.029],"boundary":[510,87,5.079,6.346],"dynamic":[808,49,9.511,10.989],"multi":[891,25,10.939,12.45],"equal_multi":[774,69,8.783,10.258],"blocks":[715,128,7.18,8.674],"matched":[793,65,9.089,10.574],"local":[835,21,10.26,11.725],"old_multi":[891,25,10.939,12.45],"sliding390":[99,958,-12.419,-10.781],"multi390":[721,171,6.655,8.2],"sliding650":[544,54,5.988,7.247],"multi650":[960,4,12.143,13.678],"three":[893,29,10.909,12.426]}},"recheck/heldout":{"count":5000,"facts":11691,"arms":{"read":[3645,4148746,9905,4324940,10000],"sliding":[3061,3626085,9137,3798641,10000],"lead":[3248,3626085,9378,3798001,10000],"lead_share":[3436,3841917,9606,4015513,10000],"transfer":[3350,3841917,9475,4016030,10000],"boundary":[3336,3386996,9509,3557435,10000],"dynamic":[3540,3754031,9766,3927336,10000],"multi":[3598,3773229,9829,3957507,10720],"equal_multi":[3526,3441176,9741,3633349,11436],"blocks":[3462,3800189,9616,3989525,11043],"matched":[3538,3489538,9753,3678984,11228],"local":[3569,3755161,9788,3936995,10557],"old_multi":[3599,3772550,9830,3956804,10719]},"pairs":{"lead":[310,123,2.931,4.549],"lead_share":[441,66,6.642,8.358],"transfer":[304,15,5.098,6.462],"boundary":[320,45,4.767,6.233],"dynamic":[499,20,8.727,10.433],"multi":[543,6,9.871,11.609],"equal_multi":[495,30,8.44,10.16],"blocks":[468,67,7.141,8.899],"matched":[512,35,8.662,10.418],"local":[513,5,9.313,11.007],"old_multi":[544,6,9.89,11.63]}},"recheck/replication":{"count":5000,"facts":10242,"arms":{"read":[4433,4174042,9542,4344263,10000],"sliding":[3822,3010311,8781,3174199,10000],"lead":[4268,3010311,9359,3172606,10000],"lead_share":[4311,3306492,9411,3470723,10000],"transfer":[3968,3306492,8957,3472007,10000],"boundary":[4196,2828634,9270,2990142,10000],"dynamic":[4284,3222833,9375,3386659,10000],"multi":[4304,3252274,9399,3432966,11070],"equal_multi":[4249,2901634,9323,3087444,11557],"blocks":[4216,3259013,9290,3443847,11318],"matched":[4248,2933539,9325,3118003,11456],"local":[4049,3127895,9056,3296570,10296],"old_multi":[3896,3038324,8875,3202593,10016]},"pairs":{"lead":[473,27,8.079,9.761],"lead_share":[503,14,8.931,10.629],"transfer":[178,32,2.358,3.482],"boundary":[425,51,6.65,8.31],"dynamic":[489,27,8.387,10.093],"multi":[509,27,8.773,10.507],"equal_multi":[473,46,7.679,9.401],"blocks":[459,65,7.01,8.75],"matched":[474,48,7.656,9.384],"local":[236,9,3.939,5.141],"old_multi":[144,70,0.908,2.052]}},"recheck/technical":{"count":20,"facts":55,"arms":{"read":[14,162539,46,172523,76],"sliding":[6,39520,27,43392,76],"lead":[1,39520,13,43558,76],"lead_share":[1,39520,13,43558,76],"transfer":[6,39520,27,43392,76],"boundary":[5,37458,21,41953,76],"dynamic":[5,38735,22,43404,76],"multi":[5,39186,23,45979,145],"equal_multi":[5,38365,20,45073,146],"blocks":[2,37322,19,43202,141],"matched":[5,39186,23,45979,145],"local":[6,39520,27,43392,76],"old_multi":[5,39174,23,45976,145]},"pairs":{"lead":[0,5,-44.471,-5.529],"lead_share":[0,5,-44.471,-5.529],"transfer":[0,0,0.0,0.0],"boundary":[0,1,-14.8,4.8],"dynamic":[0,1,-14.8,4.8],"multi":[0,1,-14.8,4.8],"equal_multi":[0,1,-14.8,4.8],"blocks":[1,5,-42.928,2.928],"matched":[0,1,-14.8,4.8],"local":[0,0,0.0,0.0],"old_multi":[0,1,-14.8,4.8]}},"recheck/transfer":{"count":12576,"facts":30687,"arms":{"read":[8035,13774928,23168,14230312,25152],"sliding":[5531,8744145,19821,9164651,25152],"lead":[6740,8744145,21726,9159874,25152],"lead_share":[7076,9710746,22109,10133702,25152],"transfer":[6110,9710746,20591,10137899,25152],"boundary":[6701,8087326,21582,8499388,25152],"dynamic":[6994,9386231,22007,9808024,25152],"multi":[7173,9518183,22212,10010768,29605],"equal_multi":[6952,8343918,21895,8846378,30904],"blocks":[6752,9521575,21648,10027361,30425],"matched":[6881,8471330,21838,8969227,30520],"local":[6186,9090443,20802,9528267,26197],"old_multi":[5713,8738739,20117,9160290,25256]},"pairs":{"lead":[1488,279,8.98,10.247],"lead_share":[1714,169,11.644,12.927],"transfer":[623,44,4.21,4.998],"boundary":[1424,254,8.686,9.921],"dynamic":[1664,201,10.992,12.275],"multi":[1817,175,12.399,13.714],"equal_multi":[1648,227,10.654,11.945],"blocks":[1533,312,9.061,10.357],"matched":[1626,276,10.081,11.388],"local":[706,51,4.789,5.627],"old_multi":[416,234,1.051,1.844]}},"results/development":{"count":7405,"facts":18005,"arms":{"read":[5209,6498852,15006,6759450,14810],"sliding":[4232,5552686,13670,5807358,14810],"lead":[4480,5552686,14014,5805887,14810],"lead_share":[4841,5898816,14454,6154814,14810],"transfer":[4709,5898816,14261,6156055,14810],"boundary":[4655,5155842,14263,5406232,14810],"dynamic":[4991,5750170,14705,6005420,14810],"multi":[5098,5781646,14837,6056374,16086],"equal_multi":[4935,5254109,14633,5541951,17257],"blocks":[4819,5825688,14384,6110421,16731],"matched":[4959,5338742,14663,5621967,16889],"sliding390":[3373,4778470,12201,5028052,14810],"multi390":[4782,4905969,14379,5191610,17299],"sliding650":[4722,5997735,14373,6255460,14810],"multi650":[5188,6217312,14969,6484589,15367],"three":[5096,5784011,14837,6061145,16240]},"pairs":{"lead":[468,220,2.659,4.039],"lead_share":[711,102,7.493,8.955],"transfer":[500,23,5.854,7.029],"boundary":[510,87,5.079,6.346],"dynamic":[808,49,9.511,10.989],"multi":[891,25,10.939,12.45],"equal_multi":[772,69,8.757,10.23],"blocks":[715,128,7.18,8.674],"matched":[792,65,9.076,10.56],"sliding390":[99,958,-12.419,-10.781],"multi390":[721,171,6.655,8.2],"sliding650":[544,54,5.988,7.247],"multi650":[960,4,12.143,13.678],"three":[893,29,10.909,12.426]}},"results/heldout":{"count":5000,"facts":11691,"arms":{"read":[3645,4148746,9905,4324940,10000],"sliding":[3061,3626085,9137,3798641,10000],"lead":[3248,3626085,9378,3798001,10000],"lead_share":[3436,3841917,9606,4015513,10000],"transfer":[3350,3841917,9475,4016030,10000],"boundary":[3337,3386139,9510,3556575,10000],"dynamic":[3542,3753572,9768,3926876,10000],"multi":[3599,3772550,9830,3956804,10719],"equal_multi":[3527,3440876,9742,3633062,11437],"blocks":[3462,3800189,9616,3989525,11043],"matched":[3538,3489185,9753,3678619,11227]},"pairs":{"lead":[310,123,2.931,4.549],"lead_share":[441,66,6.642,8.358],"transfer":[304,15,5.098,6.462],"boundary":[320,44,4.788,6.252],"dynamic":[500,19,8.768,10.472],"multi":[544,6,9.89,11.63],"equal_multi":[495,29,8.461,10.179],"blocks":[468,67,7.141,8.899],"matched":[511,34,8.664,10.416]}},"results/technical":{"count":20,"facts":55,"arms":{"read":[14,162539,46,172523,76],"sliding":[6,39520,27,43392,76],"lead":[1,39520,13,43558,76],"lead_share":[1,39520,13,43558,76],"transfer":[6,39520,27,43392,76],"boundary":[4,37416,20,41920,76],"dynamic":[5,38834,22,43511,76],"multi":[5,39174,23,45976,145],"equal_multi":[5,38226,20,44936,146],"blocks":[2,37322,19,43202,141],"matched":[5,39174,23,45976,145]},"pairs":{"lead":[0,5,-44.471,-5.529],"lead_share":[0,5,-44.471,-5.529],"transfer":[0,0,0.0,0.0],"boundary":[0,2,-23.49,3.49],"dynamic":[0,1,-14.8,4.8],"multi":[0,1,-14.8,4.8],"equal_multi":[0,1,-14.8,4.8],"blocks":[1,5,-42.928,2.928],"matched":[0,1,-14.8,4.8]}},"results/transfer":{"count":12576,"facts":30687,"arms":{"read":[8035,13774928,23168,14230312,25152],"sliding":[5531,8744145,19821,9164651,25152],"lead":[6740,8744145,21726,9159874,25152],"lead_share":[7076,9710746,22109,10133702,25152],"transfer":[6110,9710746,20591,10137899,25152],"boundary":[5345,8281779,19497,8698571,25152],"dynamic":[5711,8725060,20117,9144877,25152],"multi":[5713,8738739,20117,9160290,25256],"equal_multi":[5345,8297293,19492,8716091,25269],"blocks":[6752,9521575,21648,10027361,30425],"matched":[5317,8351044,19520,8770072,25268]},"pairs":{"lead":[1488,279,8.98,10.247],"lead_share":[1714,169,11.644,12.927],"transfer":[623,44,4.21,4.998],"boundary":[105,291,-1.788,-1.17],"dynamic":[415,235,1.035,1.828],"multi":[416,234,1.051,1.844],"equal_multi":[105,291,-1.788,-1.17],"blocks":[1533,312,9.061,10.357],"matched":[110,324,-2.025,-1.378]}}},"cases":{"5a7166395542994082a3e814":{"support":[[4,0,76],[9,122,248],[9,249,412]],"spans":{"read":[[9,0,657],[4,0,76]],"sliding":[[9,123,643],[4,0,76]],"lead_share":[[9,0,657],[4,0,76]],"dynamic":[[9,0,657],[4,0,76]],"multi":[[9,0,657],[4,0,76]],"matched":[[9,0,412],[9,573,657],[4,0,76]]}},"5a760ab65542994ccc918697":{"support":[[8,0,232],[8,309,727],[2,0,104]],"spans":{"read":[[8,0,886],[2,0,614]],"sliding":[[8,366,886],[2,94,614]],"lead_share":[[8,0,520],[2,0,520]],"dynamic":[[8,0,727],[2,0,242]],"multi":[[8,0,727],[2,0,242]],"matched":[[8,0,727],[2,0,242]]}},"5a8099935542996402f6a58b":{"support":[[3,0,156],[3,429,758],[4,0,93],[4,94,304]],"spans":{"read":[[4,0,423],[3,0,758]],"sliding":[[4,0,423],[3,33,553]],"lead_share":[[4,0,423],[3,0,617]],"dynamic":[[4,0,423],[3,0,428]],"multi":[[4,0,423],[3,0,253],[3,429,758]],"matched":[[4,0,304],[3,0,253],[3,429,758]]}},"5adf4ba65542992d7e9f931c":{"support":[[2,102,535],[0,159,508]],"spans":{"read":[[2,0,600],[0,0,1040]],"sliding":[[2,80,600],[0,33,553]],"lead_share":[[2,0,520],[0,0,520]],"dynamic":[[2,0,600],[0,0,158]],"multi":[[2,0,535],[0,0,158],[0,509,810]],"matched":[[2,0,535],[0,0,158],[0,509,810]]}},"python-04":{"support":[["dataclasses",22598,22749],["dataclasses",22902,23060],["sqlite3",54307,54442],["sqlite3",54443,54600]],"spans":{"read":[["dataclasses",3970,6242],["dataclasses",23703,25858],["sqlite3",52989,55169],["dataclasses",21775,23959]],"sliding":[["dataclasses",5681,6201],["dataclasses",23724,24244],["sqlite3",54185,54705],["dataclasses",22557,23077]],"lead_share":[["dataclasses",3970,4490],["dataclasses",23703,24223],["sqlite3",52989,53509],["dataclasses",21775,22295]],"dynamic":[["dataclasses",5768,5917],["dataclasses",23834,24724],["sqlite3",54635,55168],["dataclasses",22231,22727]],"multi":[["dataclasses",4839,4914],["dataclasses",5699,5907],["dataclasses",23703,24056],["dataclasses",24321,24724],["sqlite3",54241,54327],["sqlite3",54738,55103],["dataclasses",22231,22709],["dataclasses",23625,23730]],"matched":[["dataclasses",4839,4914],["dataclasses",5699,5907],["dataclasses",23703,24056],["dataclasses",24321,24724],["sqlite3",54241,54327],["sqlite3",54738,55103],["dataclasses",22231,22709],["dataclasses",23625,23730]]}}}}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data=JSON.parse($("facts").textContent), fmt=x=>x.toLocaleString("en-US"), percent=x=>(x*100).toFixed(2)+"%";
+const names={
+ matched:["逐题限额","两段合计不超过这道题原滑窗实际摘录的字符数。允许少用。"],
+ multi:["跨窗多片段","每两段最多 1,040 字符，允许把额度让给另一段。每段最多两处，分别记录坐标。"],
+ lead_share:["前缀借额","每段先取开头的 520 字符，短段未用满的字数可以让给另一段。"],
+ lead:["固定前缀","每段只取开头的 520 字符，不转移剩余额度。"],
+ transfer:["滑窗借额","仍按关键词密度滑动窗口，只转移短段用不完的额度。"],
+ boundary:["按句连续","在推断出的句界中找一处连续原文，每段独立限制 520 字符。"],
+ dynamic:["动态单段","每段只留一处连续原文，两段共享额度。"],
+ equal_multi:["均分多片段","每段可以留两处原文，每段各自限制 520 字符。"],
+ blocks:["固定字符块","将句子换成定长字符块，两段共享额度，每段最多留两处。"],
+ local:["保留邻文","相邻两段中任何一段超过 1,040 字符时，整对回到原滑窗，其他情况允许多个片段。"],
+ old_multi:["修正前多片段","只有英文标点后有空白或已到段尾才按英文句尾切开。"],
+ three:["每段最多三处","开发集敏感性分析。两段总额度不变，每段最多留三处。"]
+};
+const text={
+ "results/heldout":["首轮 · 留出复核","5,000 题取自 HotpotQA 训练分片。剔除了与开发集题号、问题或任何候选全文重复的题目，未用于训练。首次冻结的版本要求英文句末有空白或已到段尾。"],
+ "recheck/replication":["第二轮 · 新留出","2Wiki 另一批题。修正前多片段保住 3,896 题，修正英文句号后无空格的情形后保住 4,304 题。简单前缀借额保住 4,311 题。"],
+ "recheck/technical":["技术文档 · 诊断","来自 9 份开源框架与 8 份 Python 文档。每题至多读四段，每两段分别分配额度。20 题参与计分，另有 4 道无答案对照，未评判拒答。"],
+ "recheck/development":["开发题 · 已见","HotpotQA distractor 验证集用于定位问题。下方 5 个案例中有 4 个来自这里。这些结果用于诊断。"],
+ "results/transfer":["首轮 · 跨数据集","2Wiki 验证集整批计分，包含 2,751 道需四份材料的题。两次阅读无法覆盖四份来源。首次多片段切分遗漏了许多中间没有空格的英文句子。"],
+ "recheck/transfer":["第二轮 · 已见重测","同一批 2Wiki 验证题。看过失败后修改了断句规则，因此改动是否有效应看另一批 2Wiki 新留出题。"],
+ "recheck/heldout":["第二轮 · 已见重测","复用首轮 HotpotQA 留出题。逐题限额仍覆盖 3,538 题，个别题目发生变化。此处不能作为第二批独立样本。"]
+};
+function node(tag,cls,txt){
+ const el=document.createElement(tag); if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;
+}
+function refresh(){
+ const group=$("group").value,method=$("arm").value;
+ const {count:n,facts,arms,pairs}=data.groups[group];
+ const old=arms.sliding,now=arms[method],delta=now[0]-old[0],good=delta>=0;
+ const [win,loss,lo,hi]=pairs[method];
+ $("tag").textContent=text[group][0];
+ $("from").textContent=percent(old[0]/n);$("to").textContent=percent(now[0]/n);$("to").className=good?"good":"bad";
+ $("net").textContent=(delta>0?"+":"")+(delta/n*100).toFixed(2);$("net").className="big "+(good?"good":"bad");
+ $("ci").textContent="配对 95% 区间　"+lo.toFixed(2)+" 至 "+hi.toFixed(2);
+ $("win").textContent=fmt(win); $("loss").textContent=fmt(loss);$("tie").textContent=fmt(n-win-loss);
+ $("amount").textContent=fmt(n)+" 题中，完整覆盖的题数从 "+fmt(old[0])+" 变为 "+fmt(now[0])+"。";
+ $("cost").textContent="平均摘录长度　"+(old[1]/n).toFixed(1)+" → "+(now[1]/n).toFixed(1)+" 字符";
+ $("bars").replaceChildren();
+ for(const [label,k,color] of [["压缩前","read","#324e58"],["原滑窗","sliding","var(--before)"],[names[method][0],method,good?"var(--win)":"var(--miss)"]]){
+  const row=node("div","plot"),track=node("div","track"),bar=node("div","fill");
+  bar.style.width=percent(arms[k][0]/n);bar.style.background=color;track.append(bar);
+  row.append(node("span","",label),track,node("b","",fmt(arms[k][0])));$("bars").append(row)
+ }
+ $("point").textContent="固定读到的原文，"+(delta?"净"+(delta>0?"多":"少")+"保住 "+fmt(Math.abs(delta))+" 题。":"两组完整覆盖题数相同。");
+ $("scope").textContent=text[group][1];
+ $("method").textContent=names[method][0]+" · "+names[method][1]+" 逐条计算，共保住 "+fmt(facts)+" 条标注中的 "+fmt(now[2])+" 条。平均每题 "+(now[4]/n).toFixed(2)+" 处引文。";
+}
+function select(){
+ const key=$("group").value,arms=data.groups[key].arms;
+ $("arm").replaceChildren();
+ for(const [id,info] of Object.entries(names))if(id in arms)$("arm").add(new Option(info[0],id));
+ $("arm").value=key==="results/heldout"||key==="recheck/heldout"?"matched":"multi"; refresh()
+}
+$("group").onchange=select;$("arm").onchange=refresh;select();
+const situations=[
+ ["5a8099935542996402f6a58b","隔得太远","演员出演过哪部电视剧？","演员履历在一份资料里，剧集介绍和演员名单在另一份。剧集资料的两条依据一头一尾，中间隔着 273 个字符。","Darkroom 词条",1,"matched","原滑窗从 33 开始，开头和结尾都被切掉了。新方法分别保留开头和名单，另一份资料保留 304 字符。全题合计 886 字符，少于旧方法的 943 字符。"],
+ ["5a7166395542994082a3e814","少了一个字","大学校歌题为什么少一个字就失败？","判据要求每条支持句都能完整复原。标注起点是 122，旧滑窗从 123 开始，正好丢掉英文句首的 T。","University of Kansas 词条",0,"matched","保留开头后，两句标注都在第一处摘录内。这个例子说明指标对边界十分敏感。它不能证明少一个字就一定答错。"],
+ ["5a760ab65542994ccc918697","一长一短","为什么要让两段共享额度？","第一篇需要人物简介和经历，一段连续原文至少需 727 字符。第二篇只需保留 104 字符的身份说明。","Alfred Balk 词条",0,"dynamic","固定上限 520 时，无法在第一篇里用一段连续摘录覆盖两句。调配后两边分别保留 727 和 242 字符，加起来仍未超过 1,040。"],
+ ["5adf4ba65542992d7e9f931c","选错了句子","为什么多段摘录反而漏掉了电影线索？","问题要同时核对百老汇音乐剧和迪士尼的动画电影次序。旧法保留了电影词条里说明次序的整句。","Beauty and the Beast 电影词条",1,"multi","新方法保留了关键句前后的两处原文，恰好跳过中间的依据。分数估计的是相关程度，保留两处并不保证覆盖更多事实。"],
+ ["python-04","技术文档退步","只留下 qmark 够吗？","问题同时问到冻结数据类和两种 SQL 占位符。原滑窗保住四条完整依据，多片段只保住部分关键词，四条依据都未完整留下。","sqlite3 文档 · 第三次阅读",2,"multi","原文换行把术语和适用条件隔开。新方法在 54,327 处截断，漏掉长度必须匹配的限制，也未保住另一种占位符要求。技术文档需要连同相邻解释阅读。"]
+];
+function drawCase(i){
+ const [id,label,title,body,source,k,arm,reason]=situations[i],item=data.cases[id];
+ $("headline").textContent=title;$("example").textContent=body;$("qid").textContent=id;$("why").textContent=reason;
+ const [doc,start,end]=item.spans.read[k];
+ $("source").replaceChildren(node("b","",source),"　·　从 0 开始计数，区间含起点、不含终点");
+ $("lo").textContent=fmt(start);$("hi").textContent=fmt(end);
+ const within=spans=>spans.filter(([d,a,b])=>d===doc && a>=start && b<=end);
+ const gold=within(item.support);
+ $("slices").replaceChildren();$("coords").replaceChildren();
+ const offset=(p,a,b)=>{p.style.left=(a-start)/(end-start)*100+"%";p.style.width=(b-a)/(end-start)*100+"%"};
+ for(const [name,color,ranges] of [["标注依据","gold",gold],["原滑窗","var(--before)",within(item.spans.sliding)],[names[arm][0],"var(--win)",within(item.spans[arm])]]){
+  const bar=node("div","strip"); bar.setAttribute("aria-hidden","true");
+  for(const [,a,b] of ranges){const piece=node("i",color==="gold"?"gold":""); if(color!=="gold")piece.style.background=color;offset(piece,a,b);bar.append(piece)}
+  for(const [,a,b] of gold){const edge=node("i","edge");offset(edge,a,b);bar.append(edge)}
+  const row=node("div","rail"),coord=node("div","coords"),len=ranges.reduce((x,[d,a,b])=>x+b-a,0);
+  row.append(node("span","",name),bar,node("span","",len+" 字"));$("slices").append(row);
+  coord.append(node("span","",name),node("code","",ranges.map(([,a,b])=>"["+a+", "+b+")").join("  ＋  ")));$("coords").append(coord)
+ }
+ [...$("casebar").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j?"true":"false"));
+}
+situations.forEach((v,i)=>{const b=node("button","",v[1]);b.onclick=()=>drawCase(i);$("casebar").append(b)});
+drawCase(0);
+</script>
+</body>
+</html>

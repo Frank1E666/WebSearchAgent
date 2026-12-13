@@ -1,0 +1,52 @@
+{
+  "model": "qwen3.8-flash",
+  "planner_limit": 4000,
+  "arm_limit": 60000,
+  "max_reads": 4,
+  "arms": [
+    "plan",
+    "adaptive"
+  ],
+  "web": false,
+  "stages": [
+    [
+      "frame-02"
+    ],
+    [
+      "frame-10",
+      "unknown-003"
+    ]
+  ],
+  "ceiling_cny": "1.0044",
+  "sources": {
+    "questions.json": "fd24e4fe257634770722260b018da7c95da166cde2e7fb21d5138de267811876",
+    "frameworks.json": "e7851e97acba96208e23f2744f8515b47eddf447a0bfa721320433558d7ac785",
+    "agent.py": "26e54218c501262cd9de5995b77024421d5eaacb283806ab8f64addeff71e04a",
+    "audit.py": "d6f6bd2c0be5132aea2365df92a8cfba8631a49ed1cb2e32e4235183f2ba18e3",
+    "sources.json": "f51f381ee7601b0195f35d31bf5b79d5ee15ba22ac533a44e61fd9a46d197d34",
+    "sources.py": "b52856734a4ddaf24bdd636c9e1f13264b4ad5cfa517b4d6518a9ce11503dc94",
+    "page_reader.py": "9b63d46afb7cdc711aec29e6fdcb85152737db377a2155f997c517cebff2a47d",
+    "evidence_store.py": "e22519f661b140e85ab86d3f1833e937f6eb7ed5993f5658071f128beb4ebe9f",
+    "policy.py": "773955916d2460fb16f80b83b0dbc8c8df32c88e6750b7c88a6bba75eaefbfd7",
+    "retrieval.py": "740198e5cdd2996f725415d3841f15143a98f948063474fe56af5eef38057363",
+    "runtime.py": "34575fb77a3b58f3009e67e37594c1a6c533a04cff9d54bcfb92dbedec41130c",
+    "trial.py": "16b103fda302a8357665707bab038d2380d45d353a0ab232fa6cd8558a238ee3",
+    "run_context.py": "427b6677c4521d1e9243f29f6773b1af8463097be1678103703fb0c3a2138aaa",
+    "model_requests.py": "9e0b50ef9979376127f34bc3e42db3bda30d995f475b2986c63abd4b4af46c7a"
+  },
+  "estimated_planning_reservations": {
+    "frame-02": 1750,
+    "frame-10": 1833,
+    "unknown-003": 1723
+  },
+  "mode": "estimate_only",
+  "pair_units": 124000,
+  "stage1_ceiling_cny": "0.3348",
+  "price_checked": "2026-12-13",
+  "price_url": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash",
+  "cny_per_million": {
+    "input": "0.8",
+    "output": "2.7"
+  },
+  "retry_count": 0
+}

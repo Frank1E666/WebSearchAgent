@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-13",
+  "base": "a50531a7f8ea4bc35e62ed3cd002940f22775a09",
+  "revision": "ddb2f3dc18fc842791a4ce5546a1e8e1b3428aa9",
+  "python": "3.13.5",
+  "scope": "offline only, no paired model result and no real feedback",
+  "suite": {
+    "kind": "offline_software_tests",
+    "network_blocked": true,
+    "model_calls": 0,
+    "tests_run": 437,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "guard_error": null
+  },
+  "research_tests_in_suite": 63,
+  "regression_test_files": {
+    "tests/test_research_observations.py": "74a093854cfbb19f1e17b85b958275f6ef2af32091f4c615df785906b4f5016a",
+    "tests/replay_research_failure.py": "07b1a77994a1b557284bd9848d1a2484afc6851115851a8c7fc8d88e70770495",
+    "tests/probe_research_schedule.py": "b9807971f2a985de7da60cf6b1696fb0da6dacc02e1fd60529dc867bb2a68200",
+    "tests/test_research_integrity.py": "4caa68de0a89df24eacb061a466bba4a86370e7628b24329674477733c59faf8"
+  },
+  "legacy_assets_byte_checked": 147,
+  "workbench": {
+    "kind": "synthetic_browser_tests",
+    "engine": "158.0.8127.108",
+    "widths": [
+      1366,
+      768,
+      360
+    ],
+    "states": [
+      {
+        "width": 1366,
+        "step": "workbench"
+      },
+      {
+        "width": 1366,
+        "step": "report"
+      },
+      {
+        "width": 1366,
+        "step": "evidence"
+      },
+      {
+        "width": 1366,
+        "step": "linked"
+      },
+      {
+        "width": 1366,
+        "step": "compare"
+      },
+      {
+        "width": 1366,
+        "step": "reveal"
+      },
+      {
+        "width": 1366,
+        "step": "custom"
+      },
+      {
+        "width": 1366,
+        "step": "empty"
+      },
+      {
+        "width": 768,
+        "step": "workbench"
+      },
+      {
+        "width": 768,
+        "step": "report"
+      },
+      {
+        "width": 768,
+        "step": "evidence"
+      },
+      {
+        "width": 768,
+        "step": "linked"
+      },
+      {
+        "width": 768,
+        "step": "compare"
+      },
+      {
+        "width": 768,
+        "step": "reveal"
+      },
+      {
+        "width": 768,
+        "step": "custom"
+      },
+      {
+        "width": 768,
+        "step": "empty"
+      },
+      {
+        "width": 360,
+        "step": "workbench"
+      },
+      {
+        "width": 360,
+        "step": "report"
+      },
+      {
+        "width": 360,
+        "step": "evidence"
+      },
+      {
+        "width": 360,
+        "step": "linked"
+      },
+      {
+        "width": 360,
+        "step": "compare"
+      },
+      {
+        "width": 360,
+        "step": "reveal"
+      },
+      {
+        "width": 360,
+        "step": "custom"
+      },
+      {
+        "width": 360,
+        "step": "empty"
+      }
+    ],
+    "consoleErrors": [],
+    "external": [],
+    "downloads": [
+      "html",
+      "md"
+    ],
+    "user_feedback": false
+  },
+  "retrieval": {
+    "execution": {
+      "method": "offline_extractive_no_model",
+      "runs": 288,
+      "calls": 0,
+      "semantic_validation": "not_measured"
+    },
+    "paired_sha256": "20b9ea79269efdbf3b31cab3266e5291e7e0cee5e7a04f7b9a85d4a90a964fd3",
+    "frozen_comparison": "byte_identical",
+    "reverified_reports": {
+      "schema_1": 288,
+      "schema_2": 288
+    }
+  },
+  "receipts": {
+    "after.json": "16d4f82259c5c73f8c1c3c3cea5afb7298a6f30fca19ac1c01ce5b3704828958",
+    "before.json": "ddaf2539e2db8efc2fbdccda9b85eea263eb4460dfca747290e132af61a98f31",
+    "boundaries.json": "ed9f9f1ce5a94560ed6b6ab92295ae43f434f0ff2890f7568c94ee5344b80b92",
+    "injected.json": "bc2e628876a8b3dd0c75646086fc41dc307bf6ea8eee2c21cbea0dd49e1c7dc2",
+    "rerun-estimate.json": "ad94850d216373b86905b2036f8ab3343c8b841effbaa414efdce58ad5f62edb",
+    "schedule-after.json": "a693241df3f34691287eeed9930d8a131cbf3846ab2feffe6c27db844b87eb55",
+    "schedule-before.json": "f5c8fc149970643c8f883ca7b41f46e3b775a191ac0503378d41d1a6df4350bf"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "sha256": "89095e33e6b243db606fe71dd521994f05dfb8a3497cc9ae97fb08c1a72060d9",
+  "columns": [
+    "id",
+    "question",
+    "context"
+  ],
+  "rule": "ascending SHA-256 of id NUL title"
+}

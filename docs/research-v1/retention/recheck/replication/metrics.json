@@ -1,0 +1,1943 @@
+{
+  "split": "replication",
+  "selection_sha256": "85b048986e1b97e266ff47c1ec1549310f1cbe7c16776b1012c8457ea338c2a1",
+  "scored_sha256": "6395003a34b660c28b8c9bde50884b1c84936be8656f290d1969324a6e102a7f",
+  "source_counts": {
+    "2": 4895,
+    "4": 105
+  },
+  "groups": {
+    "all": {
+      "n": 5000,
+      "required": 10242,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 4433,
+          "hits": 9542,
+          "characters": 4174042,
+          "fragments": 10000,
+          "wire_bytes": 4344263
+        },
+        "sliding": {
+          "full": 3822,
+          "hits": 8781,
+          "characters": 3010311,
+          "fragments": 10000,
+          "wire_bytes": 3174199
+        },
+        "lead": {
+          "full": 4268,
+          "hits": 9359,
+          "characters": 3010311,
+          "fragments": 10000,
+          "wire_bytes": 3172606
+        },
+        "lead_share": {
+          "full": 4311,
+          "hits": 9411,
+          "characters": 3306492,
+          "fragments": 10000,
+          "wire_bytes": 3470723
+        },
+        "transfer": {
+          "full": 3968,
+          "hits": 8957,
+          "characters": 3306492,
+          "fragments": 10000,
+          "wire_bytes": 3472007
+        },
+        "boundary": {
+          "full": 4196,
+          "hits": 9270,
+          "characters": 2828634,
+          "fragments": 10000,
+          "wire_bytes": 2990142
+        },
+        "dynamic": {
+          "full": 4284,
+          "hits": 9375,
+          "characters": 3222833,
+          "fragments": 10000,
+          "wire_bytes": 3386659
+        },
+        "multi": {
+          "full": 4304,
+          "hits": 9399,
+          "characters": 3252274,
+          "fragments": 11070,
+          "wire_bytes": 3432966
+        },
+        "equal_multi": {
+          "full": 4249,
+          "hits": 9323,
+          "characters": 2901634,
+          "fragments": 11557,
+          "wire_bytes": 3087444
+        },
+        "blocks": {
+          "full": 4216,
+          "hits": 9290,
+          "characters": 3259013,
+          "fragments": 11318,
+          "wire_bytes": 3443847
+        },
+        "matched": {
+          "full": 4248,
+          "hits": 9325,
+          "characters": 2933539,
+          "fragments": 11456,
+          "wire_bytes": 3118003
+        },
+        "local": {
+          "full": 4049,
+          "hits": 9056,
+          "characters": 3127895,
+          "fragments": 10296,
+          "wire_bytes": 3296570
+        },
+        "old_multi": {
+          "full": 3896,
+          "hits": 8875,
+          "characters": 3038324,
+          "fragments": 10016,
+          "wire_bytes": 3202593
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 473,
+          "losses": 27,
+          "ties": 4500,
+          "difference_pp": 8.92,
+          "paired_95_pp": [
+            8.079,
+            9.761
+          ]
+        },
+        "lead_share": {
+          "wins": 503,
+          "losses": 14,
+          "ties": 4483,
+          "difference_pp": 9.78,
+          "paired_95_pp": [
+            8.931,
+            10.629
+          ]
+        },
+        "transfer": {
+          "wins": 178,
+          "losses": 32,
+          "ties": 4790,
+          "difference_pp": 2.92,
+          "paired_95_pp": [
+            2.358,
+            3.482
+          ]
+        },
+        "boundary": {
+          "wins": 425,
+          "losses": 51,
+          "ties": 4524,
+          "difference_pp": 7.48,
+          "paired_95_pp": [
+            6.65,
+            8.31
+          ]
+        },
+        "dynamic": {
+          "wins": 489,
+          "losses": 27,
+          "ties": 4484,
+          "difference_pp": 9.24,
+          "paired_95_pp": [
+            8.387,
+            10.093
+          ]
+        },
+        "multi": {
+          "wins": 509,
+          "losses": 27,
+          "ties": 4464,
+          "difference_pp": 9.64,
+          "paired_95_pp": [
+            8.773,
+            10.507
+          ]
+        },
+        "equal_multi": {
+          "wins": 473,
+          "losses": 46,
+          "ties": 4481,
+          "difference_pp": 8.54,
+          "paired_95_pp": [
+            7.679,
+            9.401
+          ]
+        },
+        "blocks": {
+          "wins": 459,
+          "losses": 65,
+          "ties": 4476,
+          "difference_pp": 7.88,
+          "paired_95_pp": [
+            7.01,
+            8.75
+          ]
+        },
+        "matched": {
+          "wins": 474,
+          "losses": 48,
+          "ties": 4478,
+          "difference_pp": 8.52,
+          "paired_95_pp": [
+            7.656,
+            9.384
+          ]
+        },
+        "local": {
+          "wins": 236,
+          "losses": 9,
+          "ties": 4755,
+          "difference_pp": 4.54,
+          "paired_95_pp": [
+            3.939,
+            5.141
+          ]
+        },
+        "old_multi": {
+          "wins": 144,
+          "losses": 70,
+          "ties": 4786,
+          "difference_pp": 1.48,
+          "paired_95_pp": [
+            0.908,
+            2.052
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 509,
+          "losses": 27,
+          "ties": 4464,
+          "difference_pp": 9.64,
+          "paired_95_pp": [
+            8.773,
+            10.507
+          ]
+        },
+        "lead": {
+          "wins": 69,
+          "losses": 33,
+          "ties": 4898,
+          "difference_pp": 0.72,
+          "paired_95_pp": [
+            0.325,
+            1.115
+          ]
+        },
+        "lead_share": {
+          "wins": 39,
+          "losses": 46,
+          "ties": 4915,
+          "difference_pp": -0.14,
+          "paired_95_pp": [
+            -0.501,
+            0.221
+          ]
+        },
+        "transfer": {
+          "wins": 371,
+          "losses": 35,
+          "ties": 4594,
+          "difference_pp": 6.72,
+          "paired_95_pp": [
+            5.952,
+            7.488
+          ]
+        },
+        "boundary": {
+          "wins": 133,
+          "losses": 25,
+          "ties": 4842,
+          "difference_pp": 2.16,
+          "paired_95_pp": [
+            1.671,
+            2.649
+          ]
+        },
+        "dynamic": {
+          "wins": 50,
+          "losses": 30,
+          "ties": 4920,
+          "difference_pp": 0.4,
+          "paired_95_pp": [
+            0.05,
+            0.75
+          ]
+        },
+        "equal_multi": {
+          "wins": 75,
+          "losses": 20,
+          "ties": 4905,
+          "difference_pp": 1.1,
+          "paired_95_pp": [
+            0.719,
+            1.481
+          ]
+        },
+        "blocks": {
+          "wins": 107,
+          "losses": 19,
+          "ties": 4874,
+          "difference_pp": 1.76,
+          "paired_95_pp": [
+            1.323,
+            2.197
+          ]
+        },
+        "matched": {
+          "wins": 62,
+          "losses": 6,
+          "ties": 4932,
+          "difference_pp": 1.12,
+          "paired_95_pp": [
+            0.798,
+            1.442
+          ]
+        },
+        "local": {
+          "wins": 273,
+          "losses": 18,
+          "ties": 4709,
+          "difference_pp": 5.1,
+          "paired_95_pp": [
+            4.446,
+            5.754
+          ]
+        },
+        "old_multi": {
+          "wins": 431,
+          "losses": 23,
+          "ties": 4546,
+          "difference_pp": 8.16,
+          "paired_95_pp": [
+            7.356,
+            8.964
+          ]
+        }
+      }
+    },
+    "read_full": {
+      "n": 4433,
+      "required": 8890,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 4433,
+          "hits": 8890,
+          "characters": 3672438,
+          "fragments": 8866,
+          "wire_bytes": 3823622
+        },
+        "sliding": {
+          "full": 3822,
+          "hits": 8223,
+          "characters": 2673195,
+          "fragments": 8866,
+          "wire_bytes": 2819033
+        },
+        "lead": {
+          "full": 4268,
+          "hits": 8722,
+          "characters": 2673195,
+          "fragments": 8866,
+          "wire_bytes": 2817840
+        },
+        "lead_share": {
+          "full": 4311,
+          "hits": 8766,
+          "characters": 2927861,
+          "fragments": 8866,
+          "wire_bytes": 3074099
+        },
+        "transfer": {
+          "full": 3968,
+          "hits": 8369,
+          "characters": 2927861,
+          "fragments": 8866,
+          "wire_bytes": 3075093
+        },
+        "boundary": {
+          "full": 4196,
+          "hits": 8647,
+          "characters": 2515617,
+          "fragments": 8866,
+          "wire_bytes": 2659560
+        },
+        "dynamic": {
+          "full": 4284,
+          "hits": 8739,
+          "characters": 2853928,
+          "fragments": 8866,
+          "wire_bytes": 2999791
+        },
+        "multi": {
+          "full": 4304,
+          "hits": 8757,
+          "characters": 2880659,
+          "fragments": 9794,
+          "wire_bytes": 3041093
+        },
+        "equal_multi": {
+          "full": 4249,
+          "hits": 8700,
+          "characters": 2579911,
+          "fragments": 10200,
+          "wire_bytes": 2744634
+        },
+        "blocks": {
+          "full": 4216,
+          "hits": 8656,
+          "characters": 2886307,
+          "fragments": 10010,
+          "wire_bytes": 3050317
+        },
+        "matched": {
+          "full": 4248,
+          "hits": 8698,
+          "characters": 2606300,
+          "fragments": 10114,
+          "wire_bytes": 2769866
+        },
+        "local": {
+          "full": 4049,
+          "hits": 8468,
+          "characters": 2771525,
+          "fragments": 9136,
+          "wire_bytes": 2921697
+        },
+        "old_multi": {
+          "full": 3896,
+          "hits": 8290,
+          "characters": 2694431,
+          "fragments": 8880,
+          "wire_bytes": 2840562
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 473,
+          "losses": 27,
+          "ties": 3933,
+          "difference_pp": 10.061,
+          "paired_95_pp": [
+            9.118,
+            11.004
+          ]
+        },
+        "lead_share": {
+          "wins": 503,
+          "losses": 14,
+          "ties": 3916,
+          "difference_pp": 11.031,
+          "paired_95_pp": [
+            10.079,
+            11.982
+          ]
+        },
+        "transfer": {
+          "wins": 178,
+          "losses": 32,
+          "ties": 4223,
+          "difference_pp": 3.293,
+          "paired_95_pp": [
+            2.66,
+            3.927
+          ]
+        },
+        "boundary": {
+          "wins": 425,
+          "losses": 51,
+          "ties": 3957,
+          "difference_pp": 8.437,
+          "paired_95_pp": [
+            7.505,
+            9.369
+          ]
+        },
+        "dynamic": {
+          "wins": 489,
+          "losses": 27,
+          "ties": 3917,
+          "difference_pp": 10.422,
+          "paired_95_pp": [
+            9.465,
+            11.378
+          ]
+        },
+        "multi": {
+          "wins": 509,
+          "losses": 27,
+          "ties": 3897,
+          "difference_pp": 10.873,
+          "paired_95_pp": [
+            9.901,
+            11.845
+          ]
+        },
+        "equal_multi": {
+          "wins": 473,
+          "losses": 46,
+          "ties": 3914,
+          "difference_pp": 9.632,
+          "paired_95_pp": [
+            8.666,
+            10.599
+          ]
+        },
+        "blocks": {
+          "wins": 459,
+          "losses": 65,
+          "ties": 3909,
+          "difference_pp": 8.888,
+          "paired_95_pp": [
+            7.91,
+            9.866
+          ]
+        },
+        "matched": {
+          "wins": 474,
+          "losses": 48,
+          "ties": 3911,
+          "difference_pp": 9.61,
+          "paired_95_pp": [
+            8.64,
+            10.58
+          ]
+        },
+        "local": {
+          "wins": 236,
+          "losses": 9,
+          "ties": 4188,
+          "difference_pp": 5.121,
+          "paired_95_pp": [
+            4.445,
+            5.796
+          ]
+        },
+        "old_multi": {
+          "wins": 144,
+          "losses": 70,
+          "ties": 4219,
+          "difference_pp": 1.669,
+          "paired_95_pp": [
+            1.024,
+            2.314
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 509,
+          "losses": 27,
+          "ties": 3897,
+          "difference_pp": 10.873,
+          "paired_95_pp": [
+            9.901,
+            11.845
+          ]
+        },
+        "lead": {
+          "wins": 69,
+          "losses": 33,
+          "ties": 4331,
+          "difference_pp": 0.812,
+          "paired_95_pp": [
+            0.366,
+            1.258
+          ]
+        },
+        "lead_share": {
+          "wins": 39,
+          "losses": 46,
+          "ties": 4348,
+          "difference_pp": -0.158,
+          "paired_95_pp": [
+            -0.566,
+            0.25
+          ]
+        },
+        "transfer": {
+          "wins": 371,
+          "losses": 35,
+          "ties": 4027,
+          "difference_pp": 7.58,
+          "paired_95_pp": [
+            6.717,
+            8.442
+          ]
+        },
+        "boundary": {
+          "wins": 133,
+          "losses": 25,
+          "ties": 4275,
+          "difference_pp": 2.436,
+          "paired_95_pp": [
+            1.885,
+            2.987
+          ]
+        },
+        "dynamic": {
+          "wins": 50,
+          "losses": 30,
+          "ties": 4353,
+          "difference_pp": 0.451,
+          "paired_95_pp": [
+            0.056,
+            0.846
+          ]
+        },
+        "equal_multi": {
+          "wins": 75,
+          "losses": 20,
+          "ties": 4338,
+          "difference_pp": 1.241,
+          "paired_95_pp": [
+            0.811,
+            1.67
+          ]
+        },
+        "blocks": {
+          "wins": 107,
+          "losses": 19,
+          "ties": 4307,
+          "difference_pp": 1.985,
+          "paired_95_pp": [
+            1.492,
+            2.478
+          ]
+        },
+        "matched": {
+          "wins": 62,
+          "losses": 6,
+          "ties": 4365,
+          "difference_pp": 1.263,
+          "paired_95_pp": [
+            0.901,
+            1.626
+          ]
+        },
+        "local": {
+          "wins": 273,
+          "losses": 18,
+          "ties": 4142,
+          "difference_pp": 5.752,
+          "paired_95_pp": [
+            5.017,
+            6.487
+          ]
+        },
+        "old_multi": {
+          "wins": 431,
+          "losses": 23,
+          "ties": 3979,
+          "difference_pp": 9.204,
+          "paired_95_pp": [
+            8.301,
+            10.106
+          ]
+        }
+      }
+    },
+    "type_bridge_comparison": {
+      "n": 105,
+      "required": 421,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 0,
+          "hits": 194,
+          "characters": 102526,
+          "fragments": 210,
+          "wire_bytes": 106031
+        },
+        "sliding": {
+          "full": 0,
+          "hits": 166,
+          "characters": 73828,
+          "fragments": 210,
+          "wire_bytes": 77210
+        },
+        "lead": {
+          "full": 0,
+          "hits": 191,
+          "characters": 73828,
+          "fragments": 210,
+          "wire_bytes": 77068
+        },
+        "lead_share": {
+          "full": 0,
+          "hits": 193,
+          "characters": 81521,
+          "fragments": 210,
+          "wire_bytes": 84822
+        },
+        "transfer": {
+          "full": 0,
+          "hits": 175,
+          "characters": 81521,
+          "fragments": 210,
+          "wire_bytes": 84918
+        },
+        "boundary": {
+          "full": 0,
+          "hits": 188,
+          "characters": 67221,
+          "fragments": 210,
+          "wire_bytes": 70454
+        },
+        "dynamic": {
+          "full": 0,
+          "hits": 190,
+          "characters": 79015,
+          "fragments": 210,
+          "wire_bytes": 82324
+        },
+        "multi": {
+          "full": 0,
+          "hits": 190,
+          "characters": 79571,
+          "fragments": 236,
+          "wire_bytes": 83320
+        },
+        "equal_multi": {
+          "full": 0,
+          "hits": 186,
+          "characters": 69878,
+          "fragments": 255,
+          "wire_bytes": 73831
+        },
+        "blocks": {
+          "full": 0,
+          "hits": 189,
+          "characters": 80533,
+          "fragments": 250,
+          "wire_bytes": 84521
+        },
+        "matched": {
+          "full": 0,
+          "hits": 188,
+          "characters": 71305,
+          "fragments": 249,
+          "wire_bytes": 75188
+        },
+        "local": {
+          "full": 0,
+          "hits": 176,
+          "characters": 77339,
+          "fragments": 218,
+          "wire_bytes": 80846
+        },
+        "old_multi": {
+          "full": 0,
+          "hits": 175,
+          "characters": 73915,
+          "fragments": 210,
+          "wire_bytes": 77284
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "lead_share": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "transfer": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "boundary": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "multi": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "equal_multi": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "blocks": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "matched": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "local": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "old_multi": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "lead": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "lead_share": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "transfer": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "boundary": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "equal_multi": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "blocks": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "matched": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "local": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "old_multi": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 105,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "type_comparison": {
+      "n": 4643,
+      "required": 9317,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 4260,
+          "hits": 8924,
+          "characters": 3757636,
+          "fragments": 9286,
+          "wire_bytes": 3914721
+        },
+        "sliding": {
+          "full": 3708,
+          "hits": 8275,
+          "characters": 2752876,
+          "fragments": 9286,
+          "wire_bytes": 2904756
+        },
+        "lead": {
+          "full": 4126,
+          "hits": 8779,
+          "characters": 2752876,
+          "fragments": 9286,
+          "wire_bytes": 2903454
+        },
+        "lead_share": {
+          "full": 4166,
+          "hits": 8824,
+          "characters": 3020953,
+          "fragments": 9286,
+          "wire_bytes": 3173198
+        },
+        "transfer": {
+          "full": 3846,
+          "hits": 8431,
+          "characters": 3020953,
+          "fragments": 9286,
+          "wire_bytes": 3174261
+        },
+        "boundary": {
+          "full": 4059,
+          "hits": 8701,
+          "characters": 2592043,
+          "fragments": 9286,
+          "wire_bytes": 2741927
+        },
+        "dynamic": {
+          "full": 4138,
+          "hits": 8791,
+          "characters": 2947134,
+          "fragments": 9286,
+          "wire_bytes": 3099024
+        },
+        "multi": {
+          "full": 4153,
+          "hits": 8807,
+          "characters": 2973018,
+          "fragments": 10225,
+          "wire_bytes": 3139612
+        },
+        "equal_multi": {
+          "full": 4107,
+          "hits": 8751,
+          "characters": 2656465,
+          "fragments": 10651,
+          "wire_bytes": 2827561
+        },
+        "blocks": {
+          "full": 4077,
+          "hits": 8717,
+          "characters": 2978684,
+          "fragments": 10436,
+          "wire_bytes": 3148774
+        },
+        "matched": {
+          "full": 4104,
+          "hits": 8747,
+          "characters": 2683591,
+          "fragments": 10570,
+          "wire_bytes": 2853618
+        },
+        "local": {
+          "full": 3919,
+          "hits": 8517,
+          "characters": 2858754,
+          "fragments": 9550,
+          "wire_bytes": 3014867
+        },
+        "old_multi": {
+          "full": 3774,
+          "hits": 8351,
+          "characters": 2780830,
+          "fragments": 9299,
+          "wire_bytes": 2933022
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 442,
+          "losses": 24,
+          "ties": 4177,
+          "difference_pp": 9.003,
+          "paired_95_pp": [
+            8.129,
+            9.877
+          ]
+        },
+        "lead_share": {
+          "wins": 469,
+          "losses": 11,
+          "ties": 4163,
+          "difference_pp": 9.864,
+          "paired_95_pp": [
+            8.984,
+            10.745
+          ]
+        },
+        "transfer": {
+          "wins": 169,
+          "losses": 31,
+          "ties": 4443,
+          "difference_pp": 2.972,
+          "paired_95_pp": [
+            2.381,
+            3.563
+          ]
+        },
+        "boundary": {
+          "wins": 396,
+          "losses": 45,
+          "ties": 4202,
+          "difference_pp": 7.56,
+          "paired_95_pp": [
+            6.7,
+            8.419
+          ]
+        },
+        "dynamic": {
+          "wins": 454,
+          "losses": 24,
+          "ties": 4165,
+          "difference_pp": 9.261,
+          "paired_95_pp": [
+            8.378,
+            10.145
+          ]
+        },
+        "multi": {
+          "wins": 468,
+          "losses": 23,
+          "ties": 4152,
+          "difference_pp": 9.584,
+          "paired_95_pp": [
+            8.69,
+            10.478
+          ]
+        },
+        "equal_multi": {
+          "wins": 437,
+          "losses": 38,
+          "ties": 4168,
+          "difference_pp": 8.594,
+          "paired_95_pp": [
+            7.707,
+            9.48
+          ]
+        },
+        "blocks": {
+          "wins": 429,
+          "losses": 60,
+          "ties": 4154,
+          "difference_pp": 7.947,
+          "paired_95_pp": [
+            7.042,
+            8.853
+          ]
+        },
+        "matched": {
+          "wins": 437,
+          "losses": 41,
+          "ties": 4165,
+          "difference_pp": 8.529,
+          "paired_95_pp": [
+            7.639,
+            9.419
+          ]
+        },
+        "local": {
+          "wins": 218,
+          "losses": 7,
+          "ties": 4418,
+          "difference_pp": 4.544,
+          "paired_95_pp": [
+            3.925,
+            5.164
+          ]
+        },
+        "old_multi": {
+          "wins": 133,
+          "losses": 67,
+          "ties": 4443,
+          "difference_pp": 1.421,
+          "paired_95_pp": [
+            0.826,
+            2.017
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 468,
+          "losses": 23,
+          "ties": 4152,
+          "difference_pp": 9.584,
+          "paired_95_pp": [
+            8.69,
+            10.478
+          ]
+        },
+        "lead": {
+          "wins": 57,
+          "losses": 30,
+          "ties": 4556,
+          "difference_pp": 0.582,
+          "paired_95_pp": [
+            0.188,
+            0.975
+          ]
+        },
+        "lead_share": {
+          "wins": 30,
+          "losses": 43,
+          "ties": 4570,
+          "difference_pp": -0.28,
+          "paired_95_pp": [
+            -0.641,
+            0.081
+          ]
+        },
+        "transfer": {
+          "wins": 339,
+          "losses": 32,
+          "ties": 4272,
+          "difference_pp": 6.612,
+          "paired_95_pp": [
+            5.821,
+            7.403
+          ]
+        },
+        "boundary": {
+          "wins": 116,
+          "losses": 22,
+          "ties": 4505,
+          "difference_pp": 2.025,
+          "paired_95_pp": [
+            1.532,
+            2.517
+          ]
+        },
+        "dynamic": {
+          "wins": 43,
+          "losses": 28,
+          "ties": 4572,
+          "difference_pp": 0.323,
+          "paired_95_pp": [
+            -0.033,
+            0.679
+          ]
+        },
+        "equal_multi": {
+          "wins": 63,
+          "losses": 17,
+          "ties": 4563,
+          "difference_pp": 0.991,
+          "paired_95_pp": [
+            0.614,
+            1.367
+          ]
+        },
+        "blocks": {
+          "wins": 93,
+          "losses": 17,
+          "ties": 4533,
+          "difference_pp": 1.637,
+          "paired_95_pp": [
+            1.197,
+            2.077
+          ]
+        },
+        "matched": {
+          "wins": 54,
+          "losses": 5,
+          "ties": 4584,
+          "difference_pp": 1.055,
+          "paired_95_pp": [
+            0.732,
+            1.378
+          ]
+        },
+        "local": {
+          "wins": 250,
+          "losses": 16,
+          "ties": 4377,
+          "difference_pp": 5.04,
+          "paired_95_pp": [
+            4.367,
+            5.713
+          ]
+        },
+        "old_multi": {
+          "wins": 399,
+          "losses": 20,
+          "ties": 4224,
+          "difference_pp": 8.163,
+          "paired_95_pp": [
+            7.331,
+            8.995
+          ]
+        }
+      }
+    },
+    "type_compositional": {
+      "n": 236,
+      "required": 472,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 161,
+          "hits": 396,
+          "characters": 289957,
+          "fragments": 472,
+          "wire_bytes": 298965
+        },
+        "sliding": {
+          "full": 110,
+          "hits": 323,
+          "characters": 168944,
+          "fragments": 472,
+          "wire_bytes": 177010
+        },
+        "lead": {
+          "full": 132,
+          "hits": 363,
+          "characters": 168944,
+          "fragments": 472,
+          "wire_bytes": 176863
+        },
+        "lead_share": {
+          "full": 135,
+          "hits": 368,
+          "characters": 188118,
+          "fragments": 472,
+          "wire_bytes": 196234
+        },
+        "transfer": {
+          "full": 117,
+          "hits": 332,
+          "characters": 188118,
+          "fragments": 472,
+          "wire_bytes": 196354
+        },
+        "boundary": {
+          "full": 127,
+          "hits": 356,
+          "characters": 156542,
+          "fragments": 472,
+          "wire_bytes": 164388
+        },
+        "dynamic": {
+          "full": 138,
+          "hits": 371,
+          "characters": 181219,
+          "fragments": 472,
+          "wire_bytes": 189293
+        },
+        "multi": {
+          "full": 141,
+          "hits": 376,
+          "characters": 184161,
+          "fragments": 565,
+          "wire_bytes": 193752
+        },
+        "equal_multi": {
+          "full": 132,
+          "hits": 360,
+          "characters": 161638,
+          "fragments": 599,
+          "wire_bytes": 171526
+        },
+        "blocks": {
+          "full": 132,
+          "hits": 363,
+          "characters": 184260,
+          "fragments": 587,
+          "wire_bytes": 194246
+        },
+        "matched": {
+          "full": 135,
+          "hits": 365,
+          "characters": 164555,
+          "fragments": 587,
+          "wire_bytes": 174271
+        },
+        "local": {
+          "full": 125,
+          "hits": 344,
+          "characters": 176371,
+          "fragments": 492,
+          "wire_bytes": 184794
+        },
+        "old_multi": {
+          "full": 118,
+          "hits": 330,
+          "characters": 168987,
+          "fragments": 474,
+          "wire_bytes": 177115
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 25,
+          "losses": 3,
+          "ties": 208,
+          "difference_pp": 9.322,
+          "paired_95_pp": [
+            5.082,
+            13.562
+          ]
+        },
+        "lead_share": {
+          "wins": 28,
+          "losses": 3,
+          "ties": 205,
+          "difference_pp": 10.593,
+          "paired_95_pp": [
+            6.162,
+            15.025
+          ]
+        },
+        "transfer": {
+          "wins": 8,
+          "losses": 1,
+          "ties": 227,
+          "difference_pp": 2.966,
+          "paired_95_pp": [
+            0.498,
+            5.434
+          ]
+        },
+        "boundary": {
+          "wins": 23,
+          "losses": 6,
+          "ties": 207,
+          "difference_pp": 7.203,
+          "paired_95_pp": [
+            2.817,
+            11.59
+          ]
+        },
+        "dynamic": {
+          "wins": 31,
+          "losses": 3,
+          "ties": 202,
+          "difference_pp": 11.864,
+          "paired_95_pp": [
+            7.255,
+            16.474
+          ]
+        },
+        "multi": {
+          "wins": 34,
+          "losses": 3,
+          "ties": 199,
+          "difference_pp": 13.136,
+          "paired_95_pp": [
+            8.36,
+            17.911
+          ]
+        },
+        "equal_multi": {
+          "wins": 29,
+          "losses": 7,
+          "ties": 200,
+          "difference_pp": 9.322,
+          "paired_95_pp": [
+            4.473,
+            14.171
+          ]
+        },
+        "blocks": {
+          "wins": 26,
+          "losses": 4,
+          "ties": 206,
+          "difference_pp": 9.322,
+          "paired_95_pp": [
+            4.922,
+            13.722
+          ]
+        },
+        "matched": {
+          "wins": 31,
+          "losses": 6,
+          "ties": 199,
+          "difference_pp": 10.593,
+          "paired_95_pp": [
+            5.715,
+            15.471
+          ]
+        },
+        "local": {
+          "wins": 16,
+          "losses": 1,
+          "ties": 219,
+          "difference_pp": 6.356,
+          "paired_95_pp": [
+            3.022,
+            9.69
+          ]
+        },
+        "old_multi": {
+          "wins": 10,
+          "losses": 2,
+          "ties": 224,
+          "difference_pp": 3.39,
+          "paired_95_pp": [
+            0.54,
+            6.24
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 34,
+          "losses": 3,
+          "ties": 199,
+          "difference_pp": 13.136,
+          "paired_95_pp": [
+            8.36,
+            17.911
+          ]
+        },
+        "lead": {
+          "wins": 10,
+          "losses": 1,
+          "ties": 225,
+          "difference_pp": 3.814,
+          "paired_95_pp": [
+            1.097,
+            6.53
+          ]
+        },
+        "lead_share": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 228,
+          "difference_pp": 2.542,
+          "paired_95_pp": [
+            0.211,
+            4.874
+          ]
+        },
+        "transfer": {
+          "wins": 26,
+          "losses": 2,
+          "ties": 208,
+          "difference_pp": 10.169,
+          "paired_95_pp": [
+            5.962,
+            14.377
+          ]
+        },
+        "boundary": {
+          "wins": 15,
+          "losses": 1,
+          "ties": 220,
+          "difference_pp": 5.932,
+          "paired_95_pp": [
+            2.691,
+            9.174
+          ]
+        },
+        "dynamic": {
+          "wins": 4,
+          "losses": 1,
+          "ties": 231,
+          "difference_pp": 1.271,
+          "paired_95_pp": [
+            -0.583,
+            3.125
+          ]
+        },
+        "equal_multi": {
+          "wins": 11,
+          "losses": 2,
+          "ties": 223,
+          "difference_pp": 3.814,
+          "paired_95_pp": [
+            0.853,
+            6.774
+          ]
+        },
+        "blocks": {
+          "wins": 11,
+          "losses": 2,
+          "ties": 223,
+          "difference_pp": 3.814,
+          "paired_95_pp": [
+            0.853,
+            6.774
+          ]
+        },
+        "matched": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 228,
+          "difference_pp": 2.542,
+          "paired_95_pp": [
+            0.211,
+            4.874
+          ]
+        },
+        "local": {
+          "wins": 18,
+          "losses": 2,
+          "ties": 216,
+          "difference_pp": 6.78,
+          "paired_95_pp": [
+            3.16,
+            10.399
+          ]
+        },
+        "old_multi": {
+          "wins": 25,
+          "losses": 2,
+          "ties": 209,
+          "difference_pp": 9.746,
+          "paired_95_pp": [
+            5.605,
+            13.887
+          ]
+        }
+      }
+    },
+    "type_inference": {
+      "n": 16,
+      "required": 32,
+      "invalid": 0,
+      "totals": {
+        "read": {
+          "full": 12,
+          "hits": 28,
+          "characters": 23923,
+          "fragments": 32,
+          "wire_bytes": 24546
+        },
+        "sliding": {
+          "full": 4,
+          "hits": 17,
+          "characters": 14663,
+          "fragments": 32,
+          "wire_bytes": 15223
+        },
+        "lead": {
+          "full": 10,
+          "hits": 26,
+          "characters": 14663,
+          "fragments": 32,
+          "wire_bytes": 15221
+        },
+        "lead_share": {
+          "full": 10,
+          "hits": 26,
+          "characters": 15900,
+          "fragments": 32,
+          "wire_bytes": 16469
+        },
+        "transfer": {
+          "full": 5,
+          "hits": 19,
+          "characters": 15900,
+          "fragments": 32,
+          "wire_bytes": 16474
+        },
+        "boundary": {
+          "full": 10,
+          "hits": 25,
+          "characters": 12828,
+          "fragments": 32,
+          "wire_bytes": 13373
+        },
+        "dynamic": {
+          "full": 8,
+          "hits": 23,
+          "characters": 15465,
+          "fragments": 32,
+          "wire_bytes": 16018
+        },
+        "multi": {
+          "full": 10,
+          "hits": 26,
+          "characters": 15524,
+          "fragments": 44,
+          "wire_bytes": 16282
+        },
+        "equal_multi": {
+          "full": 10,
+          "hits": 26,
+          "characters": 13653,
+          "fragments": 52,
+          "wire_bytes": 14526
+        },
+        "blocks": {
+          "full": 7,
+          "hits": 21,
+          "characters": 15536,
+          "fragments": 45,
+          "wire_bytes": 16306
+        },
+        "matched": {
+          "full": 9,
+          "hits": 25,
+          "characters": 14088,
+          "fragments": 50,
+          "wire_bytes": 14926
+        },
+        "local": {
+          "full": 5,
+          "hits": 19,
+          "characters": 15431,
+          "fragments": 36,
+          "wire_bytes": 16063
+        },
+        "old_multi": {
+          "full": 4,
+          "hits": 19,
+          "characters": 14592,
+          "fragments": 33,
+          "wire_bytes": 15172
+        }
+      },
+      "vs_sliding": {
+        "lead": {
+          "wins": 6,
+          "losses": 0,
+          "ties": 10,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            13.0,
+            62.0
+          ]
+        },
+        "lead_share": {
+          "wins": 6,
+          "losses": 0,
+          "ties": 10,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            13.0,
+            62.0
+          ]
+        },
+        "transfer": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 15,
+          "difference_pp": 6.25,
+          "paired_95_pp": [
+            -6.0,
+            18.5
+          ]
+        },
+        "boundary": {
+          "wins": 6,
+          "losses": 0,
+          "ties": 10,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            13.0,
+            62.0
+          ]
+        },
+        "dynamic": {
+          "wins": 4,
+          "losses": 0,
+          "ties": 12,
+          "difference_pp": 25.0,
+          "paired_95_pp": [
+            3.087,
+            46.913
+          ]
+        },
+        "multi": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 8,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            7.162,
+            67.838
+          ]
+        },
+        "equal_multi": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 8,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            7.162,
+            67.838
+          ]
+        },
+        "blocks": {
+          "wins": 4,
+          "losses": 1,
+          "ties": 11,
+          "difference_pp": 18.75,
+          "paired_95_pp": [
+            -7.901,
+            45.401
+          ]
+        },
+        "matched": {
+          "wins": 6,
+          "losses": 1,
+          "ties": 9,
+          "difference_pp": 31.25,
+          "paired_95_pp": [
+            1.748,
+            60.752
+          ]
+        },
+        "local": {
+          "wins": 2,
+          "losses": 1,
+          "ties": 13,
+          "difference_pp": 6.25,
+          "paired_95_pp": [
+            -15.434,
+            27.934
+          ]
+        },
+        "old_multi": {
+          "wins": 1,
+          "losses": 1,
+          "ties": 14,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            -17.892,
+            17.892
+          ]
+        }
+      },
+      "multi_vs": {
+        "sliding": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 8,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            7.162,
+            67.838
+          ]
+        },
+        "lead": {
+          "wins": 2,
+          "losses": 2,
+          "ties": 12,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            -25.303,
+            25.303
+          ]
+        },
+        "lead_share": {
+          "wins": 2,
+          "losses": 2,
+          "ties": 12,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            -25.303,
+            25.303
+          ]
+        },
+        "transfer": {
+          "wins": 6,
+          "losses": 1,
+          "ties": 9,
+          "difference_pp": 31.25,
+          "paired_95_pp": [
+            1.748,
+            60.752
+          ]
+        },
+        "boundary": {
+          "wins": 2,
+          "losses": 2,
+          "ties": 12,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            -25.303,
+            25.303
+          ]
+        },
+        "dynamic": {
+          "wins": 3,
+          "losses": 1,
+          "ties": 12,
+          "difference_pp": 12.5,
+          "paired_95_pp": [
+            -12.0,
+            37.0
+          ]
+        },
+        "equal_multi": {
+          "wins": 1,
+          "losses": 1,
+          "ties": 14,
+          "difference_pp": 0.0,
+          "paired_95_pp": [
+            -17.892,
+            17.892
+          ]
+        },
+        "blocks": {
+          "wins": 3,
+          "losses": 0,
+          "ties": 13,
+          "difference_pp": 18.75,
+          "paired_95_pp": [
+            -1.003,
+            38.503
+          ]
+        },
+        "matched": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 15,
+          "difference_pp": 6.25,
+          "paired_95_pp": [
+            -6.0,
+            18.5
+          ]
+        },
+        "local": {
+          "wins": 5,
+          "losses": 0,
+          "ties": 11,
+          "difference_pp": 31.25,
+          "paired_95_pp": [
+            7.793,
+            54.707
+          ]
+        },
+        "old_multi": {
+          "wins": 7,
+          "losses": 1,
+          "ties": 8,
+          "difference_pp": 37.5,
+          "paired_95_pp": [
+            7.162,
+            67.838
+          ]
+        }
+      }
+    }
+  }
+}

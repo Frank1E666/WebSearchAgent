@@ -1,0 +1,28 @@
+{
+  "mode": "offline_recorded_prefix",
+  "fixture_sha256": "e4851f05adb65c307dcfcbd4b068f0c1dc05c02c05fad58ca2ea98d1ccf68b4d",
+  "strategy": "plan",
+  "library_size": 9,
+  "stop": "invalid_observation",
+  "recorded_outputs": 3,
+  "new_provider_calls": 0,
+  "reports": 0,
+  "paired_scores": 0,
+  "original_coordinate_spans": [
+    [
+      "langgraph",
+      1742,
+      2227
+    ]
+  ],
+  "stored_label_hits": 1,
+  "label_count": 2,
+  "local_status": [
+    "more",
+    "pending",
+    "pending",
+    "pending"
+  ],
+  "note_flags": [],
+  "blocked_rewrites": []
+}
