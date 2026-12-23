@@ -1,0 +1,9 @@
+[
+  {"id": "rfc9110-421", "question": "RFC 9110 中状态码 421 的英文名称是什么？", "accept": ["Misdirected Request"]},
+  {"id": "rfc7231-section", "question": "RFC 7231 第 6.5.7 节定义的是哪个 HTTP 状态码？", "accept": ["408"]},
+  {"id": "http418-rfc", "question": "HTTP 状态码 418 最早是在哪个 RFC 中定义的？", "accept": ["2324"]},
+  {"id": "rust-designer", "question": "Rust 编程语言最初是由谁设计的？请给出来源。", "accept": ["Graydon Hoare"]},
+  {"id": "paper-authors", "question": "论文 Attention Is All You Need 的全部作者有哪些？", "accept": ["Vaswani", "Shazeer", "Parmar", "Uszkoreit", "Jones", "Gomez", "Kaiser", "Polosukhin"]},
+  {"id": "sqlite-developer", "question": "SQLite 数据库最初是由谁开发的？", "accept": ["Hipp"]},
+  {"id": "go-designers", "question": "Go 语言的三位设计者分别是谁？", "accept": ["Griesemer", "Pike", "Thompson"]}
+]

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebSearchAgent</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211f;--soft:#5b6a66;--line:#dbe2df;--brand:#0f7a5f;--ok:#14804f;--okbg:#e4f4ea;--bad:#b3261e;--badbg:#fbe9e7;--idle:#8a6d1c;--idlebg:#fbf3da;--code:#eef2f0}
+@media(prefers-color-scheme:dark){:root{--bg:#111716;--card:#1a2220;--ink:#e6eeeb;--soft:#9db0aa;--line:#2c3835;--brand:#4cc3a0;--ok:#6fd6a0;--okbg:#17352a;--bad:#ff9d94;--badbg:#3c1f1c;--idle:#e6c768;--idlebg:#362d14;--code:#232d2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:22px 24px 6px;max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}header span{color:var(--soft);font-size:13px}
+main{max-width:1240px;margin:auto;padding:12px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+form,#answer{grid-column:1/-1}
+form{display:flex;gap:10px}
+textarea{flex:1;min-height:56px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+button{border:0;border-radius:10px;padding:0 22px;background:var(--brand);color:#fff;font:600 15px/1 inherit;font-family:inherit;cursor:pointer;min-width:104px}
+@media(prefers-color-scheme:dark){button{color:#08261e}}
+button[disabled]{opacity:.55;cursor:default}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+h2{font-size:14px;margin:0 0 10px;color:var(--soft);font-weight:600}
+#answer strong{font-size:22px;line-height:1.35;overflow-wrap:anywhere}
+#answer p{margin:8px 0 0}
+.meta{color:var(--soft);font-size:13px}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;white-space:nowrap;background:var(--idlebg);color:var(--idle)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+ol,ul{margin:0;padding:0;list-style:none}
+#conds li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+#conds li:first-child,#log li:first-child,#cites li:first-child{border-top:0}
+#conds b{color:var(--soft);font-weight:600}
+#log{max-height:62vh;overflow:auto}
+#log li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.q{display:inline-block;background:var(--code);border-radius:6px;padding:1px 8px;margin:3px 6px 0 0;font-size:13px}
+details{margin-top:5px}summary{cursor:pointer;color:var(--soft);font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--code);border-radius:8px;padding:10px;margin:6px 0 0;max-height:260px;overflow:auto}
+#cites li{padding:10px 0;border-top:1px solid var(--line)}
+blockquote{margin:0 0 4px;padding-left:12px;border-left:3px solid var(--brand);overflow-wrap:anywhere}
+a{color:var(--brand)}[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:12px 14px 40px}form{flex-direction:column}button{height:44px}#log{max-height:none}}
+</style>
+</head>
+<body>
+<header><h1>WebSearchAgent</h1><span>拆出条件，逐条找证据，核验之后再回答</span></header>
+<main>
+  <form id="f"><textarea id="q" required minlength="3" aria-label="问题" placeholder="输入一个需要多步检索的问题"></textarea><button id="go">开始检索</button></form>
+  <section id="answer" hidden aria-live="polite"></section>
+  <section><h2 id="condt">条件与证据</h2><ol id="conds"><li><span></span><span class="meta">提交问题后，这里会列出答案必须满足的条件</span></li></ol></section>
+  <section><h2 id="logt">检索过程</h2><ol id="log"></ol></section>
+  <section id="citebox" hidden style="grid-column:1/-1"><h2>引用原文</h2><ol id="cites"></ol></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e };
+const NAME = {search: "搜索", read: "阅读", recall: "回看证据", finish: "提交答案"}, STATE = {verified: ["ok", "全部条件都有证据"], partial: ["", "部分条件没有核实"], insufficient: ["bad", "证据不足，没有作答"]};
+const CHECK = {supported: ["ok", "有证据"], contradicted: ["bad", "被反驳"], unknown: ["", "未核实"]};
+let source, tries = {}, final = null;  // tries：第几次尝试 -> {conds, ids}
+function row(html) { const li = el("li"); html.forEach(x => li.append(x)); $("log").append(li); $("log").scrollTop = $("log").scrollHeight }
+const got = t => Object.values(t.ids).filter(x => x.size).length;
+function drawConds() {
+  // 并行时展示目前证据最多的一次尝试，结束后展示被采用的那一次
+  const all = Object.entries(tries), [n, t] = final ? [final, tries[final]] : all.reduce((a, b) => got(b[1]) > got(a[1]) ? b : a, all[0] || [0, null]);
+  if (!t) return;
+  $("condt").textContent = all.length > 1 ? `条件与证据（第 ${n} 次尝试）` : "条件与证据";
+  $("conds").replaceChildren(...Object.entries(t.conds).map(([id, c]) => {
+    const li = el("li"), k = (t.ids[id] || new Set()).size, [style, text] = c.check ? CHECK[c.check] : k ? ["ok", `${k} 条证据`] : ["", "查找中"];
+    li.append(el("b", "", id), el("span", "", c.text), el("span", "tag " + style, text)); return li }));
+}
+const on = {
+  plan(e) { tries[e.attempt] = {conds: Object.fromEntries(e.ledger.constraints.map(c => [c.id, {text: c.text}])), ids: {}}; drawConds() },
+  think(e) {
+    const box = [el("b", "", e.attempt > 1 ? `尝试 ${e.attempt} 第 ${e.round} 轮` : `第 ${e.round} 轮`)];
+    if (e.text) box.push(el("div", "meta", e.text));
+    for (const [name, raw] of e.calls) {
+      let a = {}; try { a = JSON.parse(raw) } catch {}
+      const d = el("div"); d.append(el("span", "tag", NAME[name] || name), " ");
+      if (a.why) d.append(el("span", "meta", a.why));
+      for (const q of a.queries || a.docs || []) { d.append(el("br")); d.append(el("span", "q", q)); d.lastChild.previousSibling.remove() }
+      if (a.answer) d.append(el("span", "q", a.answer)); if (a.goal) d.append(el("span", "meta", a.goal)); box.push(d) }
+    row(box) },
+  tool(e) {
+    const t = tries[e.attempt];
+    if (t) for (const m of (e.output || "").matchAll(/(E\d+) \[(C\d+) supports/g)) (t.ids[m[2]] ||= new Set()).add(m[1]);
+    drawConds(); const d = el("details"); d.append(el("summary", "", `返回结果，用时 ${(e.ms / 1000).toFixed(1)} 秒`), el("pre", "", e.output || "")); row([d]) },
+  verify(e) { const t = tries[e.attempt]; for (const [c, v] of Object.entries(e.checks)) if (t && t.conds[c]) t.conds[c].check = v[0]; drawConds(); row([el("b", "", e.attempt > 1 ? `尝试 ${e.attempt} 独立核验` : "独立核验"), " ", el("span", "meta", `${e.answer}：支持 ${Math.round(e.support * 100)}% 的条件。${e.advice || ""}`)]) },
+  attempt(e) { if (e.number === 2) row([el("b", "", "没有通过核验"), " ", el("span", "meta", "换用更强的模型，并行启动几次独立尝试，谁先通过就采用谁")]) },
+  settle(e) { row([el("span", "meta", "近几轮没有新进展，先提交目前最好的答案接受核验")]) },
+};
+function done(job) {
+  $("go").disabled = false; $("go").textContent = "开始检索"; const r = job.result, box = $("answer"); box.hidden = false;
+  if (!r) { box.replaceChildren(el("strong", "", job.status === "cancelled" ? "已取消" : "运行失败"), el("p", "meta", job.error || "")); return }
+  const [k, t] = STATE[r.status], head = el("p"); head.append(el("span", "tag " + k, t), " ", el("span", "meta", `把握 ${r.confidence}%，${r.rounds} 轮，搜索 ${r.counts.search || 0} 次，阅读 ${r.counts.read || 0} 篇，${Math.round(r.seconds)} 秒，${r.yuan.toFixed(3)} 元`));
+  box.replaceChildren(el("strong", "", r.answer || "没有找到有证据支持的答案"), head); if (r.explanation) box.append(el("p", "", r.explanation));
+  if (tries[r.attempt]) { final = r.attempt; for (const [c, v] of Object.entries(r.checks)) if (tries[final].conds[c]) tries[final].conds[c].check = v.verdict; drawConds() }
+  $("citebox").hidden = !r.citations.length;
+  $("cites").replaceChildren(...r.citations.map(c => { const li = el("li"), a = el("a", "", c.title || c.url); if (/^https?:/.test(c.url)) a.href = c.url; a.target = "_blank"; a.rel = "noreferrer"; li.append(el("blockquote", "", c.quote), el("span", "tag", c.id), " ", a); return li }));
+}
+$("f").onsubmit = async ev => {
+  ev.preventDefault(); source && source.close(); tries = {}; final = null; $("log").replaceChildren(); $("answer").hidden = $("citebox").hidden = true; $("go").disabled = true; $("go").textContent = "检索中";
+  try {
+    const r = await fetch("/v1/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: $("q").value})});
+    if (!r.ok) throw new Error((await r.json()).detail || r.status); const job = await r.json();
+    source = new EventSource(`/v1/runs/${job.id}/events`); for (const k in on) source.addEventListener(k, m => on[k](JSON.parse(m.data)));
+    source.addEventListener("end", m => { source.close(); done(JSON.parse(m.data)) });
+  } catch (error) { done({status: "failed", error: String(error.message || error)}) }
+};
+</script>
+</body>
+</html>

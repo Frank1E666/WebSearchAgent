@@ -1,0 +1,35 @@
+[project]
+name = "websearch-agent"
+version = "5.0.0"
+description = "以证据闭环为核心的多跳联网检索 Agent"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+web = ["trafilatura>=2.0"]
+service = ["fastapi>=0.115", "uvicorn>=0.30"]
+mcp = ["mcp>=2"]
+eval = ["tantivy>=0.22", "pyarrow>=16"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+wsa = "websearch_agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["websearch_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["B008", "E731", "E501"]  # 行宽由 ruff format 控制，剩下的是不宜折断的字符串

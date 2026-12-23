@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[web,service,mcp,dev]"
+      - run: ruff check .
+      - run: pytest -q
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t websearch-agent .
+      - name: 按 README 的方式启动并检查服务就绪
+        run: |
+          docker run -d --name wsa -p 127.0.0.1:8000:8000 --env-file .env.example websearch-agent
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8000/healthz || (docker logs wsa; exit 1)
