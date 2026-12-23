@@ -6,7 +6,7 @@
 
 ![准确率对比](docs/准确率对比.svg)
 
-在 [BrowseComp-Plus](https://github.com/texttron/BrowseComp-Plus) 的 125 道保留题上，准确率 75.2%，同一主模型、同一检索库、同样 token 上限的朴素 ReAct 为 51.2%，单题费用低四成。全部约束有证据的 51 个答案里 50 个正确。评测方法和局限见 [评测报告](docs/评测报告.md)。
+在 [BrowseComp-Plus](https://github.com/texttron/BrowseComp-Plus) 的 125 道保留题上，准确率 75.2%，全程使用更强模型、同一检索库、同样 token 上限的朴素 ReAct 为 51.2%，单题费用低四成。全部约束有证据的 51 个答案里 50 个正确。评测方法和局限见 [评测报告](docs/评测报告.md)。
 
 ## 它怎么工作
 
