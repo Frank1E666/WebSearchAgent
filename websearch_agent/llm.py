@@ -85,7 +85,7 @@ class LLM:
         self._sem = asyncio.Semaphore(max_concurrency)
         key = api_key or os.environ.get("DASHSCOPE_API_KEY", "")
         self._http = httpx.AsyncClient(
-            base_url=base_url or os.environ.get("LLM_BASE_URL", BASE_URL),
+            base_url=base_url or os.environ.get("LLM_BASE_URL") or BASE_URL,
             headers={"Authorization": f"Bearer {key}"},
             timeout=httpx.Timeout(timeout, connect=8),
             transport=transport,

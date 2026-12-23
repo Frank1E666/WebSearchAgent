@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from . import prompts
 from .context import Context, Turn, estimate
+from .cost import BudgetExceeded
 from .llm import LLMError, Reply, parse_json
 from .planner import plan
 from .tools import ARGS, FinishArgs, Toolbox, parse, schema
@@ -55,6 +56,9 @@ class Attempt:
         except LLMError as error:
             self.over, self.error = True, error.kind
             self.event("error", kind=error.kind, detail=error.detail[:300])
+        except BudgetExceeded as error:  # 费用触顶：停在这里，由调度层返回目前最好的答案
+            self.over, self.error = True, "budget"
+            self.event("error", kind="budget", detail=str(error))
 
     async def _begin(self) -> None:
         self.event("attempt", number=self.number, model=self.model)

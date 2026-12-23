@@ -2,7 +2,9 @@
 
 与 BrowseComp-Plus 官方框架一致：search 每次一条查询，返回 5 篇文档的开头约 512 token；
 get_document 返回正文。历史只追加不折叠，没有规划、证据登记和核验。
-模型、检索库、轮数和 token 预算与正式策略相同，单篇文档按与正式策略相同的字符数截断。
+模型、检索库和 token 上限与正式策略相同，单篇文档按与正式策略相同的字符数截断。
+
+2026-12-22 的测试集结果出自修正前的版本：token 上限是 50 万，最后一次请求仍开着思考。两处影响见评测报告。
 """
 
 from __future__ import annotations
@@ -16,8 +18,7 @@ from websearch_agent.backends import BackendError
 from websearch_agent.llm import LLMError
 from websearch_agent.trace import Tracer
 
-TOKENS = 500_000
-ROUNDS = 24  # 主模型轮数上限，与正式策略的平均轮数同一量级
+ROUNDS = 36  # 主模型轮数上限，与正式策略三次尝试合计相同
 
 PROMPT = """You are a deep research agent. You need to answer the given question by interacting with a search engine, \
 using the search tool provided. Please perform reasoning and use the tools step by step, in an interleaved manner. You \
@@ -62,7 +63,7 @@ class Baseline(Agent):
         try:
             for out.rounds in range(1, ROUNDS + 1):
                 spent = llm.usage.input_tokens + llm.usage.output_tokens
-                last = out.rounds == ROUNDS or spent >= TOKENS or time.monotonic() - started > c.max_seconds
+                last = out.rounds == ROUNDS or spent >= c.max_tokens or time.monotonic() - started > c.max_seconds
                 if last:
                     messages.append(
                         {
@@ -78,7 +79,7 @@ class Baseline(Agent):
                     purpose="main",
                     tag=tag,
                     max_tokens=2500,
-                    thinking=c.thinking,
+                    thinking=c.thinking and not last,  # 与正式策略一致，避免思考用完额度后没有正文
                     thinking_budget=c.thinking_budget,
                 )
                 messages.append(reply.message())

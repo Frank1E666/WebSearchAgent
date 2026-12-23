@@ -70,6 +70,7 @@ class WebBackend:
             limits=httpx.Limits(max_connections=12),
         )
         self.check, self.failed, self.titles = check, Counter(), {}
+        self.limit = asyncio.Semaphore(4)  # Serper 免费档每秒最多 5 次请求
 
     async def close(self) -> None:
         await self.http.aclose()
@@ -97,7 +98,8 @@ class WebBackend:
                 raise BackendError("blocked" if r.status_code in (400, 401, 403) else kind_of(r.status_code), r.text)
             return r.json()
 
-        rows = (await self._retry(job)).get("organic") or []
+        async with self.limit:
+            rows = (await self._retry(job)).get("organic") or []
         hits = []
         for x in rows[:limit]:
             if x.get("link"):

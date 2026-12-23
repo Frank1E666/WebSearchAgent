@@ -13,7 +13,7 @@ from collections import defaultdict
 
 from evals.data import questions
 from evals.judge import JUDGE, template
-from evals.run import RUNS
+from evals.run import LIMIT, RUNS
 from websearch_agent.cost import CostLedger
 from websearch_agent.ledger import same
 from websearch_agent.llm import LLM
@@ -32,7 +32,7 @@ def proposals(run: str) -> dict[str, list[dict]]:
 
 async def judge_all(runs: list[str]) -> dict[str, bool]:
     done, Q, T = json.loads(CACHE.read_text()) if CACHE.exists() else {}, questions(), template()
-    llm, sem = LLM(CostLedger(RUNS / "cost.jsonl", 95), max_concurrency=16), asyncio.Semaphore(16)
+    llm, sem = LLM(CostLedger(RUNS / "cost.jsonl", LIMIT), max_concurrency=16), asyncio.Semaphore(16)
 
     async def one(q: str, answer: str) -> None:
         key = f"{q}|{answer}"

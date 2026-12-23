@@ -4,6 +4,10 @@
 
 多跳联网检索 Agent。它把问题拆成必须满足的条件，逐条找证据，经过独立核验后再作答，并给出每条证据的网页原文。
 
+![准确率对比](docs/准确率对比.svg)
+
+在 [BrowseComp-Plus](https://github.com/texttron/BrowseComp-Plus) 的 125 道保留题上，准确率 75.2%，同一主模型、同一检索库、同样 token 上限的朴素 ReAct 为 51.2%，单题费用低四成。全部约束有证据的 51 个答案里 50 个正确。评测方法和局限见 [评测报告](docs/评测报告.md)。
+
 ## 它怎么工作
 
 1. **规划**：把问题拆成约束清单，由另一个模型独立复核一次。
@@ -12,7 +16,7 @@
 4. **补查或加码**：缺哪条补哪条。仍不够就换更强的模型，并行启动几次独立尝试，谁先通过核验就采用谁。
 5. **作答**：给出答案、核验状态、标定过的把握，以及可以逐字回溯到网页快照的引用。
 
-只有这一条策略，没有模式选项。设计理由见 [设计说明](docs/设计.md)，各轮实验见 [优化记录](docs/优化记录.md)。
+只有这一条策略，没有模式选项。设计理由见 [设计说明](docs/设计.md)，每个环节是否有用见 [评测报告](docs/评测报告.md)。
 
 ## 快速开始
 
@@ -61,6 +65,26 @@ print(result.answer, result.status, result.confidence, result.citations)
 
 服务默认只监听本机。对外开放时请设置 `WSA_API_TOKEN`，设置后所有接口都需要令牌，自带的网页界面不带令牌，只适合本机使用。
 
+## 复现评测
+
+[逐题结果](evals/测试集逐题结果.csv) 已公开，只有题号、对错和用量。不需要密钥和数据，就能用它重算报告里的主要数字：
+
+```bash
+python -m evals.testset
+```
+
+完整重跑要先下载语料和题目，步骤见 [评测报告](docs/评测报告.md#复现)。题目和答案按基准作者的要求不进入仓库。
+
+```bash
+pip install -e ".[eval,dev]"
+python -m evals.build_index 语料目录 索引目录
+export WSA_COST_LIMIT=45   # 全部评测合计的费用上限，单位元
+python -m evals.run full --split test --n 140 --minutes 90
+python -m evals.run base --split test --n 140 --minutes 90 --arm baseline --set main_model=qwen3.8-flash
+python -m evals.judge full base
+python -m evals.testset full base
+```
+
 ## 目录
 
 ```
@@ -85,7 +109,7 @@ tests/            全部离线运行，不花钱
 
 ## 局限
 
-- 程序保证引文是网页原文，不保证引文一定支持结论。核验由模型完成，会有误判。
+- 程序保证引文是网页原文，不保证引文一定支持结论。核验由模型完成，会有误判，准确程度见评测报告。
 - 难题会用完预算，单题可能需要几分钟。
 - 联网搜索依赖 Serper，需要登录或验证码的网站打不开。
 

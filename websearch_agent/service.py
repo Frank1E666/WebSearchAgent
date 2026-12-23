@@ -53,8 +53,15 @@ class Job:
     result: dict | None = None
     error: str = ""
     events: list[dict] = field(default_factory=list)
-    changed: asyncio.Condition = field(default_factory=asyncio.Condition)
+    changed: asyncio.Event = field(default_factory=asyncio.Event)
     task: asyncio.Task | None = None
+
+    def notify(self, event: dict | None = None) -> None:
+        """追加事件并唤醒所有等待者。全程同步，所以任务显示结束时事件一定已经齐全。"""
+        if event:
+            self.events.append(event)
+        self.changed.set()
+        self.changed = asyncio.Event()
 
     def view(self) -> dict:
         return dict(
@@ -107,20 +114,12 @@ class Jobs:
         job.task = asyncio.create_task(self._work(job))
         return job, True
 
-    async def _emit(self, job: Job, event: dict | None = None) -> None:
-        async with job.changed:
-            if event:
-                job.events.append(event)
-            job.changed.notify_all()
-
     async def _work(self, job: Job) -> None:
-        loop, start = asyncio.get_running_loop(), time.monotonic()
+        start = time.monotonic()
         try:
             async with self.sem:
                 job.status = RUNNING
-                agent: Agent = self.make_agent(
-                    lambda e: e["name"] in SHOWN and loop.create_task(self._emit(job, public(e)))
-                )
+                agent: Agent = self.make_agent(lambda e: e["name"] in SHOWN and job.notify(public(e)))
                 result = await agent.run(job.question, self.run_dir / job.id if self.run_dir else None, tag=job.id)
                 job.result, job.status = asdict(result), DONE
                 self.yuan += result.yuan
@@ -131,8 +130,7 @@ class Jobs:
             job.status, job.error = FAILED, f"{type(error).__name__}: {error}"[:300]
         self.finished[job.status if job.status != DONE else job.result["status"]] += 1
         self.seconds.append(time.monotonic() - start)
-        await asyncio.sleep(0)
-        await self._emit(job)
+        job.notify()
 
     def metrics(self) -> str:
         lines = ["# TYPE wsa_runs_total counter"]
@@ -200,6 +198,7 @@ def create_app(make_agent, *, token: str | None = None, run_dir: str | Path | No
         async def stream():
             i = start
             while not await request.is_disconnected():
+                changed = job.changed  # 先取信号再读事件，两者之间的更新不会漏掉
                 while i < len(job.events):
                     yield f"id: {i}\nevent: {job.events[i]['name']}\ndata: {json.dumps(job.events[i], ensure_ascii=False)}\n\n"
                     i += 1
@@ -207,8 +206,7 @@ def create_app(make_agent, *, token: str | None = None, run_dir: str | Path | No
                     yield f"event: end\ndata: {json.dumps(job.view(), ensure_ascii=False)}\n\n"
                     return
                 try:
-                    async with job.changed:
-                        await asyncio.wait_for(job.changed.wait(), 10)
+                    await asyncio.wait_for(changed.wait(), 10)
                 except TimeoutError:
                     yield ": ping\n\n"
 

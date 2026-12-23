@@ -11,7 +11,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(os.environ.get("BCP_ROOT", "/home/box/data/browsecomp-plus"))
+ROOT = Path(os.environ.get("BCP_ROOT") or Path.home() / "data" / "browsecomp-plus")
 SEED = 20261222
 
 

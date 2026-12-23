@@ -55,6 +55,28 @@ async def test_submit_poll_and_stream(backend, tmp_path):
     assert (tmp_path / done["id"] / "result.json").exists()
 
 
+async def test_events_are_complete_as_soon_as_a_run_is_done(backend):
+    """回归：事件曾经异步写入，任务已显示完成时还缺最后几条，事件流会提前结束。"""
+    app, client = make(backend)
+    job = app.state.jobs.jobs[(await client.post("/v1/runs", json={"question": "question one"})).json()["id"]]
+    while job.status in ("queued", "running"):  # noqa: ASYNC110 要在状态刚变化的那一刻检查
+        await asyncio.sleep(0)
+    assert job.events[-1]["name"] == "finish"
+
+
+async def test_live_streams_are_woken_and_end_after_the_last_event(backend):
+    """先订阅再开始运行：每个订阅者都要及时收到全部事件，不能靠 10 秒一次的心跳兜底。"""
+    gate = asyncio.Event()
+    app, client = make(backend, gate=gate)
+    run_id = (await client.post("/v1/runs", json={"question": "question one"})).json()["id"]
+    streams = [asyncio.create_task(client.get(f"/v1/runs/{run_id}/events")) for _ in range(3)]
+    await asyncio.sleep(0.01)
+    gate.set()
+    for r in await asyncio.wait_for(asyncio.gather(*streams), 5):
+        names = [x[7:] for x in r.text.splitlines() if x.startswith("event: ")]
+        assert names[-2:] == ["finish", "end"] and len(names) == len(app.state.jobs.jobs[run_id].events) + 1
+
+
 async def test_same_idempotency_key_runs_once(backend):
     app, client = make(backend)
     key = {"Idempotency-Key": "k1"}

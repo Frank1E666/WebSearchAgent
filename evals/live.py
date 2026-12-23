@@ -12,7 +12,7 @@ import json
 import statistics as st
 from pathlib import Path
 
-from evals.run import RUNS
+from evals.run import LIMIT, RUNS
 from websearch_agent.agent import Agent, Config
 from websearch_agent.backends.cached import CachedBackend
 from websearch_agent.backends.web import WebBackend
@@ -22,7 +22,7 @@ from websearch_agent.llm import LLM
 
 async def main(a: argparse.Namespace) -> None:
     items = json.loads((Path(__file__).parent / "live_questions.json").read_text(encoding="utf-8"))
-    llm, web = LLM(CostLedger(RUNS / "cost.jsonl", 95), max_concurrency=12), WebBackend()
+    llm, web = LLM(CostLedger(RUNS / "cost.jsonl", LIMIT), max_concurrency=12), WebBackend()
     backend, sem, rows = CachedBackend(web, RUNS / "webcache"), asyncio.Semaphore(4), []
 
     async def one(x: dict, k: int) -> None:

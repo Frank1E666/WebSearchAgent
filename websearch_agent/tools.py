@@ -135,45 +135,65 @@ class Toolbox:
                 return text, docs
         return None
 
-    async def _one(self, query: str) -> tuple[str, list[tuple[str, Hit]]]:
-        """执行一条查询，返回给模型看的一行说明和命中的文档。与之前的查询基本相同就不再执行。"""
-        words = frozenset(terms(query))
-        old = self._similar(words)
-        if old:
-            self.counts["repeated"] += 1
-            return (
-                f'query "{query}" repeats "{old[0]}" and was not run. Try a different angle, another condition or '
-                "another name.",
-                [],
-            )
-        slot = (query, words, [])
-        self.queries.append(slot)
+    async def _retrieve(self, query: str) -> list[Hit] | BackendError:
         try:
             with self.tracer.span("retrieve", query=query) as span:
                 hits = await self._timed(self.backend.search(query, self.results))
                 span["hits"] = len(hits)
+            return hits
         except BackendError as error:
-            self.queries.remove(slot)
-            self.counts["errors"] += 1
-            return f'query "{query}" failed ({error.kind}). Try again later or use another query.', []
-        self.counts["search"] += 1
-        self.actions += 1
-        found = [(self._id(h), h) for h in hits]
-        slot[2].extend(d for d, _ in found)
-        return f'query "{query}": {len(found)} documents' if found else (
-            f'query "{query}" returned nothing. Use fewer or different words.'
-        ), found
+            return error
+
+    async def _all(self, queries: list[str]) -> tuple[list[str], dict[str, Hit]]:
+        """并行执行一轮查询，返回给模型看的说明和去重后的文档。与之前基本相同的查询不再执行。
+
+        编号按查询顺序分配，与各条查询谁先返回无关，因此结果是确定的。
+        """
+        jobs: list[tuple[str, tuple | None, asyncio.Task | str]] = []
+        for query in queries:
+            words = frozenset(terms(query))
+            old = self._similar(words)
+            if old:
+                self.counts["repeated"] += 1
+                jobs.append((query, None, old[0]))
+                continue
+            slot = (query, words, [])
+            self.queries.append(slot)
+            jobs.append((query, slot, asyncio.create_task(self._retrieve(query))))
+        await asyncio.gather(*(job for _, slot, job in jobs if slot))
+        lines, rows = [], {}
+        for query, slot, job in jobs:
+            if slot is None:
+                lines.append(
+                    f'query "{query}" repeats "{job}" and was not run. Try a different angle, another condition or '
+                    "another name."
+                )
+                continue
+            hits = job.result()
+            if isinstance(hits, BackendError):
+                self.queries.remove(slot)
+                self.counts["errors"] += 1
+                lines.append(f'query "{query}" failed ({hits.kind}). Try again later or use another query.')
+                continue
+            self.counts["search"] += 1
+            self.actions += 1
+            for hit in hits:
+                did = self._id(hit)
+                slot[2].append(did)
+                rows.setdefault(did, hit)
+            lines.append(
+                f'query "{query}": {len(hits)} documents'
+                if hits
+                else f'query "{query}" returned nothing. Use fewer or different words.'
+            )
+        return lines, rows
 
     async def search(self, args: SearchArgs) -> str:
         queries = list(dict.fromkeys(q.strip() for q in args.queries if q.strip()))
         if not queries:
             return "ERROR all queries were empty"
-        done = [await self._one(q) for q in queries]
-        lines, rows = [line for line, _ in done], {}
-        for _, found in done:
-            for did, hit in found:
-                rows.setdefault(did, hit)
-        # 读过的文档不再参与筛选，其余按命中次数和名次排列
+        lines, rows = await self._all(queries)
+        # 读过的文档不再参与筛选，其余按查询顺序和名次排列
         fresh = {d: h for d, h in rows.items() if d not in self.readings}
         picks: list[tuple[str, str]] = []
         if fresh and self.auto_read:

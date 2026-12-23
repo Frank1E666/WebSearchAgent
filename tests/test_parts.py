@@ -250,3 +250,51 @@ async def test_queries_of_one_round_run_in_parallel_with_stable_numbering():
     )
     assert time.monotonic() - start < 0.3 and box.docs["D1"][0] == "film" and box.counts["repeated"] == 1
     assert out.index("Ash Canal director") < out.index("Elin Ward economics") < out.index("was not run")
+
+
+def test_spoiled_runs_are_never_counted(tmp_path):
+    """回归：账户欠费时近百道题在几秒内带着空答案「完成」，差点被当成正常结果计分。"""
+    import json
+
+    from evals.run import spoiled
+
+    trace = tmp_path / "trace.jsonl"
+    for kind, detail, bad in (
+        ("budget", "x", True),
+        ("bad_request", '{"code":"Arrearage"}', True),
+        ("timeout", "", False),
+    ):
+        trace.write_text(
+            json.dumps({"name": "start"}) + "\n" + json.dumps({"name": "error", "kind": kind, "detail": detail})
+        )
+        assert bool(spoiled(trace)) == bad
+    assert not spoiled(tmp_path / "missing.jsonl")
+
+
+def test_env_template_works_when_optional_values_stay_empty(monkeypatch):
+    """回归：行尾注释会被 docker --env-file 当成值，留空的 LLM_BASE_URL 曾盖掉默认地址。"""
+    from pathlib import Path
+
+    from websearch_agent.cli import make_llm
+    from websearch_agent.llm import BASE_URL
+
+    lines = (Path(__file__).parent.parent / ".env.example").read_text(encoding="utf-8").splitlines()
+    for key, _, value in (line.partition("=") for line in lines if line and not line.startswith("#")):
+        assert value == "", f"{key} 后面不能写注释"
+        monkeypatch.setenv(key, value)
+    llm = make_llm()
+    assert str(llm._http.base_url).rstrip("/") == BASE_URL.rstrip("/") and llm.ledger.limit is None
+
+
+def test_report_numbers_can_be_recomputed_from_published_results():
+    """报告和 README 里的主要数字必须能从公开的逐题结果重新算出来。"""
+    from pathlib import Path
+
+    from evals.testset import compare, published
+
+    a, b = published()
+    text, root = compare(a, b, list(a)), Path(__file__).parent.parent
+    report, readme = (root / "docs" / "评测报告.md").read_text("utf-8"), (root / "README.md").read_text("utf-8")
+    for number in ("75.2%（94/125）", "51.2%（64/125）", "77.1%（108/140）"):
+        assert number in text and number.replace("%（", "%**（") in report or number in report
+    assert "75.2%" in readme and "51.2%" in readme and "全部约束有证据：98.0%（50/51）" in text

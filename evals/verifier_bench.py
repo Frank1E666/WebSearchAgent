@@ -10,7 +10,7 @@ import asyncio
 import json
 import random
 
-from evals.run import RUNS
+from evals.run import LIMIT, RUNS
 from evals.selection import CACHE
 from websearch_agent.cost import CostLedger
 from websearch_agent.evidence import Evidence, EvidenceStore
@@ -75,7 +75,7 @@ async def main(a: argparse.Namespace) -> None:
         for c in C
     ]
     report("记录中的 qwen3.5-flash", old, 0)
-    llm = LLM(CostLedger(RUNS / "cost.jsonl", 95), max_concurrency=16)
+    llm = LLM(CostLedger(RUNS / "cost.jsonl", LIMIT), max_concurrency=16)
     for model in a.model:
         before = llm.ledger.total
 

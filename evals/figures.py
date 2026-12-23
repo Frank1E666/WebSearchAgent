@@ -9,6 +9,7 @@ import argparse
 from html import escape
 from pathlib import Path
 
+from evals.data import split
 from evals.report import load, wilson
 
 INK, SOFT, LINE, OURS, BASE = "#17211f", "#5b6a66", "#dbe2df", "#0f7a5f", "#9aa8a3"
@@ -99,6 +100,9 @@ if __name__ == "__main__":
     p.add_argument("--labels", nargs="+", required=True)
     a = p.parse_args()
     data = [load(r) for r in a.runs]
+    order = split("test")
+    n = next((i for i, q in enumerate(order) if any(q not in d for d in data)), len(order))
+    data = [{q: d[q] for q in order[:n]} for d in data]  # 只画各组都完成的连续一段，与 evals.testset 一致
     (DOCS / "准确率对比.svg").write_text(accuracy(list(zip(a.labels, data, strict=True))), encoding="utf-8")
     (DOCS / "核验可靠性.svg").write_text(reliability(data[0]), encoding="utf-8")
     print("已生成 docs/准确率对比.svg 和 docs/核验可靠性.svg")

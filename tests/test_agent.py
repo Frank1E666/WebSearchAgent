@@ -8,6 +8,7 @@ from conftest import DOCS, PLAN, Crash, FakeBackend, FakeLLM, call, checks, read
 
 from websearch_agent.agent import INSUFFICIENT, PARTIAL, VERIFIED, Agent, Config
 from websearch_agent.attempt import EMPTY
+from websearch_agent.cost import BudgetExceeded
 from websearch_agent.evidence import EvidenceError
 from websearch_agent.llm import LLMError, Reply, ToolCall
 
@@ -171,6 +172,13 @@ async def test_model_outage_returns_a_result_instead_of_raising(backend):
     llm = FakeLLM(**base(main=[SEARCH, LLMError("server", "503")]))
     r = await Agent(llm, backend).run("q")
     assert (r.stop, r.status) == ("error", INSUFFICIENT)
+
+
+async def test_cost_limit_returns_the_best_answer_so_far(backend):
+    """费用触顶时不抛异常，也不再启动新的尝试，直接返回已有的最好答案。"""
+    llm = FakeLLM(**base(main=[SEARCH, FINISH, BudgetExceeded("limit")], verify=[checks(c2="unknown", e2=())]))
+    r = await Agent(llm, backend).run("q")
+    assert (r.answer, r.status, r.stop, r.counts["attempts"]) == ("Bergen", PARTIAL, "best_effort", 1)
 
 
 async def test_plan_failure_falls_back_to_the_question(backend):

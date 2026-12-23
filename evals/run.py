@@ -23,7 +23,7 @@ from websearch_agent.cost import BudgetExceeded, CostLedger
 from websearch_agent.llm import LLM
 
 RUNS = Path(__file__).resolve().parent.parent / "runs"
-LIMIT = float(os.environ.get("WSA_COST_LIMIT", "95"))  # 全部评测合计的费用上限，单位元
+LIMIT = float(os.environ.get("WSA_COST_LIMIT") or 95)  # 全部评测合计的费用上限，单位元
 
 
 def spoiled(trace: Path) -> str:
@@ -73,6 +73,11 @@ async def main(a: argparse.Namespace) -> None:
         async with sem:
             if halted or time.time() - start > a.minutes * 60:
                 return
+            ledger.check()
+            if a.reserve and LIMIT - ledger.total < a.reserve * a.jobs:
+                halted.append("剩余额度只够跑完已派发的题")
+                print(f"停止派发：{halted[0]}，第一道没有派发的题是 {q}", flush=True)
+                return
             for old in (out / q).glob("trace.jsonl"):
                 old.unlink()
             try:
@@ -114,5 +119,8 @@ if __name__ == "__main__":
     p.add_argument("--skip", type=int, default=0)
     p.add_argument("--jobs", type=int, default=8)
     p.add_argument("--minutes", type=float, default=30)
+    p.add_argument(
+        "--reserve", type=float, default=0, help="每道在跑的题预留多少元，额度不够时不再派发，避免难题被截断"
+    )
     p.add_argument("--set", nargs="*", default=[])
     asyncio.run(main(p.parse_args()))

@@ -1,6 +1,6 @@
 """调度：整个项目唯一的执行策略。
 
-1. 先用便宜的模型做一次尝试。答案通过独立核验就结束，大约一半的难题和几乎所有普通问题停在这里。
+1. 先用便宜的模型做一次尝试。答案通过独立核验就结束，四成左右的难题和大多数普通问题停在这里。
 2. 没有通过就换更强的模型，并行启动几次互相独立的尝试。谁先通过核验就采用谁，其余立即取消。
 3. 都没有通过时，按核验支持率择优，并如实标明哪些约束没有核实。
 
@@ -155,7 +155,12 @@ class Run:
         if not self.attempts:
             self._launch(1)
         await self._explore()
-        while not self._accepted() and len(self.attempts) < self.cfg.max_attempts and not self.exhausted():
+        while (
+            not self._accepted()
+            and len(self.attempts) < self.cfg.max_attempts
+            and not self.exhausted()
+            and not any(a.error == "budget" for a in self.attempts)
+        ):
             self._launch(min(self.cfg.max_attempts, len(self.attempts) + self.cfg.parallel))
             await self._explore()
         return self._result()

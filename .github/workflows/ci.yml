@@ -16,6 +16,7 @@ jobs:
       - run: pip install -e ".[web,service,mcp,dev]"
       - run: ruff check .
       - run: pytest -q
+      - run: python -m evals.testset
   image:
     runs-on: ubuntu-latest
     steps:
